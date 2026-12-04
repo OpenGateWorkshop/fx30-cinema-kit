@@ -1,0 +1,3 @@
+# Le stesse librerie del kit (pyusb, pycryptodomex), dal file di windows (pip legge -r relativo a questo file).
+# La libusb-1.0 di sistema NON viene da pip: è un pacchetto della distribuzione (vedi setup.sh).
+-r ../windows/requirements.txt

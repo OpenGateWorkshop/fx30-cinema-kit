@@ -1,0 +1,15 @@
+# 70-fx30-open-gate.rules: accesso alla Sony FX30 per l'app FX30 open gate (cartella linux/ del kit).
+#
+# Perché serve: in Mass Storage la camera è tenuta dal driver usb-storage del kernel. Il kit (PMCA-RE) glielo toglie da solo
+# (UsbDevice.__init__ -> reset() -> detach_kernel_driver(0)) e poi la porta in modo servizio. Da utente normale questo si può
+# fare solo se il nodo /dev/bus/usb/BBB/DDD della camera è scrivibile: queste righe lo danno all'utente seduto al computer.
+#
+# Il numero 70 è minore di 73: TAG+="uaccess" deve essere letto prima di 73-seat-late.rules, che applica i permessi.
+# Si installa con linux/installa-regola-udev.sh (chiede conferma; --rimuovi la toglie).
+
+# La camera in Mass Storage (054c:0e0e) e in modo servizio (054c:0336): leggibile e scrivibile dall'utente della sessione.
+SUBSYSTEM=="usb", ATTR{idVendor}=="054c", ATTR{idProduct}=="0e0e", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="054c", ATTR{idProduct}=="0336", MODE="0660", TAG+="uaccess"
+
+# La scheda della camera: il desktop non la monta da solo (il kit le toglie il driver del disco).
+SUBSYSTEM=="block", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="0e0e", ENV{UDISKS_AUTO}="0"
