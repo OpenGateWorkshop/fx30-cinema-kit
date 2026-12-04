@@ -600,9 +600,11 @@ def con_sudo(cmd, private):
 
 
 def _senza_console():
-    """Processo in un gruppo suo: un Ctrl+C nel terminale dell'app non arriva al kit (che potrebbe essere a metà di un passo)."""
+    """Processo in un gruppo suo: un Ctrl+C nel terminale dell'app non arriva al kit (che potrebbe essere a metà di un passo).
+    Su Windows anche senza finestra di console: lanciato dall'app impacchettata (programma a finestra) un python.exe ne aprirebbe una
+    a ogni giro e a ogni controllo della camera. Il kit legge e scrive solo dalle pipe, la console non gli serve."""
     if os.name == "nt":
-        return {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+        return {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW}
     return {"start_new_session": True}
 
 

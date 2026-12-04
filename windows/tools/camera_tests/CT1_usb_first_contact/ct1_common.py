@@ -201,9 +201,11 @@ def pnp_sony_devices():
         return ioreg_sony_devices()
     command = ("Get-CimInstance Win32_PnPEntity | Where-Object { $_.PNPDeviceID -match 'VID_054C' } | "
                "Select-Object PNPDeviceID, PNPClass, Name, Service, Status | ConvertTo-Json -Compress")
+    # No console window: run from a windowed program (the packaged app) PowerShell would otherwise open one on every listing.
+    no_window = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
     try:
         out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", command],
-                             capture_output=True, text=True, timeout=60).stdout.strip()
+                             capture_output=True, text=True, timeout=60, **no_window).stdout.strip()
         rows = json.loads(out) if out else []
     except Exception as exc:                    # listing is evidence only; never fatal
         return [{"error": str(exc)}]
