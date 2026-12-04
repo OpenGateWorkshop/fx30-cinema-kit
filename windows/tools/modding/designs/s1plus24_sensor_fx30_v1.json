@@ -1,0 +1,752 @@
+{
+ "design": "s1plus24_sensor_fx30_v1",
+ "build": "fx30_601",
+ "title": "S1+ sensor step: the stored records of drive modes 0x8c0 and 0x8d0 in their 50 Hz (24.000p) variant, on top of the applied NTSC open gate",
+ "generated_by": "modding/fx30/build_s1plus_fx30.py sensore",
+ "status": "DESIGN AND BENCH ONLY: not sent to a camera, no pin in fx30_run.py, no launcher",
+ "levels": {
+  "apply": 105,
+  "put_back": 106,
+  "step_names": [
+   "W5",
+   "W6"
+  ]
+ },
+ "level_choice": "Numeri di livello di readcheck.c scelti per i passi S1+: 105/106 (sensore, W5/W6) e 119/120 (encoder, W19/W20) = 100 + il livello del kit che fa lo stesso lavoro (L5/L6, L19/L20). Nel nostro readcheck.c i livelli usati sono 1-10 e 12-36 (36 = E36); a monte (ArcaneLantern/fx30-open-gate-test) sono noti fino a 38 (36-38), e il numero 11 resta una proposta del README. Si sta lontani dalla crescita a passi di uno di entrambi i rami: un'unione futura non trova lo stesso numero due volte (la lezione di E36/dsqmenu).",
+ "on_top_of": {
+  "design": "ogsq_fx30_v2",
+  "step": "L5",
+  "variant": "NTSC (60 Hz table)",
+  "state": "applied (the 9 sites as L5 leaves them, the 5 records NTSC design)"
+ },
+ "same_mechanism_as": "readcheck.c levels 5/6 (MULTI_REC): sensor object 0x13bd0d8 -> control +0x690 -> drive-parameter object {vtable, count, ids, 0, records}; record = records + index * 0x160; transfers by sen_dma_transfer in whole 64-byte lines through a 4 KB dmm buffer; each written record is read back; on any failure every record this run wrote is put back",
+ "chain": {
+  "imager": "0x13bd0d8",
+  "ctrl_drvparam": "0x690",
+  "record_size": "0x160",
+  "records_base_on_the_dumps": "0x20d93a4"
+ },
+ "sources": {
+  "records": "helper_fx30/fx30_reference.json stored_records_design (= ogsq_fx30_v2.json stored_records, checked here byte for byte)",
+  "guard_sites": "ogsq_fx30_v2.json patches[].new (the 9 sites as L5 leaves them)"
+ },
+ "guard_sites": [
+  {
+   "addr": "0xc79440",
+   "length": 3000,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "448a55800390cce9192bd1d65e8048c0eb6e1d10330d20fb30f8bad311c1c4a6"
+  },
+  {
+   "addr": "0xc79ff8",
+   "length": 3000,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "f6e3e5d5aed35ecfa3e1b1c60afece70df88a5bf4cd55e249caf830113e9fa82"
+  },
+  {
+   "addr": "0xcb57c0",
+   "length": 72,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "1e74a1db00bb71db1de7d0e90a9ce4bf83189b965b7cc09ca30efcfa110479bd"
+  },
+  {
+   "addr": "0xd10e0c",
+   "length": 120,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "cb2d339d499460d43f9f9c956543e04cb5ec2afb038a50a66fa1696884d645ab"
+  },
+  {
+   "addr": "0xe027d6",
+   "length": 228,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "48c49a7c72f95d386a9242a4a800e49ad5eaa585b1ba32dc6a967d96e717bd30"
+  },
+  {
+   "addr": "0xe02c70",
+   "length": 228,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "76f149c8048ae8d8062c3f19a4652137015bde95291abc38750fa8ae167b3969"
+  },
+  {
+   "addr": "0xe030da",
+   "length": 84,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "59b2d2b1308ad5370e41e10c66df0e665c6befa12fea5c2d3bb5cc99fe92dafc"
+  },
+  {
+   "addr": "0xe0328c",
+   "length": 84,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "9e9c91a455427137421465b85c78f28e661bb979911b8f23823068507257c4eb"
+  },
+  {
+   "addr": "0x1038d58",
+   "length": 160,
+   "where": "file",
+   "bytes_sha256_as_l5_leaves_it": "d8e2c27ced1b4a6253259d52521e898b3492423d914923b2fd877d5f1d1b6b10"
+  }
+ ],
+ "records": [
+  {
+   "mode": "0x820",
+   "index": 2,
+   "address_on_the_dumps": "0x20d9664",
+   "row_length": 340,
+   "rows_per_frame_ntsc": 3528,
+   "rows_per_frame_pal": 4230,
+   "period_ntsc": 4270934,
+   "period_pal": 5120000,
+   "period_ntsc_fps": "29.9700",
+   "period_pal_fps": "25.0000",
+   "role": "guard only (proves the NTSC applied state)",
+   "ntsc_pal_differ_at_l5_offsets": [
+    "0xbc",
+    "0xec",
+    "0xf0"
+   ],
+   "guard_offsets": [
+    "0x6",
+    "0x7",
+    "0x66",
+    "0x67",
+    "0x8c",
+    "0xbc",
+    "0xbd",
+    "0xea",
+    "0xec",
+    "0xed",
+    "0xee",
+    "0xf0",
+    "0xf1",
+    "0xf6",
+    "0xf7",
+    "0x102",
+    "0x103",
+    "0x10e",
+    "0x142",
+    "0x143",
+    "0x150",
+    "0x154",
+    "0x15a",
+    "0x15b"
+   ],
+   "guard_bytes": "1b20800f52d653d0c412d0c4125e005e0002de0763637900"
+  },
+  {
+   "mode": "0x880",
+   "index": 4,
+   "address_on_the_dumps": "0x20d9924",
+   "row_length": 340,
+   "rows_per_frame_ntsc": 3528,
+   "rows_per_frame_pal": 4230,
+   "period_ntsc": 4270934,
+   "period_pal": 5120000,
+   "period_ntsc_fps": "29.9700",
+   "period_pal_fps": "25.0000",
+   "role": "guard only (proves the NTSC applied state)",
+   "ntsc_pal_differ_at_l5_offsets": [
+    "0xbc",
+    "0xec",
+    "0xf0"
+   ],
+   "guard_offsets": [
+    "0x6",
+    "0x7",
+    "0x66",
+    "0x67",
+    "0x8c",
+    "0xbc",
+    "0xbd",
+    "0xea",
+    "0xec",
+    "0xed",
+    "0xee",
+    "0xf0",
+    "0xf1",
+    "0xf6",
+    "0xf7",
+    "0x102",
+    "0x103",
+    "0x10e",
+    "0x142",
+    "0x143",
+    "0x150",
+    "0x154",
+    "0x15a",
+    "0x15b"
+   ],
+   "guard_bytes": "1b20800f52d653d0c412d0c4125e005e0002de0763637900"
+  },
+  {
+   "mode": "0x890",
+   "index": 5,
+   "address_on_the_dumps": "0x20d9a84",
+   "row_length": 360,
+   "rows_per_frame_ntsc": 3332,
+   "rows_per_frame_pal": 4000,
+   "period_ntsc": 8541867,
+   "period_pal": 10240000,
+   "period_ntsc_fps": "14.9850",
+   "period_pal_fps": "12.5000",
+   "role": "guard only (proves the NTSC applied state)",
+   "ntsc_pal_differ_at_l5_offsets": [
+    "0xbc",
+    "0xec",
+    "0xf0"
+   ],
+   "guard_offsets": [
+    "0x6",
+    "0x7",
+    "0x66",
+    "0x67",
+    "0x8c",
+    "0xbc",
+    "0xbd",
+    "0xea",
+    "0xec",
+    "0xed",
+    "0xee",
+    "0xf0",
+    "0xf1",
+    "0xf6",
+    "0xf7",
+    "0x102",
+    "0x103",
+    "0x10e",
+    "0x142",
+    "0x143",
+    "0x150",
+    "0x154",
+    "0x15a",
+    "0x15b"
+   ],
+   "guard_bytes": "1b20800f52e276dcde13dcde135e005e0002de0769697900"
+  },
+  {
+   "mode": "0x8c0",
+   "index": 6,
+   "address_on_the_dumps": "0x20d9be4",
+   "row_length": 340,
+   "rows_per_frame_ntsc": 4410,
+   "rows_per_frame_pal": 4410,
+   "period_ntsc": 5338667,
+   "period_pal": 5333334,
+   "period_ntsc_fps": "23.9760",
+   "period_pal_fps": "24.0000",
+   "role": "site",
+   "site_offsets": [
+    "0x31",
+    "0x32",
+    "0x3d",
+    "0x3e",
+    "0xb0",
+    "0xb4",
+    "0xbc",
+    "0xd0",
+    "0xd1",
+    "0xe8",
+    "0xec",
+    "0xf0",
+    "0x114",
+    "0x118",
+    "0x120",
+    "0x134",
+    "0x135",
+    "0x14c"
+   ],
+   "from_ntsc_applied": "150a150af276d62b76dbc4c4f276aa2b76db",
+   "to_pal_applied": "93149314ed733d5661d5bfbfed73965661d5",
+   "fields": [
+    {
+     "offset": "0x30",
+     "from": 660737,
+     "to": 1348353,
+     "meaning": "terza parola della riga di tempo"
+    },
+    {
+     "offset": "0x3c",
+     "from": 660737,
+     "to": 1348353,
+     "meaning": "copia: terza parola"
+    },
+    {
+     "offset": "0xb0",
+     "from": 6130,
+     "to": 6125,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xb4",
+     "from": 2422,
+     "to": 2419,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xbc",
+     "from": 152534,
+     "to": 152381,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xd0",
+     "from": 5338667,
+     "to": 5333334,
+     "meaning": "periodo del fotogramma (1/128 MHz)",
+     "fps_from": "23.9760",
+     "fps_to": "24.0000"
+    },
+    {
+     "offset": "0xe8",
+     "from": 13636827,
+     "to": 13636821,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xec",
+     "from": 13636292,
+     "to": 13636287,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xf0",
+     "from": 16847556,
+     "to": 16847551,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x114",
+     "from": 6130,
+     "to": 6125,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x118",
+     "from": 2422,
+     "to": 2419,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x120",
+     "from": 19370,
+     "to": 19350,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x134",
+     "from": 5338667,
+     "to": 5333334,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x14c",
+     "from": 2036955,
+     "to": 2036949,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    }
+   ],
+   "l5_offsets_among_sites": [
+    "0xbc",
+    "0xec",
+    "0xf0"
+   ],
+   "guard_offsets": [
+    "0x6",
+    "0x7",
+    "0x28",
+    "0x29",
+    "0x2a",
+    "0x2b",
+    "0x2c",
+    "0x2d",
+    "0x2e",
+    "0x2f",
+    "0x30",
+    "0x33",
+    "0x34",
+    "0x35",
+    "0x36",
+    "0x37",
+    "0x38",
+    "0x39",
+    "0x3a",
+    "0x3b",
+    "0x3c",
+    "0x3f",
+    "0x66",
+    "0x67",
+    "0x8c",
+    "0xbd",
+    "0xea",
+    "0xed",
+    "0xee",
+    "0xf1",
+    "0xf6",
+    "0xf7",
+    "0x102",
+    "0x103",
+    "0x10e",
+    "0x142",
+    "0x143",
+    "0x150",
+    "0x154",
+    "0x15a",
+    "0x15b"
+   ],
+   "guard_bytes": "1b20540100003a1100000100540100003a1100000100800f5253d012d0125e005e0002de0763637900"
+  },
+  {
+   "mode": "0x8d0",
+   "index": 7,
+   "address_on_the_dumps": "0x20d9d44",
+   "row_length": 360,
+   "rows_per_frame_ntsc": 4170,
+   "rows_per_frame_pal": 4160,
+   "period_ntsc": 5338667,
+   "period_pal": 5333334,
+   "period_ntsc_fps": "23.9760",
+   "period_pal_fps": "24.0000",
+   "role": "site",
+   "site_offsets": [
+    "0x2c",
+    "0x31",
+    "0x32",
+    "0x38",
+    "0x3d",
+    "0x3e",
+    "0xb0",
+    "0xb4",
+    "0xbc",
+    "0xbd",
+    "0xc6",
+    "0xc8",
+    "0xd0",
+    "0xd1",
+    "0xe8",
+    "0xea",
+    "0xec",
+    "0xee",
+    "0xf0",
+    "0x114",
+    "0x118",
+    "0x120",
+    "0x12a",
+    "0x12c",
+    "0x134",
+    "0x135",
+    "0x14c"
+   ],
+   "from_ntsc_applied": "4a8b0a4a8b0a0901217625252b76dbdcd8dcd809010525252b76db",
+   "to_pal_applied": "401a0f401a0f1005037720205661d5dddfdddf10052120205661d5",
+   "fields": [
+    {
+     "offset": "0x2c",
+     "from": 4170,
+     "to": 4160,
+     "meaning": "righe per fotogramma"
+    },
+    {
+     "offset": "0x30",
+     "from": 690945,
+     "to": 989697,
+     "meaning": "terza parola della riga di tempo"
+    },
+    {
+     "offset": "0x38",
+     "from": 4170,
+     "to": 4160,
+     "meaning": "copia: righe per fotogramma"
+    },
+    {
+     "offset": "0x3c",
+     "from": 690945,
+     "to": 989697,
+     "meaning": "copia: terza parola"
+    },
+    {
+     "offset": "0xb0",
+     "from": 6409,
+     "to": 6416,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xb4",
+     "from": 2561,
+     "to": 2565,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xbc",
+     "from": 161313,
+     "to": 161539,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xc4",
+     "from": 136642561,
+     "to": 136314881,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xc8",
+     "from": 201590821,
+     "to": 201590816,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xd0",
+     "from": 5338667,
+     "to": 5333334,
+     "meaning": "periodo del fotogramma (1/128 MHz)",
+     "fps_from": "23.9760",
+     "fps_to": "24.0000"
+    },
+    {
+     "offset": "0xe8",
+     "from": 14423259,
+     "to": 14488789,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xec",
+     "from": 14423000,
+     "to": 14488543,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0xf0",
+     "from": 16847832,
+     "to": 16847839,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x114",
+     "from": 6409,
+     "to": 6416,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x118",
+     "from": 2561,
+     "to": 2565,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x120",
+     "from": 20485,
+     "to": 20513,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x128",
+     "from": 136642561,
+     "to": 136314881,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x12c",
+     "from": 201590821,
+     "to": 201590816,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x134",
+     "from": 5338667,
+     "to": 5333334,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    },
+    {
+     "offset": "0x14c",
+     "from": 2168027,
+     "to": 2168021,
+     "meaning": "valore derivato dal calcolatore (significato non noto)"
+    }
+   ],
+   "l5_offsets_among_sites": [
+    "0xbc",
+    "0xbd",
+    "0xea",
+    "0xec",
+    "0xee",
+    "0xf0"
+   ],
+   "guard_offsets": [
+    "0x6",
+    "0x7",
+    "0x28",
+    "0x29",
+    "0x2a",
+    "0x2b",
+    "0x2d",
+    "0x2e",
+    "0x2f",
+    "0x30",
+    "0x33",
+    "0x34",
+    "0x35",
+    "0x36",
+    "0x37",
+    "0x39",
+    "0x3a",
+    "0x3b",
+    "0x3c",
+    "0x3f",
+    "0x66",
+    "0x67",
+    "0x8c",
+    "0xed",
+    "0xf1",
+    "0xf6",
+    "0xf7",
+    "0x102",
+    "0x103",
+    "0x10e",
+    "0x142",
+    "0x143",
+    "0x150",
+    "0x154",
+    "0x15a",
+    "0x15b"
+   ],
+   "guard_bytes": "1b20680100001000000100680100001000000100800f5213135e005e0002de0769697900"
+  }
+ ],
+ "twin": "0x8d0 is the long-line twin of 0x8c0: same sensor window and read-out (the five modes of L5 share them), line length 360 instead of 340, 23.976p with the 60 Hz table and 24.000p with the 50 Hz one, like 0x8c0 (the other three modes of L5 run at {'0x820': '29.9700', '0x880': '29.9700', '0x890': '14.9850'})",
+ "verified_against_dumps": [
+  {
+   "dump": "A",
+   "folder": "CT6_20261130T101902Z_fx30_dump",
+   "mode": "0x820",
+   "compared_with": "ntsc stock",
+   "positions": 0,
+   "mismatches": []
+  },
+  {
+   "dump": "A",
+   "folder": "CT6_20261130T101902Z_fx30_dump",
+   "mode": "0x880",
+   "compared_with": "ntsc stock",
+   "positions": 0,
+   "mismatches": []
+  },
+  {
+   "dump": "A",
+   "folder": "CT6_20261130T101902Z_fx30_dump",
+   "mode": "0x890",
+   "compared_with": "ntsc stock",
+   "positions": 0,
+   "mismatches": []
+  },
+  {
+   "dump": "A",
+   "folder": "CT6_20261130T101902Z_fx30_dump",
+   "mode": "0x8c0",
+   "compared_with": "ntsc stock",
+   "positions": 38,
+   "mismatches": []
+  },
+  {
+   "dump": "A",
+   "folder": "CT6_20261130T101902Z_fx30_dump",
+   "mode": "0x8d0",
+   "compared_with": "ntsc stock",
+   "positions": 45,
+   "mismatches": []
+  },
+  {
+   "dump": "B",
+   "folder": "CT6_20261130T102157Z_fx30_dump",
+   "mode": "0x820",
+   "compared_with": "pal stock",
+   "positions": 0,
+   "mismatches": []
+  },
+  {
+   "dump": "B",
+   "folder": "CT6_20261130T102157Z_fx30_dump",
+   "mode": "0x880",
+   "compared_with": "pal stock",
+   "positions": 0,
+   "mismatches": []
+  },
+  {
+   "dump": "B",
+   "folder": "CT6_20261130T102157Z_fx30_dump",
+   "mode": "0x890",
+   "compared_with": "pal stock",
+   "positions": 0,
+   "mismatches": []
+  },
+  {
+   "dump": "B",
+   "folder": "CT6_20261130T102157Z_fx30_dump",
+   "mode": "0x8c0",
+   "compared_with": "pal stock",
+   "positions": 38,
+   "mismatches": []
+  },
+  {
+   "dump": "B",
+   "folder": "CT6_20261130T102157Z_fx30_dump",
+   "mode": "0x8d0",
+   "compared_with": "pal stock",
+   "positions": 45,
+   "mismatches": []
+  },
+  {
+   "dump": "G2",
+   "folder": "CT6_20261130T121756Z_fx30_dump",
+   "mode": "0x820",
+   "compared_with": "ntsc design",
+   "positions": 24,
+   "mismatches": []
+  },
+  {
+   "dump": "G2",
+   "folder": "CT6_20261130T121756Z_fx30_dump",
+   "mode": "0x880",
+   "compared_with": "ntsc design",
+   "positions": 24,
+   "mismatches": []
+  },
+  {
+   "dump": "G2",
+   "folder": "CT6_20261130T121756Z_fx30_dump",
+   "mode": "0x890",
+   "compared_with": "ntsc design",
+   "positions": 24,
+   "mismatches": []
+  },
+  {
+   "dump": "G2",
+   "folder": "CT6_20261130T121756Z_fx30_dump",
+   "mode": "0x8c0",
+   "compared_with": "ntsc design",
+   "positions": 59,
+   "mismatches": []
+  },
+  {
+   "dump": "G2",
+   "folder": "CT6_20261130T121756Z_fx30_dump",
+   "mode": "0x8d0",
+   "compared_with": "ntsc design",
+   "positions": 63,
+   "mismatches": []
+  }
+ ],
+ "not_touched": [
+  "the 9 table/register sites of L5",
+  "the window fields of every record (+0x6 +0x7 +0x66 +0x67 +0x8c +0xf6 +0xf7 +0x102 +0x103 +0x10e +0x142 +0x143 +0x15a +0x15b)",
+  "records of the other 26 modes, among them 0x28c0 / 0x28d0 / 0x5c0 / 0x5d0 (same timing rows, not open-gate modes)",
+  "the timing tables 0xd11528 / 0xd11810 themselves",
+  "the sensor registers 0x3a / 0x3c that differ between the A and B dumps (written by other code)"
+ ],
+ "unknowns": [
+  "Whether the sensor's clock follows the stored record. The record is what the camera's calculator gives with the 50 Hz row (verified against the B dump); whether the code that programs the sensor reads +0x30 / +0xd0 of THIS record when the mode is entered, or recomputes from the table or from a family flag elsewhere, is not known. Only a clip with audio can tell (expected drift 7 frames in 5 minutes if it works).",
+  "The registers 0x3a / 0x3c (1207 in A, 1199 in B) are written by code outside the register matrix and are not changed here.",
+  "The rest of the camera (encoder, MP4 timescale 24000/1001, audio, timecode, HDMI, screen) stays at 23.976: one frame more every ~41.7 s.",
+  "Whether the camera tolerates that (dropped frame, error, stop, restart) is not known.",
+  "The records are rewritten by the camera when the frame-rate family changes: changing File Format after W5 can undo it, as it can undo L5.",
+  "When the camera reads the records: L5's flow (apply in STILL, then MOVIE) worked on 30/11; W5 is meant for the same moment (after L5, before MOVIE).",
+  "The bench proves the library against a model memory, not the camera. The DMA model is the one of the L5 bench."
+ ]
+}

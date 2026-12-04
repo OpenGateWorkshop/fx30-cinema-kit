@@ -1,0 +1,1316 @@
+{
+ "versione": 1,
+ "fasce": [
+  {
+   "id": "b3840-1.66",
+   "base": 3840,
+   "rapporto": "1.66",
+   "nome": "1.66 su 3.8K",
+   "file": [
+    3840,
+    2320
+   ],
+   "sensore": {
+    "righe": 3596,
+    "dalla": 282
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_166_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band166"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_166_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band166-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_166_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band166-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_166_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band166-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b3840-1.85",
+   "base": 3840,
+   "rapporto": "1.85",
+   "nome": "1.85 su 3.8K",
+   "file": [
+    3840,
+    2080
+   ],
+   "sensore": {
+    "righe": 3224,
+    "dalla": 466
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_185_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band185"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_185_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band185-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_185_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band185-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_185_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band185-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b3840-1.90",
+   "base": 3840,
+   "rapporto": "1.9",
+   "nome": "1.90 su 3.8K",
+   "file": [
+    3840,
+    2032
+   ],
+   "sensore": {
+    "righe": 3140,
+    "dalla": 510
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_190_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band190"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_190_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band190-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_190_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band190-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_190_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band190-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "riuscita"
+   }
+  },
+  {
+   "id": "b3840-2.00",
+   "base": 3840,
+   "rapporto": "2",
+   "nome": "2.00 su 3.8K",
+   "file": [
+    3840,
+    1920
+   ],
+   "sensore": {
+    "righe": 2964,
+    "dalla": 598
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_200_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band200"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_200_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band200-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_200_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band200-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_200_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band200-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b3840-2.10",
+   "base": 3840,
+   "rapporto": "2.1",
+   "nome": "2.10 su 3.8K",
+   "file": [
+    3840,
+    1824
+   ],
+   "sensore": {
+    "righe": 2828,
+    "dalla": 666
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_210_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band210"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_210_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band210-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_210_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band210-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_210_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band210-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b3840-2.20",
+   "base": 3840,
+   "rapporto": "2.2",
+   "nome": "2.20 su 3.8K",
+   "file": [
+    3840,
+    1744
+   ],
+   "sensore": {
+    "righe": 2716,
+    "dalla": 718
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_220_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band220"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_220_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band220-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_220_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band220-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_220_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band220-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b3840-2.35",
+   "base": 3840,
+   "rapporto": "2.35",
+   "nome": "2.35 su 3.8K",
+   "file": [
+    3840,
+    1632
+   ],
+   "sensore": {
+    "righe": 2532,
+    "dalla": 814
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_235_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band235"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_235_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band235-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_235_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band235-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_235_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band235-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b3840-2.39",
+   "base": 3840,
+   "rapporto": "2.39",
+   "nome": "2.39 su 3.8K",
+   "file": [
+    3840,
+    1600
+   ],
+   "sensore": {
+    "righe": 2480,
+    "dalla": 838
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_240_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_240_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_240_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_240_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "riuscita"
+   }
+  },
+  {
+   "id": "b3840-2.40",
+   "base": 3840,
+   "rapporto": "2.4",
+   "nome": "2.40 su 3.8K",
+   "file": [
+    3840,
+    1600
+   ],
+   "sensore": {
+    "righe": 2480,
+    "dalla": 838
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_240_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_240_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_240_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_240_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band240-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "riuscita"
+   }
+  },
+  {
+   "id": "b3840-2.66",
+   "base": 3840,
+   "rapporto": "2.66",
+   "nome": "2.66 su 3.8K",
+   "file": [
+    3840,
+    1440
+   ],
+   "sensore": {
+    "righe": 2240,
+    "dalla": 958
+   },
+   "formato_menu": "XAVC S/HS 4K 23.98p",
+   "kit": "3.8K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band_266_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band266"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band_266_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band266-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band_266_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band266-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band_266_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band266-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-1.78",
+   "base": 5760,
+   "rapporto": "1.78",
+   "nome": "1.78 su 5.7K",
+   "file": [
+    5760,
+    3264
+   ],
+   "sensore": {
+    "righe": 3388,
+    "dalla": 382
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_178_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-178"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_178_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-178-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_178_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-178-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_178_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-178-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-1.90",
+   "base": 5760,
+   "rapporto": "1.9",
+   "nome": "1.90 su 5.7K",
+   "file": [
+    5760,
+    3072
+   ],
+   "sensore": {
+    "righe": 3156,
+    "dalla": 502
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_190_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-190"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_190_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-190-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_190_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-190-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_190_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-190-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-2.00",
+   "base": 5760,
+   "rapporto": "2",
+   "nome": "2.00 su 5.7K",
+   "file": [
+    5760,
+    2880
+   ],
+   "sensore": {
+    "righe": 2964,
+    "dalla": 598
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_200_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-200"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_200_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-200-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_200_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-200-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_200_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-200-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-2.10",
+   "base": 5760,
+   "rapporto": "2.1",
+   "nome": "2.10 su 5.7K",
+   "file": [
+    5760,
+    2752
+   ],
+   "sensore": {
+    "righe": 2844,
+    "dalla": 658
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_210_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-210"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_210_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-210-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_210_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-210-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_210_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-210-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-2.20",
+   "base": 5760,
+   "rapporto": "2.2",
+   "nome": "2.20 su 5.7K",
+   "file": [
+    5760,
+    2624
+   ],
+   "sensore": {
+    "righe": 2716,
+    "dalla": 718
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_220_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-220"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_220_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-220-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_220_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-220-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_220_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-220-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-2.35",
+   "base": 5760,
+   "rapporto": "2.35",
+   "nome": "2.35 su 5.7K",
+   "file": [
+    5760,
+    2496
+   ],
+   "sensore": {
+    "righe": 2580,
+    "dalla": 790
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_235_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-235"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_235_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-235-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_235_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-235-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_235_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-235-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-2.39",
+   "base": 5760,
+   "rapporto": "2.39",
+   "nome": "2.39 su 5.7K",
+   "file": [
+    5760,
+    2432
+   ],
+   "sensore": {
+    "righe": 2532,
+    "dalla": 814
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_239_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-239"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_239_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-239-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_239_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-239-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_239_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-239-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-2.50",
+   "base": 5760,
+   "rapporto": "2.5",
+   "nome": "2.50 su 5.7K",
+   "file": [
+    5760,
+    2304
+   ],
+   "sensore": {
+    "righe": 2376,
+    "dalla": 890
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_250_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-250"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_250_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-250-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_250_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-250-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_250_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-250-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "non provata"
+   }
+  },
+  {
+   "id": "b5760-2.66",
+   "base": 5760,
+   "rapporto": "2.66",
+   "nome": "2.66 su 5.7K",
+   "file": [
+    5760,
+    2176
+   ],
+   "sensore": {
+    "righe": 2248,
+    "dalla": 954
+   },
+   "formato_menu": "XAVC HS/S 4K 23.98p, sopra il 5.7K",
+   "kit": "5.7K",
+   "azioni": {
+    "apply": {
+     "cmd": "cinema_band57_266_apply.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-266"
+     ]
+    },
+    "schermo": {
+     "cmd": "cinema_band57_266_screen.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-266-screen"
+     ]
+    },
+    "putback": {
+     "cmd": "cinema_band57_266_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-266-putback"
+     ]
+    },
+    "putback_schermo": {
+     "cmd": "cinema_band57_266_screen_putback.cmd",
+     "argv": [
+      "-I",
+      "-B",
+      "tools\\camera_tests\\CT6_memory_read_check\\fx30_apply.py",
+      "band57-266-screen-putback"
+     ]
+    }
+   },
+   "verifica": {
+    "cmd": "dump_info_57.cmd",
+    "argv": [
+     "-I",
+     "-B",
+     "tools\\camera_tests\\CT6_memory_read_check\\fx30_run.py",
+     "dump57",
+     "--go",
+     "--firmware-shown",
+     "{firmware}"
+    ]
+   },
+   "stato": {
+    "camera": "riuscita"
+   }
+  }
+ ]
+}

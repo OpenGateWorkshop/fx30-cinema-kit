@@ -1,0 +1,394 @@
+{
+ "design": "indicatore_basso_fx30_v1",
+ "build": "fx30_601",
+ "camera": "ILME-FX30 (FX30), firmware 6.01",
+ "kind": "ram_words",
+ "title": "FX30 6.01, screen mode marker on top of the screen step S16 (lcd32dsq_fx30_v1): the 3:2 live view at the bottom of the 4:3 rear panel (84-row band above), and the focus and tracking frames' 16:9 entries of rows 0 and 2 moved with it",
+ "artifact": "cpapp-b.bin 6.01 as loaded in coprocessor RAM. The code word's stock bytes come from the RAM dumps (cp_display1_001e3000), not from the firmware file; the frame words are S16's applied bytes (its header)",
+ "generated_by": "windows/tools/indicatore/costruisci_indicatore.py",
+ "derived_from": {
+  "design": "lcd32dsq_fx30_v1"
+ },
+ "status": "generated without the firmware files",
+ "meaning": "5.7K with the 50M -> 150 Mbit/s step",
+ "levels": {
+  "apply": 516,
+  "put_back": 517,
+  "step_names": [
+   "G16",
+   "G17"
+  ]
+ },
+ "needs": "S16 applied (every one of its 30 words): the marker is applied on top of it and put back to it; S17 refuses while it is on",
+ "summary": {
+  "sites": 7,
+  "bytes": 28,
+  "guards": 59,
+  "live_view_4x3_panel": [
+   0,
+   84,
+   1024,
+   684
+  ],
+  "frame_rectangle_rows_0_and_2": [
+   0,
+   52,
+   640,
+   428
+  ]
+ },
+ "sites": [
+  {
+   "ram_address": "0x1e3100",
+   "old": "d0704008",
+   "new": "d0700000",
+   "note": "picture-ratio function 0x1e3024, vertical letterbox path: lsrs r0, r0, #1 -> movs r0, r0 (the live view's y: (H - h) / 2 -> H - h)"
+  },
+  {
+   "ram_address": "0xde78f4",
+   "old": "00001a00",
+   "new": "00003400",
+   "note": "cpActAfWindow (focus area frames), row 0 (rear output, 4:3 panel), 16:9 column, x, y: S16's (0, 26, 640, 428) to (0, 52, 640, 428)"
+  },
+  {
+   "ram_address": "0xde7944",
+   "old": "00001a00",
+   "new": "00003400",
+   "note": "cpActAfWindow (focus area frames), row 2 (second output), 16:9 column, x, y: S16's (0, 26, 640, 428) to (0, 52, 640, 428)"
+  },
+  {
+   "ram_address": "0xde796c",
+   "old": "00001a00",
+   "new": "00003400",
+   "note": "cpActAfWindowRemoteSend, row 0 (rear output, 4:3 panel), 16:9 column, x, y: S16's (0, 26, 640, 428) to (0, 52, 640, 428)"
+  },
+  {
+   "ram_address": "0xde79bc",
+   "old": "00001a00",
+   "new": "00003400",
+   "note": "cpActAfWindowRemoteSend, row 2 (second output), 16:9 column, x, y: S16's (0, 26, 640, 428) to (0, 52, 640, 428)"
+  },
+  {
+   "ram_address": "0xde79e4",
+   "old": "00001a00",
+   "new": "00003400",
+   "note": "cpActTrackingFrame (tracking and face frames), row 0 (rear output, 4:3 panel), 16:9 column, x, y: S16's (0, 26, 640, 428) to (0, 52, 640, 428)"
+  },
+  {
+   "ram_address": "0xde7a34",
+   "old": "00001a00",
+   "new": "00003400",
+   "note": "cpActTrackingFrame (tracking and face frames), row 2 (second output), 16:9 column, x, y: S16's (0, 26, 640, 428) to (0, 52, 640, 428)"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x1e3048",
+   "bytes": "4ff0020e",
+   "note": "S16 applied: picture-ratio function, 16:9 picture: numerator 9 -> 2"
+  },
+  {
+   "ram_address": "0x1e304c",
+   "bytes": "032007e0",
+   "note": "S16 applied: picture-ratio function, 16:9 picture: denominator 16 -> 3"
+  },
+  {
+   "ram_address": "0x1e2f38",
+   "bytes": "4ff0010a",
+   "note": "S16 applied: de-squeeze 2.0x (the default ratio, used only by code 4): 3 -> 1"
+  },
+  {
+   "ram_address": "0x1e2f3c",
+   "bytes": "0325dfe8",
+   "note": "S16 applied: de-squeeze 2.0x: 8 -> 3 (1/3: 3:1, the whole 3:2 frame)"
+  },
+  {
+   "ram_address": "0x1e2f90",
+   "bytes": "4ff0140a",
+   "note": "S16 applied: de-squeeze 1.3x, 16:9 picture: 45 -> 20"
+  },
+  {
+   "ram_address": "0x1e2f94",
+   "bytes": "272506e0",
+   "note": "S16 applied: de-squeeze 1.3x: 104 -> 39 (height = width x 20/39: 1.95:1)"
+  },
+  {
+   "ram_address": "0x1e2f98",
+   "bytes": "4ff0040a",
+   "note": "S16 applied: de-squeeze 1.5x, 16:9 picture: 3 -> 4"
+  },
+  {
+   "ram_address": "0x1e2f9c",
+   "bytes": "092502e0",
+   "note": "S16 applied: de-squeeze 1.5x: 8 -> 9 (4/9: 2.25:1)"
+  },
+  {
+   "ram_address": "0x1e2fa0",
+   "bytes": "4ff0280a",
+   "note": "S16 applied: de-squeeze 1.6x (1.65), 16:9 picture: 15 -> 40"
+  },
+  {
+   "ram_address": "0x1e2fa4",
+   "bytes": "63257869",
+   "note": "S16 applied: de-squeeze 1.6x (1.65): 44 -> 99 (40/99: 2.475:1)"
+  },
+  {
+   "ram_address": "0x663b0c",
+   "bytes": "05285ad1",
+   "note": "S16 applied: 2.0x centre crop, first path: code 4 -> 5 (never): no crop"
+  },
+  {
+   "ram_address": "0x663b3c",
+   "bytes": "41e00528",
+   "note": "S16 applied: 2.0x centre crop, second path: code 4 -> 5 (never): no crop"
+  },
+  {
+   "ram_address": "0xde78f8",
+   "bytes": "8002ac01",
+   "note": "S16 applied: cpActAfWindow (focus area frames), row 0 (rear output, 4:3 panel), 16:9 column, w, h: (0, 60, 640, 360) to (0, 26, 640, 428) (FX3 0xd2e52c)"
+  },
+  {
+   "ram_address": "0xde791c",
+   "bytes": "00000000",
+   "note": "S16 applied: cpActAfWindow (focus area frames), row 1 (rear output, 3:2 panel), 16:9 column, x, y: (0, 38, 640, 404) to (0, 0, 640, 480) (FX3 0xd2e550)"
+  },
+  {
+   "ram_address": "0xde7920",
+   "bytes": "8002e001",
+   "note": "S16 applied: cpActAfWindow (focus area frames), row 1 (rear output, 3:2 panel), 16:9 column, w, h: (0, 38, 640, 404) to (0, 0, 640, 480) (FX3 0xd2e554)"
+  },
+  {
+   "ram_address": "0xde7948",
+   "bytes": "8002ac01",
+   "note": "S16 applied: cpActAfWindow (focus area frames), row 2 (second output), 16:9 column, w, h: (0, 60, 640, 360) to (0, 26, 640, 428) (FX3 0xd2e57c)"
+  },
+  {
+   "ram_address": "0xde7970",
+   "bytes": "8002ac01",
+   "note": "S16 applied: cpActAfWindowRemoteSend (the same frames for a remote viewer), row 0 (rear output, 4:3 panel), 16:9 column, w, h: (0, 60, 640, 360) to (0, 26, 640, 428) (FX3 0xd2e5a4)"
+  },
+  {
+   "ram_address": "0xde7994",
+   "bytes": "00000000",
+   "note": "S16 applied: cpActAfWindowRemoteSend (the same frames for a remote viewer), row 1 (rear output, 3:2 panel), 16:9 column, x, y: (0, 38, 640, 404) to (0, 0, 640, 480) (FX3 0xd2e5c8)"
+  },
+  {
+   "ram_address": "0xde7998",
+   "bytes": "8002e001",
+   "note": "S16 applied: cpActAfWindowRemoteSend (the same frames for a remote viewer), row 1 (rear output, 3:2 panel), 16:9 column, w, h: (0, 38, 640, 404) to (0, 0, 640, 480) (FX3 0xd2e5cc)"
+  },
+  {
+   "ram_address": "0xde79c0",
+   "bytes": "8002ac01",
+   "note": "S16 applied: cpActAfWindowRemoteSend (the same frames for a remote viewer), row 2 (second output), 16:9 column, w, h: (0, 60, 640, 360) to (0, 26, 640, 428) (FX3 0xd2e5f4)"
+  },
+  {
+   "ram_address": "0xde79e8",
+   "bytes": "8002ac01",
+   "note": "S16 applied: cpActTrackingFrame (tracking and face frames), row 0 (rear output, 4:3 panel), 16:9 column, w, h: (0, 60, 640, 360) to (0, 26, 640, 428) (FX3 0xd2e61c)"
+  },
+  {
+   "ram_address": "0xde7a0c",
+   "bytes": "00000000",
+   "note": "S16 applied: cpActTrackingFrame (tracking and face frames), row 1 (rear output, 3:2 panel), 16:9 column, x, y: (0, 38, 640, 404) to (0, 0, 640, 480) (FX3 0xd2e640)"
+  },
+  {
+   "ram_address": "0xde7a10",
+   "bytes": "8002e001",
+   "note": "S16 applied: cpActTrackingFrame (tracking and face frames), row 1 (rear output, 3:2 panel), 16:9 column, w, h: (0, 38, 640, 404) to (0, 0, 640, 480) (FX3 0xd2e644)"
+  },
+  {
+   "ram_address": "0xde7a38",
+   "bytes": "8002ac01",
+   "note": "S16 applied: cpActTrackingFrame (tracking and face frames), row 2 (second output), 16:9 column, w, h: (0, 60, 640, 360) to (0, 26, 640, 428) (FX3 0xd2e66c)"
+  },
+  {
+   "ram_address": "0x1e30fc",
+   "bytes": "801a00eb",
+   "note": "the other centring instruction stays stock (the other marker is not applied)"
+  },
+  {
+   "ram_address": "0x1e30ec",
+   "bytes": "acf800000020acf80200acf8063080bd",
+   "note": "code around the centring, as in the 16 RAM dumps"
+  },
+  {
+   "ram_address": "0x1e3104",
+   "bytes": "acf802000020acf80000acf8041080bd",
+   "note": "code around the centring, as in the 16 RAM dumps"
+  },
+  {
+   "ram_address": "0x1e3024",
+   "bytes": "80b56f46d7f80cc0052b2fd84ff0030e",
+   "note": "first 16 bytes of the picture-ratio function 0x1e3024, as in the file"
+  },
+  {
+   "ram_address": "0x1e3038",
+   "bytes": "03f01303070b2b0f4ff0020e03200be0",
+   "note": "the ratio function's case table and its own 3:2 case (lr 2, r0 3), as in the file"
+  },
+  {
+   "ram_address": "0x1e3050",
+   "bytes": "01204ff0010e03e04ff0870e4ff48070",
+   "note": "the ratio function after the 16:9 case (1:1 and 17:9 cases), as in the file"
+  },
+  {
+   "ram_address": "0x1e2ce8",
+   "bytes": "02468a4201d1002070470020052918d8",
+   "note": "first 16 bytes of the fit-mode function 0x1e2ce8, as in the file"
+  },
+  {
+   "ram_address": "0x1e2d38",
+   "bytes": "0300000003000000",
+   "note": "fit mode of a 16:9 picture on a 4:3 and on a 3:2 panel: 3, 3 (letterbox: what makes the ratio count), as in the file"
+  },
+  {
+   "ram_address": "0x1e2f10",
+   "bytes": "f0b503af2de90007d7f810900c461e46",
+   "note": "first 16 bytes of the de-squeeze calculator 0x1e2f10, as in the file"
+  },
+  {
+   "ram_address": "0x1e2f20",
+   "bytes": "d9f80000d0f85817484688470078d7f8",
+   "note": "the calculator's read of the de-squeeze code (accessor slot 0x758) and its range check, as in the file"
+  },
+  {
+   "ram_address": "0x1e2f40",
+   "bytes": "00f0020b1332022e22d0052e15d140f2",
+   "note": "the code table and the 1.3x 17:9 branch (17:9 ratios left alone), as in the file"
+  },
+  {
+   "ram_address": "0x1e2f80",
+   "bytes": "a8f80200200ca8f80440a8f8060045e0",
+   "note": "the whole-output path before the 16:9 ratios, as in the file"
+  },
+  {
+   "ram_address": "0x1e2fa8",
+   "bytes": "a8f80440042819d1d9f80000d0f89816",
+   "note": "the height calculation after the ratios, as in the file"
+  },
+  {
+   "ram_address": "0x663adc",
+   "bytes": "03af4df8048d164680460d46304613f0",
+   "note": "the input-crop function 0x663ada from its second halfword (de-squeeze active test), as in the file"
+  },
+  {
+   "ram_address": "0x663afc",
+   "bytes": "3068d0f85817304688470078012c18d1",
+   "note": "the crop function's read of the de-squeeze code, up to the first code test, as in the file"
+  },
+  {
+   "ram_address": "0x663b10",
+   "bytes": "a87f05282dd0022855d1b8f80c10b8f8",
+   "note": "the first crop path after the code test, as in the file"
+  },
+  {
+   "ram_address": "0x663b44",
+   "bytes": "1200062101eb80004af6ab21caf6aa21",
+   "note": "the second crop path after the code test (width = (4h + 6) / 3), as in the file"
+  },
+  {
+   "ram_address": "0xde78ec",
+   "bytes": "6a000000ac01ac01",
+   "note": "cpActAfWindow row 0, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde78fc",
+   "bytes": "0000470080025201",
+   "note": "cpActAfWindow row 0, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde7914",
+   "bytes": "6b000000aa01e001",
+   "note": "cpActAfWindow row 1, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde7924",
+   "bytes": "0000320080027c01",
+   "note": "cpActAfWindow row 1, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde793c",
+   "bytes": "6a001a00ac01ac01",
+   "note": "cpActAfWindow row 2, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde794c",
+   "bytes": "0000470080025201",
+   "note": "cpActAfWindow row 2, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde7964",
+   "bytes": "6a000000ac01ac01",
+   "note": "cpActAfWindowRemoteSend row 0, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde7974",
+   "bytes": "0000470080025201",
+   "note": "cpActAfWindowRemoteSend row 0, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde798c",
+   "bytes": "6b000000aa01e001",
+   "note": "cpActAfWindowRemoteSend row 1, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde799c",
+   "bytes": "0000320080027c01",
+   "note": "cpActAfWindowRemoteSend row 1, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde79b4",
+   "bytes": "6a001a00ac01ac01",
+   "note": "cpActAfWindowRemoteSend row 2, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde79c4",
+   "bytes": "0000470080025201",
+   "note": "cpActAfWindowRemoteSend row 2, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde79dc",
+   "bytes": "6a000000ac01ac01",
+   "note": "cpActTrackingFrame row 0, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde79ec",
+   "bytes": "0000470080025201",
+   "note": "cpActTrackingFrame row 0, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde7a04",
+   "bytes": "6b000000aa01e001",
+   "note": "cpActTrackingFrame row 1, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde7a14",
+   "bytes": "0000320080027c01",
+   "note": "cpActTrackingFrame row 1, the entry after the 16:9 entry (17:9), as in the file"
+  },
+  {
+   "ram_address": "0xde7a2c",
+   "bytes": "6a001a00ac01ac01",
+   "note": "cpActTrackingFrame row 2, the entry before the 16:9 entry (1:1), as in the file"
+  },
+  {
+   "ram_address": "0xde7a3c",
+   "bytes": "0000470080025201",
+   "note": "cpActTrackingFrame row 2, the entry after the 16:9 entry (17:9), as in the file"
+  }
+ ],
+ "not_shown": [
+  "anything on a camera",
+  "whether another stage re-centres the picture",
+  "whether the second output (row 2) uses this function",
+  "whether stills (3:2) go through this path"
+ ],
+ "proofs": [
+  "le 30 parole e le 32 guardie di S16 sono quelle del design pubblicato lcd32dsq_fx30_v1 e della sua intestazione",
+  "indicatore_alto_fx30_v1: 0x1e30fc subs r0, r0, r2 -> movs r0, #0 (801a00eb -> 002000eb); l'altra mezza parola della parola resta 00eb",
+  "indicatore_basso_fx30_v1: 0x1e3102 lsrs r0, r0, #1 -> movs r0, r0 (d0704008 -> d0700000); l'altra mezza parola della parola resta d070",
+  "layout (con un dump in cui S16 è applicato): la funzione del rapporto del dump, eseguita con Unicorn sul pannello 1024 x 768, dà la 3:2 a (0, 42, 1024, 684) con S16, (0, 0, 1024, 684) con la variante alta, (0, 84, 1024, 684) con la bassa; si spostano gli aspetti 1, 2 e 5; sul pannello 3:2 (960 x 640) la 3:2 non si sposta (solo la 17:9, aspetto 5). Sulla griglia 640 x 480: y 0 e 52,5, altezza 427,5 -> voci (0, 0, 640, 428) e (0, 52, 640, 428)",
+  "dump veri del 30/11 e 01/12: il codice intorno alla centratura (0x1e30e4-0x1e3113) è lo stesso in tutti; dove S16 è applicato i 7 siti hanno i byte di partenza e le 59 guardie tornano; dove lo schermo è stock la prima guardia che non torna è 0x1e3048 (le due varianti rifiutano)"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "build": "fx30_601",
+ "camera": "ILME-FX30 (FX30), firmware 6.01",
+ "kind": "ram_words",
+ "artifact": "cpapp-b.bin, RAM only: these bytes are not in the file",
+ "emulated_image_sha256": "2877ba56332e9157bfea7610b2ac8561e6edfbea9c26ff8bafa0531f8fe3a247",
+ "table": "movie size table 0x155d40c (base 0x155d3bc + 0x50; 0x4644bc fills it; the reader's tbh 0x480a36, case 3, loads base + 0x88 = 0x155d444)",
+ "precondition": "none of its own: the table is read when a movie request is set up; write it with the camera in stills, as on the A7 IV",
+ "restore": "write the old word back, or cold boot (the set-up fills the table again at start-up)",
+ "design": "outsz2560sq_fx30_v1",
+ "title": "Output size of the stock 4K size class: 3840x2160 to 2560x2560 (1:1), in the coprocessor's movie size table (RAM) (FX30 6.01): the narrow-format test T2",
+ "generated_by": "windows/tools/stretti/costruisci_t2.py",
+ "derived_from": {
+  "design": "outsz2560_fx30_v1"
+ },
+ "status": "generated without the firmware files",
+ "levels": {
+  "apply": 6116,
+  "put_back": 6117,
+  "step_names": [
+   "SQ16",
+   "SQ17"
+  ]
+ },
+ "summary": {
+  "sites": 1,
+  "bytes": 4,
+  "output_size": [
+   2560,
+   2560
+  ],
+  "picture_bytes_2560x2560_at_1.5_bytes": 9830400,
+  "stock_output_unit_bytes": 13271040,
+  "goes_with": [
+   "ogsq_fx30_v2 (L5, the open gate's sensor side) and hratio32_og_fx30_v1 (J5, the horizontal ratio 3/2)",
+   "no unit change: 2560 x 2560 (9830400 bytes at 1.5 bytes a pixel) is smaller than the stock 3840 x 2160; the output buffer id 0x2d9 stays (a guard)",
+   "the scaler's unit count stays 0 (two units): 2560 is a multiple of 64 (a guard)"
+  ]
+ },
+ "sites": [
+  {
+   "ram_address": "0x155d444",
+   "old": "000f7008",
+   "new": "000a000a",
+   "note": "size class 3, second entry: output width and height 3840 x 2160 -> 2560 x 2560 [A7 IV 0x143c7bc]"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x155d43c",
+   "bytes": "000f70083e040000",
+   "note": "the entry before: 3840, 2160, memory id 0x43e [A7 IV 0x143c7b4]"
+  },
+  {
+   "ram_address": "0x155d448",
+   "bytes": "d9020000",
+   "note": "this entry's memory id, 0x2d9 [A7 IV 0x143c7c0]"
+  },
+  {
+   "ram_address": "0x155d630",
+   "bytes": "00000000",
+   "note": "scaler unit count 0 (two units: widths multiple of 64), as read on the stock and open-gate dumps"
+  }
+ ],
+ "proofs": [
+  "la parola (u16 larghezza, u16 altezza) riscritta con 3840 x 2560 ridà la parola di outsz2560_fx30_v1",
+  "2560 e 2560 sono multipli di 64 (due unità di scaler; sul 5.7K solo altezze multiple di 64 registrano)"
+ ],
+ "not_shown": [
+  "anything on a camera",
+  "whether the second stage cuts the 3/2 front end to 2891 columns centred as T1 showed, and the output unit then scales it to 2560 x 2560 with square pixels"
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "design": "bitrate57_150m_hs420_fx30_v1",
+ "title": "XAVC HS 4K, 24p (23.98p), 50M 4:2:0 10 bit a 150 Mbit/s sopra il 5.7K (K19 = ogfile57r300m1_fx30_v4): il blocco del bitrate della riga di profilo (obiettivo, HRD, CPB) con i valori della voce Sony da 150 Mbit/s (classe 23)",
+ "generated_by": "modding/fx30/build_bitrate57_fx30.py <lettura delle tabelle dell'encoder>",
+ "family": "hs",
+ "build": "fx30_601",
+ "status": "generated without the firmware files",
+ "format": "XAVC HS 4K (HEVC) 4:2:0 10-bit, 23.98p",
+ "goes_on_top_of": "ogfile57r300m1_fx30_v4 (K19), con og57n_fx30_v1 (K5), og57cp_fx30_v1 (K16) e S16: il 5.7K dell'autore applicato",
+ "steps": {
+  "apply": "Q19",
+  "put_back": "Q20",
+  "readcheck_levels": [
+   143,
+   144
+  ],
+  "code": "readcheck.c livelli 19 (apply) / 20 (put back), compilati con -DLEVEL=143 / 144 (RC_SHOWN, RC_K2)"
+ },
+ "source_of_the_bytes": {
+  "table_bytes": "una lettura delle tabelle dell'encoder della camera (cartella con avcam_tables_av-cam_bin_390000.bin e encdump_spans.json: av-cam.bin 0x390000 + 0x46000, gli stessi byte del file 6.01)",
+  "k19_state": "E36 con i 296 byte «new» av-cam.bin del design ogfile57r300m1_fx30_v4 (tutti i 296 «old» uguali a E36)",
+  "new_block": "il blocco della classe 23 di Sony (HEVC 3840x2160, 150 / 160 / 160 Mbit/s), descrittori [431, 432, 433, 434, 435, 436], uguale in tutte le sue righe",
+  "why_this_block": [
+   "è l'unica voce HEVC in camera fra 120 e 170 Mbit/s (le altre vicine: classe 24 = 140 Mbit/s 4:2:2, classe 21 = 200)",
+   "il blocco dipende dalla classe, non dalla crominanza: le classi [6, 15, 21, 26, 32, 33, 34, 39, 53, 111] hanno righe 4:2:0 e 4:2:2 con lo stesso blocco",
+   "a 23.98p le righe di classi diverse (stessa crominanza) differiscono solo per classe +0x14, chiave +0x20 e blocco: 9 coppie, 0 con altri byte diversi",
+   "è lo schema di K19: copiare per intero il blocco di una voce Sony esistente (K19 per il 100M: le righe 5760x3240 della classe 15, 300 / 339,9 / 340)"
+  ]
+ },
+ "row": {
+  "descriptor": 521,
+  "descriptor_file_off": "0x3a4c68",
+  "profile_key": 102002,
+  "profile_file_off": "0x3cb4e8",
+  "quality_class": 34,
+  "menu": "XAVC HS 4K, 24p (23.98p), 50M 4:2:0 10 bit",
+  "chroma": "4:2:0 10-bit",
+  "rate": "23.98p (coding-rate code 5)"
+ },
+ "bit_rate": {
+  "fields": "+0xac obiettivo (scala, valore), +0xb4 HRD bit_rate (scala, valore_minus1), +0xbc CPB (scala, valore_minus1)",
+  "before_k19_state": {
+   "words": [
+    0,
+    781249,
+    6,
+    14159,
+    4,
+    226561
+   ],
+   "mbit_hrd_rule": [
+    50.0,
+    57.999,
+    58.0
+   ],
+   "mbit_author_rule": [
+    50.0,
+    57.995,
+    58.0
+   ]
+  },
+  "after": {
+   "words": [
+    1,
+    1171874,
+    8,
+    9764,
+    6,
+    156249
+   ],
+   "mbit_hrd_rule": [
+    150.0,
+    159.99,
+    160.0
+   ],
+   "mbit_author_rule": [
+    150.0,
+    159.973,
+    159.999
+   ]
+  },
+  "ratio_after_over_before": [
+   3.0,
+   2.758,
+   2.759
+  ],
+  "k19_for_comparison": "100M: 97 / 100 / 100 -> 300 / 339,9 / 340 (x3,09 / x3,40 / x3,40)",
+  "rule_if_no_sony_entry": "non usata: con la regola «x3» del K19 sull'obiettivo (50 -> 150) l'HRD e il CPB andrebbero calcolati (58 -> 174), valori che la camera non ha mai usato; la voce Sony esiste e si usa quella"
+ },
+ "level": {
+  "k19_state": 180,
+  "after": 180,
+  "changed": false,
+  "why": "150 / 160 Mbit/s stanno nel level 6.0 high tier (H.265 A.8/A.9, Main 10: HRD VCL fino a 240, NAL fino a 264 Mbit/s, CPB fino a 240 Mbit)",
+  "reference_entry_level": "le righe Sony della classe 23 hanno level 153 (5.1) perché sono 3840x2160 a 59.94 / 50p: il 5.1 viene dalla frequenza dei campioni, non dal bitrate. A 5760x3840 serve comunque il 6.x, e K19 ha già messo 180"
+ },
+ "tier": "high (+0x9f = 1), invariato",
+ "patches": [
+  {
+   "binary": "av-cam.bin",
+   "kind": "B1-rate",
+   "file_off": "0x3cb594",
+   "va": "0x3cb594",
+   "old": "00000000c1eb0b00",
+   "new": "01000000a2e11100",
+   "note": "profile key 102002 (#521, 4:2:0 10-bit, 23.98p, classe 34): obiettivo (bit rate medio) +0xac: (0, 781249) -> (1, 1171874), 50.000 -> 150.000 Mbit/s (i valori della classe 23 di Sony, descrittori [431, 432, 433, 434, 435, 436])",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B1-rate",
+   "file_off": "0x3cb59c",
+   "va": "0x3cb59c",
+   "old": "060000004f370000",
+   "new": "0800000024260000",
+   "note": "profile key 102002 (#521, 4:2:0 10-bit, 23.98p, classe 34): HRD: bit_rate_scale, bit_rate_value_minus1 +0xb4: (6, 14159) -> (8, 9764), 57.999 -> 159.990 Mbit/s (i valori della classe 23 di Sony, descrittori [431, 432, 433, 434, 435, 436])",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B1-rate",
+   "file_off": "0x3cb5a4",
+   "va": "0x3cb5a4",
+   "old": "0400000001750300",
+   "new": "0600000059620200",
+   "note": "profile key 102002 (#521, 4:2:0 10-bit, 23.98p, classe 34): CPB: cpb_size_scale, cpb_size_value_minus1 +0xbc: (4, 226561) -> (6, 156249), 58.000 -> 160.000 Mbit/s (i valori della classe 23 di Sony, descrittori [431, 432, 433, 434, 435, 436])",
+   "code": false
+  }
+ ],
+ "guards": {
+  "k19_sites_kind2": "296 av-cam.bin + 14 libmpr.so: R19/Q19 li vogliono come K19 li lascia; R20/Q20 tutti come K19 li lascia oppure tutti come nel file",
+  "k19_guards": "31 av-cam.bin + 41 libmpr.so, come nell'header di K19",
+  "row_and_descriptor": [
+   {
+    "file_off": "0x3cb4e8",
+    "bytes": "0e000000"
+   },
+   {
+    "file_off": "0x3cb4f0",
+    "bytes": "00000000050000000000000022000000"
+   },
+   {
+    "file_off": "0x3cb500",
+    "bytes": "0000000001000000728e0100ffffffff"
+   },
+   {
+    "file_off": "0x3cb510",
+    "bytes": "000100020000010100000000"
+   },
+   {
+    "file_off": "0x3cb524",
+    "bytes": "00000000000000000000000000000000"
+   },
+   {
+    "file_off": "0x3cb540",
+    "bytes": "00000000010000130000000000000000"
+   },
+   {
+    "file_off": "0x3cb550",
+    "bytes": "00000000000000000000000000000000"
+   },
+   {
+    "file_off": "0x3cb560",
+    "bytes": "00000000000000000000000001000001"
+   },
+   {
+    "file_off": "0x3cb570",
+    "bytes": "0100"
+   },
+   {
+    "file_off": "0x3cb576",
+    "bytes": "010102030004010000"
+   },
+   {
+    "file_off": "0x3cb580",
+    "bytes": "180018000802"
+   },
+   {
+    "file_off": "0x3cb587",
+    "bytes": "010101000001000000905f0100"
+   },
+   {
+    "file_off": "0x3cb5ac",
+    "bytes": "000000000000000000011a2780a90300"
+   },
+   {
+    "file_off": "0x3cb5bc",
+    "bytes": "000000000000000000000000013c0100"
+   },
+   {
+    "file_off": "0x3cb5cc",
+    "bytes": "01000001010101000101040300050000"
+   },
+   {
+    "file_off": "0x3cb5dc",
+    "bytes": "010101170f05120000000000"
+   },
+   {
+    "file_off": "0x3a4c68",
+    "bytes": "0e000000000000000500000000000000"
+   },
+   {
+    "file_off": "0x3a4c78",
+    "bytes": "22000000000000000100000000000000"
+   },
+   {
+    "file_off": "0x3a4c88",
+    "bytes": "0000000001000000"
+   },
+   {
+    "file_off": "0x3a4c94",
+    "bytes": "ffffffff0100000000000000"
+   },
+   {
+    "file_off": "0x3a4ca8",
+    "bytes": "0a0000000a0000000a0000000a000000"
+   },
+   {
+    "file_off": "0x3a4cb8",
+    "bytes": "0a0000000a0000000a00000000010000"
+   },
+   {
+    "file_off": "0x3a4cc8",
+    "bytes": "08000000010000000400000052020000"
+   },
+   {
+    "file_off": "0x3a4cd8",
+    "bytes": "0101000000000000"
+   },
+   {
+    "file_off": "0x3a4cea",
+    "bytes": "010102"
+   },
+   {
+    "file_off": "0x3a4cee",
+    "bytes": "00040001000000000000"
+   }
+  ],
+  "row_and_descriptor_bytes": 323,
+  "rule": "la riga di profilo (0x100) e il descrittore (0x90) per intero, tolti i siti di K19 (53 byte, già voci kind 2) e i 24 byte del passo"
+ },
+ "while_applied": [
+  "il menu XAVC HS 4K, 24p (23.98p), 50M 4:2:0 10 bit registra con obiettivo 150 Mbit/s (HRD e CPB 160) invece di 50 (58); tutto il resto del 5.7K come K19",
+  "il PROF, l'XML e il tempo residuo della scheda dicono ancora 50 Mbit/s (libmpr non è toccato, come con K19)",
+  "le altre impostazioni non cambiano; il 25p (#520 4:2:0 classe 34) non è toccato"
+ ],
+ "put_back": "Q20 (byte del 50M), oppure batteria fuori 10 s; dopo un K20 Q20 rimette lo stesso i byte (le voci di K19 risultano tutte come nel file)"
+}

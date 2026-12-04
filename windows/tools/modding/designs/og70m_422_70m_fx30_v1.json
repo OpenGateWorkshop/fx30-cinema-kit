@@ -1,0 +1,289 @@
+{
+ "design": "og70m_422_70m_fx30_v1",
+ "title": "Open gate 3840x2560 (L19 = ogfile2560_hs_s_fx30_v2): XAVC HS 4K, 24p (23.98p), 30M 4:2:0 10 bit in 4:2:2 10 bit a circa 70 Mbit/s, con i quattro byte del campionamento della voce gemella 4:2:2 e il blocco del bitrate della voce Sony da 70 Mbit/s 4:2:2 (classe 32)",
+ "generated_by": "windows/tools/og70m/genera_og70m.py <lettura delle tabelle dell'encoder>",
+ "family": "hs",
+ "build": "fx30_601",
+ "status": "generated without the firmware files",
+ "format": "XAVC HS 4K (HEVC) 3840x2560, menu 4:2:0 10-bit 30M, file 4:2:2 10-bit, 23.98p",
+ "goes_on_top_of": "ogfile2560_hs_s_fx30_v2 (L19) applicato, con L5, L16 (e S16): l'open gate del kit v2",
+ "goes_with": "la durata del fotogramma nella stessa riga (+0xce/+0xcf) è una voce kind 3: come nel file (23.976p) o a 24.000p, mai scritta",
+ "same_step_as": "chroma57_422_70m_fx30_v1 (T19): stessi 7 siti, stessi byte vecchi e nuovi; cambia lo stato di partenza",
+ "steps": {
+  "apply": "U19",
+  "put_back": "U20",
+  "readcheck_levels": [
+   147,
+   148
+  ],
+  "code": "readcheck.c livelli 119 (apply) / 120 (put back), compilati con -DLEVEL=147 / 148 (SHOWN_LEVEL, OG70_LEVEL: voce kind 3)"
+ },
+ "source_of_the_bytes": {
+  "table_bytes": "una lettura delle tabelle dell'encoder della camera (cartella con avcam_tables_av-cam_bin_390000.bin e encdump_spans.json: av-cam.bin 0x390000 + 0x46000, gli stessi byte del file 6.01)",
+  "l19_state": "le tabelle con i 101 byte «new» av-cam.bin del design ogfile2560_hs_s_fx30_v2 (tutti i «old» uguali alle tabelle)",
+  "chroma_bytes": "la voce gemella 4:2:2 #537 (50M 4:2:2, chiave 101705) nello stato L19: descrittore +0x83, riga +0x8f, +0x9d, +0xa0",
+  "new_block": "il blocco della classe 32 di Sony (HEVC 4:2:2 a 29.97p / 25p, 70 / 80 / 80 Mbit/s), descrittori [562, 563, 564, 565, 566, 567, 568, 569, 570, 571]"
+ },
+ "row": {
+  "descriptor": 512,
+  "descriptor_file_off": "0x3a4758",
+  "profile_key": 102003,
+  "profile_file_off": "0x3cabe8",
+  "quality_class": 41,
+  "menu": "XAVC HS 4K, 24p (23.98p), 30M 4:2:0 10 bit",
+  "rate": "23.98p (coding-rate code 5)"
+ },
+ "identity_kept": {
+  "descriptor +0x10 / riga +0x14": "classe 41",
+  "descriptor +0x14 / riga +0x18": "croma 0 (4:2:0): la richiesta di libmpr (g_videoParamComb riga 5) la cerca così",
+  "descriptor +0x28 / riga +0x20": "chiave 102003"
+ },
+ "bit_rate": {
+  "before": {
+   "words": [
+    0,
+    515624,
+    6,
+    8543,
+    4,
+    136717
+   ],
+   "mbit": [
+    33.0,
+    34.996,
+    35.0
+   ]
+  },
+  "after": {
+   "words": [
+    7,
+    8543,
+    7,
+    9764,
+    5,
+    156249
+   ],
+   "mbit": [
+    69.992,
+    79.995,
+    80.0
+   ]
+  }
+ },
+ "level": {
+  "l19_state": 150,
+  "after": 150,
+  "changed": false,
+  "why": "level 5.0 high tier, Main 4:2:2 10: HRD VCL fino a 166,7 Mbit/s (MaxBR 100000 x CpbVclFactor 1667); 80 sta dentro. Il 3840x2560 supera già il MaxLumaPs del 5.x (con le impostazioni stock, e i file si leggono)"
+ },
+ "tier": "high (+0x9f = 1), invariato",
+ "patches": [
+  {
+   "binary": "av-cam.bin",
+   "kind": "B2-chroma",
+   "file_off": "0x3a47db",
+   "va": "0x3a47db",
+   "old": "01",
+   "new": "02",
+   "note": "descrittore #512 (chiave 102003, 30M 4:2:0 classe 41) +0x83: 1 -> 2, campionamento del descrittore (1 = 4:2:0, 2 = 4:2:2), come la gemella 4:2:2 #537 (chiave 101705)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B2-chroma",
+   "file_off": "0x3cac77",
+   "va": "0x3cac77",
+   "old": "01",
+   "new": "02",
+   "note": "riga di profilo #512 (chiave 102003, 30M 4:2:0 classe 41) +0x8f: 1 -> 2, campionamento della riga (chroma_format_idc dell'encoder), come la gemella 4:2:2 #537 (chiave 101705)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B2-chroma",
+   "file_off": "0x3cac85",
+   "va": "0x3cac85",
+   "old": "02",
+   "new": "04",
+   "note": "riga di profilo #512 (chiave 102003, 30M 4:2:0 classe 41) +0x9d: 2 -> 4, general_profile_idc (2 = Main 10, 4 = RExt: Main 4:2:2 10), come la gemella 4:2:2 #537 (chiave 101705)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B2-chroma",
+   "file_off": "0x3cac88",
+   "va": "0x3cac88",
+   "old": "01",
+   "new": "02",
+   "note": "riga di profilo #512 (chiave 102003, 30M 4:2:0 classe 41) +0xa0: 1 -> 2, campionamento della riga (secondo campo), come la gemella 4:2:2 #537 (chiave 101705)",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B1-rate",
+   "file_off": "0x3cac94",
+   "va": "0x3cac94",
+   "old": "0000000028de0700",
+   "new": "070000005f210000",
+   "note": "profile key 102003 (#512, 30M 4:2:0, 23.98p, classe 41): obiettivo (bit rate medio) +0xac: (0, 515624) -> (7, 8543), 33.000 -> 69.992 Mbit/s (classe 32 di Sony, 4:2:2, descrittori [562, 563, 564, 565])",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B1-rate",
+   "file_off": "0x3cac9c",
+   "va": "0x3cac9c",
+   "old": "060000005f210000",
+   "new": "0700000024260000",
+   "note": "profile key 102003 (#512, 30M 4:2:0, 23.98p, classe 41): HRD: bit_rate_scale, bit_rate_value_minus1 +0xb4: (6, 8543) -> (7, 9764), 34.996 -> 79.995 Mbit/s (classe 32 di Sony, 4:2:2, descrittori [562, 563, 564, 565])",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "kind": "B1-rate",
+   "file_off": "0x3caca4",
+   "va": "0x3caca4",
+   "old": "040000000d160200",
+   "new": "0500000059620200",
+   "note": "profile key 102003 (#512, 30M 4:2:0, 23.98p, classe 41): CPB: cpb_size_scale, cpb_size_value_minus1 +0xbc: (4, 136717) -> (5, 156249), 35.000 -> 80.000 Mbit/s (classe 32 di Sony, 4:2:2, descrittori [562, 563, 564, 565])",
+   "code": false
+  }
+ ],
+ "frame_duration_entry": {
+  "file_off": "0x3cacb6",
+  "len": 2,
+  "file": 10010,
+  "at_24p": 10000,
+  "kind": 3
+ },
+ "guards": {
+  "l19_sites_kind2": "101 av-cam.bin + 6 libmpr.so",
+  "l19_guards": "31 av-cam.bin + 13 libmpr.so",
+  "row_and_descriptor": [
+   {
+    "file_off": "0x3cabe8",
+    "bytes": "0e000000000f"
+   },
+   {
+    "file_off": "0x3cabf0",
+    "bytes": "00000000050000000000000029000000"
+   },
+   {
+    "file_off": "0x3cac00",
+    "bytes": "0000000001000000738e0100ffffffff"
+   },
+   {
+    "file_off": "0x3cac10",
+    "bytes": "000100020000010100000000000f0000"
+   },
+   {
+    "file_off": "0x3cac24",
+    "bytes": "00000000000000000000000000000000"
+   },
+   {
+    "file_off": "0x3cac34",
+    "bytes": "801600000e0002010101000000000000"
+   },
+   {
+    "file_off": "0x3cac44",
+    "bytes": "01000013000000000000000000000000"
+   },
+   {
+    "file_off": "0x3cac54",
+    "bytes": "00000000000000000000000000000000"
+   },
+   {
+    "file_off": "0x3cac64",
+    "bytes": "0000000000000000010000010100000f"
+   },
+   {
+    "file_off": "0x3cac76",
+    "bytes": "01"
+   },
+   {
+    "file_off": "0x3cac78",
+    "bytes": "02030004010000031800180008"
+   },
+   {
+    "file_off": "0x3cac86",
+    "bytes": "9601"
+   },
+   {
+    "file_off": "0x3cac89",
+    "bytes": "01000001000000905f0100"
+   },
+   {
+    "file_off": "0x3cacac",
+    "bytes": "00000000000000000001"
+   },
+   {
+    "file_off": "0x3cacb8",
+    "bytes": "80a90300000000000000000000000000"
+   },
+   {
+    "file_off": "0x3cacc8",
+    "bytes": "013c0100010000010101010001010403"
+   },
+   {
+    "file_off": "0x3cacd8",
+    "bytes": "00050000010101170f05120000000000"
+   },
+   {
+    "file_off": "0x3a4758",
+    "bytes": "0e000000000000000500000000000000"
+   },
+   {
+    "file_off": "0x3a4768",
+    "bytes": "29000000000000000100000000000000"
+   },
+   {
+    "file_off": "0x3a4778",
+    "bytes": "0000000001000000"
+   },
+   {
+    "file_off": "0x3a4784",
+    "bytes": "ffffffff010000000000000000000000"
+   },
+   {
+    "file_off": "0x3a4794",
+    "bytes": "010000000a0000000a0000000a000000"
+   },
+   {
+    "file_off": "0x3a47a4",
+    "bytes": "0a0000000a0000000a0000000a000000"
+   },
+   {
+    "file_off": "0x3a47b4",
+    "bytes": "00010000080000000100000004000000"
+   },
+   {
+    "file_off": "0x3a47c4",
+    "bytes": "52020000010100000000000000000100"
+   },
+   {
+    "file_off": "0x3a47d4",
+    "bytes": "0000000f"
+   },
+   {
+    "file_off": "0x3a47da",
+    "bytes": "01"
+   },
+   {
+    "file_off": "0x3a47dc",
+    "bytes": "020300040001000000000000"
+   }
+  ],
+  "row_and_descriptor_bytes": 356,
+  "rule": "la riga (0x100) e il descrittore (0x90) per intero, tolti i byte delle voci di L19 (14), i 28 del passo e i 2 della durata (kind 3)"
+ },
+ "unknown": [
+  "S: che il formato dei fotogrammi che arrivano all'encoder segua i campi di av-cam (il passo) e non la richiesta di libmpr (4:2:0)",
+  "S: che cosa dice l'intestazione hvcC del file",
+  "D: PROF, XML e tempo residuo restano «30M 4:2:0»"
+ ],
+ "while_applied": [
+  "il menu XAVC HS 4K, 24p (23.98p), 30M 4:2:0 10 bit registra 3840x2560 in 4:2:2 10 bit (RExt), obiettivo 70 Mbit/s (HRD e CPB 80) invece di 4:2:0 a 33 (35)",
+  "il PROF, l'XML e il tempo residuo della scheda dicono ancora 30M 4:2:0 (libmpr non è toccato)"
+ ],
+ "put_back": "U20 (i byte del 30M 4:2:0), oppure batteria fuori 10 s; la put back del kit lo lancia prima di L20; dopo un L20 U20 rimette lo stesso i byte"
+}

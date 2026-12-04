@@ -1,0 +1,3594 @@
+{
+ "about": "FX30 6.01 cinema bands (wider than 3:2, the file at the band's ratio, the sensor read only inside the band): on the 3.8K INSTEAD OF the open gate, on the 5.7K ON TOP OF the 5.7K state. Read by the kit and by the app. Written by windows/tools/fasce/manifest_fasce.py from costruisci_fasce.py, the designs and the libraries; do not edit.",
+ "schema": 1,
+ "rule": {
+  "3.8K": {
+   "file": "the multiple of 16 nearest 3840 / ratio (within 0.3%)",
+   "sensor": "the window this sensor can read nearest in aspect (phase-detect blocks in pairs, timing fields off the rounding edges, vertical ratio n/d within 0.1 rows of 3348, centre within 30 rows): pixels off square by at most 0.5%",
+   "covered_by_a_hand_made_band": {
+    "2.39": "2.4"
+   }
+  },
+  "5.7K": {
+   "file": "the multiple of 64 at or above 5760 / ratio (on the 5.7K the encoder takes only heights that are multiples of 64)",
+   "sensor": "as on the 3.8K; pixels off square by at most 0.5% (0.58% for the 1.90 and 0.75% for the 2.39: costruisci_fasce.ECCEZIONE57)",
+   "front_end": "5760 x the file's height: the vertical Lrc reduces, the second scaler goes 1:1"
+  }
+ },
+ "generator_sha256": "46fa6d404efc9f496655edeef8994c74c4710cae402fa274cc8e80df383221a7",
+ "bands": [
+  {
+   "id": "3.8K-1.66",
+   "base": "3.8K",
+   "code": "166",
+   "format": "1.66",
+   "label": "1.66",
+   "generated": true,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 2320,
+    "ratio": 1.6552,
+    "ratio_error_pct": -0.291
+   },
+   "sensor": {
+    "window": [
+     5952,
+     3596
+    ],
+    "row": 282,
+    "window_ratio": 1.6552,
+    "vertical_ratio": [
+     27,
+     29
+    ],
+    "vertical_ratio_rows": 3348.0,
+    "pixel_aspect_error_pct": 0.0,
+    "readout_line_periods": 1828,
+    "phase_detect_rows": 74,
+    "rule": "costruisci_fasce.geometria"
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band166",
+   "launchers": {
+    "apply": "windows/cinema_band_166_apply.cmd",
+    "screen": "windows/cinema_band_166_screen.cmd",
+    "putback": "windows/cinema_band_166_putback.cmd",
+    "screen_putback": "windows/cinema_band_166_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "F166S5",
+     "F166U16",
+     "F166E19"
+    ],
+    "screen": "F166D16",
+    "putback": [
+     "F166D17",
+     "F166E20",
+     "F166U17",
+     "F166S6"
+    ],
+    "screen_putback": "F166D17"
+   },
+   "libraries": {
+    "F166S5": {
+     "file": "libJit_fx30_F166S5.so",
+     "sha256": "1fe60b575f372971fa57e7dc470b6e12149f3c33b8b188dcec25a2ed313d491e",
+     "bytes": 36104,
+     "level": 2005,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia166_fx30_v2",
+     "twin_of": "L5"
+    },
+    "F166S6": {
+     "file": "libJit_fx30_F166S6.so",
+     "sha256": "b625f2f00f1cfc16606f3876580ae5ec4806635987e52d84a425691a4d084a22",
+     "bytes": 36104,
+     "level": 2006,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia166_fx30_v2",
+     "twin_of": "L6"
+    },
+    "F166U16": {
+     "file": "libJit_fx30_F166U16.so",
+     "sha256": "351e5f14141bf9de4a3739c4a53bcaee32192225937b977fc0022e215117c093",
+     "bytes": 16248,
+     "level": 2016,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz2320_fx30_v1",
+     "twin_of": "L16"
+    },
+    "F166U17": {
+     "file": "libJit_fx30_F166U17.so",
+     "sha256": "4a607e2f1263918e32d7504f04101e4017dbbb9a9fde5d08b01e799c32f3f720",
+     "bytes": 16264,
+     "level": 2017,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz2320_fx30_v1",
+     "twin_of": "L17"
+    },
+    "F166E19": {
+     "file": "libJit_fx30_F166E19.so",
+     "sha256": "c3c61ffdd1c414bdc1ff473d9b0bc521da218e46436d99b9af23963fa220af6f",
+     "bytes": 25968,
+     "level": 2019,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile2320_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "F166E20": {
+     "file": "libJit_fx30_F166E20.so",
+     "sha256": "e1b9e76943cd05318c5a935cf1af1547f0aaa71656cad7627ec3da8acca9a913",
+     "bytes": 25976,
+     "level": 2020,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile2320_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "F166D16": {
+     "file": "libJit_fx30_F166D16.so",
+     "sha256": "faddb1488bd87f22bc75a4d6ecb84f27102956c0eae155d8cfb26b4fe02d72d4",
+     "bytes": 17624,
+     "level": 2036,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd166_fx30_v2",
+     "twin_of": "S16"
+    },
+    "F166D17": {
+     "file": "libJit_fx30_F166D17.so",
+     "sha256": "027057e7386fb77c28e25f28131c0b915f73709317e362e4f610085cd68efa76",
+     "bytes": 17624,
+     "level": 2037,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd166_fx30_v2",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia166_fx30_v2",
+    "output": "outsz2320_fx30_v1",
+    "encoder": "ogfile2320_hs_s_fx30_v1",
+    "screen": "lcd166_fx30_v2"
+   },
+   "screen": {
+    "ratio": [
+     29,
+     48
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      46,
+      640,
+      388
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      24,
+      640,
+      432
+     ],
+     "second output": [
+      0,
+      46,
+      640,
+      388
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "anything on a camera (this band is GENERATED by the rule of costruisci_fasce.geometria; the rule's 2.40 and the 1.90 DCI have run on a camera)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 27/29 (exact; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a 3840 x 2320 file above the 4K class (8 847 360 pixels): the unit-type row 3 of L19 (the open gate's) with 2320 rows, never used with this height",
+    "the picture-record row model at 3604 rows (between windows run on a camera: 2480, 3140, 3348, 3968)"
+   ]
+  },
+  {
+   "id": "3.8K-1.85",
+   "base": "3.8K",
+   "code": "185",
+   "format": "1.85",
+   "label": "1.85",
+   "generated": true,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 2080,
+    "ratio": 1.8462,
+    "ratio_error_pct": -0.208
+   },
+   "sensor": {
+    "window": [
+     5952,
+     3224
+    ],
+    "row": 466,
+    "window_ratio": 1.8462,
+    "vertical_ratio": [
+     27,
+     26
+    ],
+    "vertical_ratio_rows": 3348.0,
+    "pixel_aspect_error_pct": 0.0,
+    "readout_line_periods": 1642,
+    "phase_detect_rows": 66,
+    "rule": "costruisci_fasce.geometria"
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band185",
+   "launchers": {
+    "apply": "windows/cinema_band_185_apply.cmd",
+    "screen": "windows/cinema_band_185_screen.cmd",
+    "putback": "windows/cinema_band_185_putback.cmd",
+    "screen_putback": "windows/cinema_band_185_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "F185S5",
+     "F185U16",
+     "F185E19"
+    ],
+    "screen": "F185D16",
+    "putback": [
+     "F185D17",
+     "F185E20",
+     "F185U17",
+     "F185S6"
+    ],
+    "screen_putback": "F185D17"
+   },
+   "libraries": {
+    "F185S5": {
+     "file": "libJit_fx30_F185S5.so",
+     "sha256": "052316ed6be40ac78e9828b9e7e382f04537485182de21636e50c398d882cf5f",
+     "bytes": 36040,
+     "level": 2105,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia185_fx30_v2",
+     "twin_of": "L5"
+    },
+    "F185S6": {
+     "file": "libJit_fx30_F185S6.so",
+     "sha256": "126564440eeffd6047e51c6bbaf9b749c785f417342689628307997654acf06e",
+     "bytes": 36040,
+     "level": 2106,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia185_fx30_v2",
+     "twin_of": "L6"
+    },
+    "F185U16": {
+     "file": "libJit_fx30_F185U16.so",
+     "sha256": "d3dd78c42d119a548f5a119f587a3203fc39436b9a7085ea1233487093d4fff1",
+     "bytes": 16248,
+     "level": 2116,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz2080_fx30_v1",
+     "twin_of": "L16"
+    },
+    "F185U17": {
+     "file": "libJit_fx30_F185U17.so",
+     "sha256": "f47c290dd6a5547a2a3f64b8cf6a108ca7d8929e3478ed2c4d2112cf00aeb955",
+     "bytes": 16264,
+     "level": 2117,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz2080_fx30_v1",
+     "twin_of": "L17"
+    },
+    "F185E19": {
+     "file": "libJit_fx30_F185E19.so",
+     "sha256": "7ff079742a289aafc41a3c82964c886f6bc15586fe2e5808206a3bf0ac62b12a",
+     "bytes": 25968,
+     "level": 2119,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile2080_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "F185E20": {
+     "file": "libJit_fx30_F185E20.so",
+     "sha256": "5b99ce3b554b84ef0cd8dfb960c59241ff1bb34e0a0eed0a5a1a1340ee2fe1b7",
+     "bytes": 25976,
+     "level": 2120,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile2080_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "F185D16": {
+     "file": "libJit_fx30_F185D16.so",
+     "sha256": "20da70d9d657b516d1ccc4124186b15df990647d6f6dc0a3580fa9d178a82a24",
+     "bytes": 17624,
+     "level": 2136,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd185_fx30_v2",
+     "twin_of": "S16"
+    },
+    "F185D17": {
+     "file": "libJit_fx30_F185D17.so",
+     "sha256": "4200168ac01ef0c3457a315817d6923a44c6284d1a7fb56b21e43c4891546a52",
+     "bytes": 17624,
+     "level": 2137,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd185_fx30_v2",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia185_fx30_v2",
+    "output": "outsz2080_fx30_v1",
+    "encoder": "ogfile2080_hs_s_fx30_v1",
+    "screen": "lcd185_fx30_v2"
+   },
+   "screen": {
+    "ratio": [
+     13,
+     24
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      66,
+      640,
+      348
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      46,
+      640,
+      388
+     ],
+     "second output": [
+      0,
+      66,
+      640,
+      348
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "anything on a camera (this band is GENERATED by the rule of costruisci_fasce.geometria; the rule's 2.40 and the 1.90 DCI have run on a camera)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 27/26 (exact; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "the picture-record row model at 3232 rows (between windows run on a camera: 2480, 3140, 3348, 3968)"
+   ]
+  },
+  {
+   "id": "3.8K-1.90",
+   "base": "3.8K",
+   "code": "190",
+   "format": "1.9",
+   "label": "1.90",
+   "generated": false,
+   "dci": true,
+   "file": {
+    "width": 3840,
+    "height": 2032,
+    "ratio": 1.8898,
+    "ratio_error_pct": -0.539
+   },
+   "sensor": {
+    "window": [
+     5952,
+     3140
+    ],
+    "row": 510,
+    "window_ratio": 1.8955,
+    "vertical_ratio": [
+     161,
+     151
+    ],
+    "vertical_ratio_rows": 3347.947,
+    "pixel_aspect_error_pct": 0.306,
+    "readout_line_periods": 1600,
+    "phase_detect_rows": 64,
+    "rule": null
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band190",
+   "launchers": {
+    "apply": "windows/cinema_band_190_apply.cmd",
+    "screen": "windows/cinema_band_190_screen.cmd",
+    "putback": "windows/cinema_band_190_putback.cmd",
+    "screen_putback": "windows/cinema_band_190_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "X5",
+     "X16",
+     "X19"
+    ],
+    "screen": "Y16",
+    "putback": [
+     "Y17",
+     "X20",
+     "X17",
+     "X6"
+    ],
+    "screen_putback": "Y17"
+   },
+   "libraries": {
+    "X5": {
+     "file": "libJit_fx30_X5.so",
+     "sha256": "80d2eecf2e253f83c969937b41ea37c709d91d2aff6731d5ebb15fea974f6b9c",
+     "bytes": 36120,
+     "level": 405,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia190_fx30_v1",
+     "twin_of": "L5"
+    },
+    "X6": {
+     "file": "libJit_fx30_X6.so",
+     "sha256": "e1ed10115ab6f487fec30cddde27ba39025ab06d915524c6a86c151d7243c868",
+     "bytes": 36120,
+     "level": 406,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia190_fx30_v1",
+     "twin_of": "L6"
+    },
+    "X16": {
+     "file": "libJit_fx30_X16.so",
+     "sha256": "28e492ada35095d80363010121153891a491a21843621a7be26d15066820cf4b",
+     "bytes": 16248,
+     "level": 416,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz2032_fx30_v1",
+     "twin_of": "L16"
+    },
+    "X17": {
+     "file": "libJit_fx30_X17.so",
+     "sha256": "74a8bf8aa5966da009124e0021b1ef6142f1607f4d05e90591526343bae900c9",
+     "bytes": 16248,
+     "level": 417,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz2032_fx30_v1",
+     "twin_of": "L17"
+    },
+    "X19": {
+     "file": "libJit_fx30_X19.so",
+     "sha256": "4a47676df43b70ba5888a174de2b873f408be22a025314f44e52ccf0af7d4205",
+     "bytes": 25968,
+     "level": 419,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile2032_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "X20": {
+     "file": "libJit_fx30_X20.so",
+     "sha256": "a9998299ebd3beea003a9da7787bb63c5082c7320e71bed9acf0d4e3c26156c8",
+     "bytes": 25968,
+     "level": 420,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile2032_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "Y16": {
+     "file": "libJit_fx30_Y16.so",
+     "sha256": "177fb090dabafb1186c5e9978f2804a4689ed1c644d272511b6350f53f8625e2",
+     "bytes": 17608,
+     "level": 436,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd190_fx30_v1",
+     "twin_of": "S16"
+    },
+    "Y17": {
+     "file": "libJit_fx30_Y17.so",
+     "sha256": "1d1333abc317d3f3a83a3ba295d0a08a606835d42422fc81c25c411acd92dfa1",
+     "bytes": 17624,
+     "level": 437,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd190_fx30_v1",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia190_fx30_v1",
+    "output": "outsz2032_fx30_v1",
+    "encoder": "ogfile2032_hs_s_fx30_v1",
+    "screen": "lcd190_fx30_v1"
+   },
+   "screen": {
+    "ratio": [
+     127,
+     240
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      70,
+      640,
+      340
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      50,
+      640,
+      380
+     ],
+     "second output": [
+      0,
+      70,
+      640,
+      340
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "worked"
+   },
+   "not_shown": [
+    "anything on a camera",
+    "that the resize fit (0xa8c274) takes the whole front end with a vertical ratio above 1 (161/151) that is not exact: 3140 x 161/151 = 3347.95 rows instead of 3348; stock modes have 3/1 and 6/1, the open gate 27/32 (exact)",
+    "that the 4K mode's line timing reads 3140 rows (Sony's DCI mode reads them with its own timing; read-out 1600 line periods)",
+    "a file 3840 x 2032: 0.3% taller pixels than square (5952/3140 = 1.896, 3840/2032 = 1.890)"
+   ]
+  },
+  {
+   "id": "3.8K-2.00",
+   "base": "3.8K",
+   "code": "200",
+   "format": "2",
+   "label": "2.00",
+   "generated": true,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 1920,
+    "ratio": 2.0,
+    "ratio_error_pct": 0.0
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2964
+    ],
+    "row": 598,
+    "window_ratio": 2.0081,
+    "vertical_ratio": [
+     218,
+     193
+    ],
+    "vertical_ratio_rows": 3347.938,
+    "pixel_aspect_error_pct": 0.405,
+    "readout_line_periods": 1512,
+    "phase_detect_rows": 60,
+    "rule": "costruisci_fasce.geometria"
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band200",
+   "launchers": {
+    "apply": "windows/cinema_band_200_apply.cmd",
+    "screen": "windows/cinema_band_200_screen.cmd",
+    "putback": "windows/cinema_band_200_putback.cmd",
+    "screen_putback": "windows/cinema_band_200_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "F200S5",
+     "F200U16",
+     "F200E19"
+    ],
+    "screen": "F200D16",
+    "putback": [
+     "F200D17",
+     "F200E20",
+     "F200U17",
+     "F200S6"
+    ],
+    "screen_putback": "F200D17"
+   },
+   "libraries": {
+    "F200S5": {
+     "file": "libJit_fx30_F200S5.so",
+     "sha256": "1dac7a8225b2504a1691a965abe1124713b60e0562e8054cd823bf5f985a376b",
+     "bytes": 36184,
+     "level": 2305,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia200_fx30_v1",
+     "twin_of": "L5"
+    },
+    "F200S6": {
+     "file": "libJit_fx30_F200S6.so",
+     "sha256": "ef99577460d4b7eec793d11baa5b59694ec4d916c1e922c229d97be84f7d8e70",
+     "bytes": 36200,
+     "level": 2306,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia200_fx30_v1",
+     "twin_of": "L6"
+    },
+    "F200U16": {
+     "file": "libJit_fx30_F200U16.so",
+     "sha256": "aa41dceae1d5dd3269facf6e759524bc0a642288ea81f30506074ec6411fa515",
+     "bytes": 16248,
+     "level": 2316,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz1920_fx30_v1",
+     "twin_of": "L16"
+    },
+    "F200U17": {
+     "file": "libJit_fx30_F200U17.so",
+     "sha256": "4f54bf31b9e138941b0749cc6928e1c1fefa68090fff82ac642454972d39e321",
+     "bytes": 16264,
+     "level": 2317,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz1920_fx30_v1",
+     "twin_of": "L17"
+    },
+    "F200E19": {
+     "file": "libJit_fx30_F200E19.so",
+     "sha256": "22f7f788aae1de73d1930722d128250a6a42e4f0778b5816c35afc120b57b4ad",
+     "bytes": 25968,
+     "level": 2319,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile1920_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "F200E20": {
+     "file": "libJit_fx30_F200E20.so",
+     "sha256": "e44215b60e3e8ec4ede10273ca028d40cf3048eed0c3c58480ca6e5e4e22f406",
+     "bytes": 25976,
+     "level": 2320,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile1920_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "F200D16": {
+     "file": "libJit_fx30_F200D16.so",
+     "sha256": "14a99b1538f8c14bc9d61e919dc17e66883da0fdc216be20f2f1468356dd8b7d",
+     "bytes": 17624,
+     "level": 2336,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd200_fx30_v1",
+     "twin_of": "S16"
+    },
+    "F200D17": {
+     "file": "libJit_fx30_F200D17.so",
+     "sha256": "0a9be95620e0680e10b4fb97f555bd0402fbdf331113631c5d5ddff844cc986b",
+     "bytes": 17624,
+     "level": 2337,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd200_fx30_v1",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia200_fx30_v1",
+    "output": "outsz1920_fx30_v1",
+    "encoder": "ogfile1920_hs_s_fx30_v1",
+    "screen": "lcd200_fx30_v1"
+   },
+   "screen": {
+    "ratio": [
+     1,
+     2
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      80,
+      640,
+      320
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      60,
+      640,
+      360
+     ],
+     "second output": [
+      0,
+      80,
+      640,
+      320
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "anything on a camera (this band is GENERATED by the rule of costruisci_fasce.geometria; the rule's 2.40 and the 1.90 DCI have run on a camera)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 218/193 (off by -0.062 rows: 2964 x 218/193 = 3347.938; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by -0.062 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 2972 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "a file 3840 x 1920 whose pixels are 0.40% taller than square (5952/2964 = 2.0081, 3840/1920 = 2.0000): the window this sensor can read (phase-detect blocks in pairs) nearest the format"
+   ]
+  },
+  {
+   "id": "3.8K-2.10",
+   "base": "3.8K",
+   "code": "210",
+   "format": "2.1",
+   "label": "2.10",
+   "generated": true,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 1824,
+    "ratio": 2.1053,
+    "ratio_error_pct": 0.251
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2828
+    ],
+    "row": 666,
+    "window_ratio": 2.1047,
+    "vertical_ratio": [
+     103,
+     87
+    ],
+    "vertical_ratio_rows": 3348.092,
+    "pixel_aspect_error_pct": -0.028,
+    "readout_line_periods": 1444,
+    "phase_detect_rows": 58,
+    "rule": "costruisci_fasce.geometria"
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band210",
+   "launchers": {
+    "apply": "windows/cinema_band_210_apply.cmd",
+    "screen": "windows/cinema_band_210_screen.cmd",
+    "putback": "windows/cinema_band_210_putback.cmd",
+    "screen_putback": "windows/cinema_band_210_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "F210S5",
+     "F210U16",
+     "F210E19"
+    ],
+    "screen": "F210D16",
+    "putback": [
+     "F210D17",
+     "F210E20",
+     "F210U17",
+     "F210S6"
+    ],
+    "screen_putback": "F210D17"
+   },
+   "libraries": {
+    "F210S5": {
+     "file": "libJit_fx30_F210S5.so",
+     "sha256": "cf4c1d6a8db5275189ad40d4d08d548de05adf3cc77607834f3dee851b344c64",
+     "bytes": 36184,
+     "level": 2405,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia210_fx30_v2",
+     "twin_of": "L5"
+    },
+    "F210S6": {
+     "file": "libJit_fx30_F210S6.so",
+     "sha256": "05b4f7210a537d462e671a44cd9dbcac6a64490feccd80db035ff5b92f8afe00",
+     "bytes": 36200,
+     "level": 2406,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia210_fx30_v2",
+     "twin_of": "L6"
+    },
+    "F210U16": {
+     "file": "libJit_fx30_F210U16.so",
+     "sha256": "2b4ed9221eb4ae7e0a7ca8f914dbb6c234e7491c82d3cca3ab30173c82131443",
+     "bytes": 16248,
+     "level": 2416,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz1824_fx30_v1",
+     "twin_of": "L16"
+    },
+    "F210U17": {
+     "file": "libJit_fx30_F210U17.so",
+     "sha256": "8ac62433126e17ef28959e9769c2ac5d575097687eed7094ff6d401453c54c9c",
+     "bytes": 16264,
+     "level": 2417,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz1824_fx30_v1",
+     "twin_of": "L17"
+    },
+    "F210E19": {
+     "file": "libJit_fx30_F210E19.so",
+     "sha256": "a9f5ff5defedb4063bd022a0c3abaa7406d9aeee4ae857a14d0244b07f5c46f8",
+     "bytes": 25968,
+     "level": 2419,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile1824_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "F210E20": {
+     "file": "libJit_fx30_F210E20.so",
+     "sha256": "161a67c2a4a023d6696e0ea5096caaecd4b1488d46a56a785eb2a745b1914c66",
+     "bytes": 25976,
+     "level": 2420,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile1824_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "F210D16": {
+     "file": "libJit_fx30_F210D16.so",
+     "sha256": "aaf812b8bf8be88e81603344de0d3841a1cc139d306e7bce385d43c8fede406a",
+     "bytes": 17624,
+     "level": 2436,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd210_fx30_v2",
+     "twin_of": "S16"
+    },
+    "F210D17": {
+     "file": "libJit_fx30_F210D17.so",
+     "sha256": "1f180695a47bfecf147bfdf0b4f26f43854e18c08b659078270abeee2f7a3e9e",
+     "bytes": 17624,
+     "level": 2437,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd210_fx30_v2",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia210_fx30_v2",
+    "output": "outsz1824_fx30_v1",
+    "encoder": "ogfile1824_hs_s_fx30_v1",
+    "screen": "lcd210_fx30_v2"
+   },
+   "screen": {
+    "ratio": [
+     19,
+     40
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      88,
+      640,
+      304
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      70,
+      640,
+      340
+     ],
+     "second output": [
+      0,
+      88,
+      640,
+      304
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "anything on a camera (this band is GENERATED by the rule of costruisci_fasce.geometria; the rule's 2.40 and the 1.90 DCI have run on a camera)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 103/87 (off by +0.092 rows: 2828 x 103/87 = 3348.092; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by +0.092 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 2836 rows (between windows run on a camera: 2480, 3140, 3348, 3968)"
+   ]
+  },
+  {
+   "id": "3.8K-2.20",
+   "base": "3.8K",
+   "code": "220",
+   "format": "2.2",
+   "label": "2.20",
+   "generated": true,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 1744,
+    "ratio": 2.2018,
+    "ratio_error_pct": 0.083
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2716
+    ],
+    "row": 718,
+    "window_ratio": 2.1915,
+    "vertical_ratio": [
+     196,
+     159
+    ],
+    "vertical_ratio_rows": 3348.025,
+    "pixel_aspect_error_pct": -0.471,
+    "readout_line_periods": 1388,
+    "phase_detect_rows": 56,
+    "rule": "costruisci_fasce.geometria"
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band220",
+   "launchers": {
+    "apply": "windows/cinema_band_220_apply.cmd",
+    "screen": "windows/cinema_band_220_screen.cmd",
+    "putback": "windows/cinema_band_220_putback.cmd",
+    "screen_putback": "windows/cinema_band_220_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "F220S5",
+     "F220U16",
+     "F220E19"
+    ],
+    "screen": "F220D16",
+    "putback": [
+     "F220D17",
+     "F220E20",
+     "F220U17",
+     "F220S6"
+    ],
+    "screen_putback": "F220D17"
+   },
+   "libraries": {
+    "F220S5": {
+     "file": "libJit_fx30_F220S5.so",
+     "sha256": "bf14915fae353a62dde5375ae43fe2663a8fd2299c19c5c77e26b29d2500e9fc",
+     "bytes": 36184,
+     "level": 2505,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia220_fx30_v1",
+     "twin_of": "L5"
+    },
+    "F220S6": {
+     "file": "libJit_fx30_F220S6.so",
+     "sha256": "194d831ce3d705bfe2dee6ddfe1a938dad009fd57e8416f599daaf13ff66064b",
+     "bytes": 36200,
+     "level": 2506,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia220_fx30_v1",
+     "twin_of": "L6"
+    },
+    "F220U16": {
+     "file": "libJit_fx30_F220U16.so",
+     "sha256": "f309bb03060ee236af933ccb3dee2ee93a043739db31743ab02be6a6d6b86f0c",
+     "bytes": 16248,
+     "level": 2516,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz1744_fx30_v1",
+     "twin_of": "L16"
+    },
+    "F220U17": {
+     "file": "libJit_fx30_F220U17.so",
+     "sha256": "3948758b7fc07ed074627e67f21a57d67681140a2e97cfbce2188c2cade9da87",
+     "bytes": 16264,
+     "level": 2517,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz1744_fx30_v1",
+     "twin_of": "L17"
+    },
+    "F220E19": {
+     "file": "libJit_fx30_F220E19.so",
+     "sha256": "6507061b99019048c97d014fae2f05208bdd109e6852d1f7dfa450e3f595b096",
+     "bytes": 25968,
+     "level": 2519,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile1744_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "F220E20": {
+     "file": "libJit_fx30_F220E20.so",
+     "sha256": "b6b3d339d2263337ad53e3b6f7132a0f046494eaf8e7d1c936c62f99beacb918",
+     "bytes": 25976,
+     "level": 2520,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile1744_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "F220D16": {
+     "file": "libJit_fx30_F220D16.so",
+     "sha256": "0a10bea8df7c8b9b92acdd3959a112b73b1647ef83a9a96785de4ef73fe074bb",
+     "bytes": 17624,
+     "level": 2536,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd220_fx30_v1",
+     "twin_of": "S16"
+    },
+    "F220D17": {
+     "file": "libJit_fx30_F220D17.so",
+     "sha256": "1fe67ffd8fb46db1a42c90e819a3522388349e9807cb4abb46db283be8fbbf8b",
+     "bytes": 17624,
+     "level": 2537,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd220_fx30_v1",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia220_fx30_v1",
+    "output": "outsz1744_fx30_v1",
+    "encoder": "ogfile1744_hs_s_fx30_v1",
+    "screen": "lcd220_fx30_v1"
+   },
+   "screen": {
+    "ratio": [
+     109,
+     240
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      94,
+      640,
+      292
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      76,
+      640,
+      328
+     ],
+     "second output": [
+      0,
+      94,
+      640,
+      292
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "anything on a camera (this band is GENERATED by the rule of costruisci_fasce.geometria; the rule's 2.40 and the 1.90 DCI have run on a camera)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 196/159 (off by +0.025 rows: 2716 x 196/159 = 3348.025; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "the picture-record row model at 2724 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "a file 3840 x 1744 whose pixels are 0.47% wider than square (5952/2716 = 2.1915, 3840/1744 = 2.2018): the window this sensor can read (phase-detect blocks in pairs) nearest the format"
+   ]
+  },
+  {
+   "id": "3.8K-2.35",
+   "base": "3.8K",
+   "code": "235",
+   "format": "2.35",
+   "label": "2.35",
+   "generated": true,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 1632,
+    "ratio": 2.3529,
+    "ratio_error_pct": 0.125
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2532
+    ],
+    "row": 814,
+    "window_ratio": 2.3507,
+    "vertical_ratio": [
+     160,
+     121
+    ],
+    "vertical_ratio_rows": 3348.099,
+    "pixel_aspect_error_pct": -0.095,
+    "readout_line_periods": 1296,
+    "phase_detect_rows": 52,
+    "rule": "costruisci_fasce.geometria"
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band235",
+   "launchers": {
+    "apply": "windows/cinema_band_235_apply.cmd",
+    "screen": "windows/cinema_band_235_screen.cmd",
+    "putback": "windows/cinema_band_235_putback.cmd",
+    "screen_putback": "windows/cinema_band_235_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "F235S5",
+     "F235U16",
+     "F235E19"
+    ],
+    "screen": "F235D16",
+    "putback": [
+     "F235D17",
+     "F235E20",
+     "F235U17",
+     "F235S6"
+    ],
+    "screen_putback": "F235D17"
+   },
+   "libraries": {
+    "F235S5": {
+     "file": "libJit_fx30_F235S5.so",
+     "sha256": "abc8473e74adebae8966300c074a2ea624f00fd46ee154fc66d49178da359e38",
+     "bytes": 36184,
+     "level": 2605,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia235_fx30_v1",
+     "twin_of": "L5"
+    },
+    "F235S6": {
+     "file": "libJit_fx30_F235S6.so",
+     "sha256": "50e3c1893f8ea4c8c4ed728ae7c6d9eb84e087653baec3246bb7b85e3dc708c4",
+     "bytes": 36200,
+     "level": 2606,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia235_fx30_v1",
+     "twin_of": "L6"
+    },
+    "F235U16": {
+     "file": "libJit_fx30_F235U16.so",
+     "sha256": "a1bdb241335f90ec5e65594546945d38080a71911e9aa178fac4ec79b1df163a",
+     "bytes": 16248,
+     "level": 2616,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz1632_fx30_v1",
+     "twin_of": "L16"
+    },
+    "F235U17": {
+     "file": "libJit_fx30_F235U17.so",
+     "sha256": "24e3a9b7f3be314477eb821911eb397bada835976852c885a90bec8909604b2c",
+     "bytes": 16264,
+     "level": 2617,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz1632_fx30_v1",
+     "twin_of": "L17"
+    },
+    "F235E19": {
+     "file": "libJit_fx30_F235E19.so",
+     "sha256": "e63b69b584f8ce9ba02fd25cce50a1e4af3dac338569b05e3da1e58db950bf92",
+     "bytes": 25968,
+     "level": 2619,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile1632_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "F235E20": {
+     "file": "libJit_fx30_F235E20.so",
+     "sha256": "c005492cc6987f2db310e13a1b1a8569f2d61b378769caf47d1dfaaa57a78d54",
+     "bytes": 25976,
+     "level": 2620,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile1632_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "F235D16": {
+     "file": "libJit_fx30_F235D16.so",
+     "sha256": "47dc8bea67fa0e53cef181a9f488d13ff2f1a0bc743633b2dc6fe17d5264f032",
+     "bytes": 17624,
+     "level": 2636,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd235_fx30_v1",
+     "twin_of": "S16"
+    },
+    "F235D17": {
+     "file": "libJit_fx30_F235D17.so",
+     "sha256": "99ab32423dadb54aaf21b1e83cf327ea8f4b56970fd22f91523de7cf8c40c566",
+     "bytes": 17624,
+     "level": 2637,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd235_fx30_v1",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia235_fx30_v1",
+    "output": "outsz1632_fx30_v1",
+    "encoder": "ogfile1632_hs_s_fx30_v1",
+    "screen": "lcd235_fx30_v1"
+   },
+   "screen": {
+    "ratio": [
+     17,
+     40
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      104,
+      640,
+      272
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      88,
+      640,
+      304
+     ],
+     "second output": [
+      0,
+      104,
+      640,
+      272
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "anything on a camera (this band is GENERATED by the rule of costruisci_fasce.geometria; the rule's 2.40 and the 1.90 DCI have run on a camera)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 160/121 (off by +0.099 rows: 2532 x 160/121 = 3348.099; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by +0.099 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 2540 rows (between windows run on a camera: 2480, 3140, 3348, 3968)"
+   ]
+  },
+  {
+   "id": "3.8K-2.40",
+   "base": "3.8K",
+   "code": "240",
+   "format": "2.4",
+   "label": "2.40",
+   "generated": false,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 1600,
+    "ratio": 2.4,
+    "ratio_error_pct": 0.0
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2480
+    ],
+    "row": 838,
+    "window_ratio": 2.4,
+    "vertical_ratio": [
+     27,
+     20
+    ],
+    "vertical_ratio_rows": 3348.0,
+    "pixel_aspect_error_pct": 0.0,
+    "readout_line_periods": 1270,
+    "phase_detect_rows": 50,
+    "rule": null
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band240",
+   "launchers": {
+    "apply": "windows/cinema_band_240_apply.cmd",
+    "screen": "windows/cinema_band_240_screen.cmd",
+    "putback": "windows/cinema_band_240_putback.cmd",
+    "screen_putback": "windows/cinema_band_240_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "C5",
+     "C16",
+     "C19"
+    ],
+    "screen": "D16",
+    "putback": [
+     "D17",
+     "C20",
+     "C17",
+     "C6"
+    ],
+    "screen_putback": "D17"
+   },
+   "libraries": {
+    "C5": {
+     "file": "libJit_fx30_C5.so",
+     "sha256": "5286e022375fce3fa4fe48d9104d5821efa1822d0374edd76eb5f9ea50e71901",
+     "bytes": 36184,
+     "level": 205,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia240_fx30_v1",
+     "twin_of": "L5"
+    },
+    "C6": {
+     "file": "libJit_fx30_C6.so",
+     "sha256": "5af2bf7ab2b05dfd0933d6ed44cc2011e978aec5cdd0c3bb3bfbe887beed68ee",
+     "bytes": 36184,
+     "level": 206,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia240_fx30_v1",
+     "twin_of": "L6"
+    },
+    "C16": {
+     "file": "libJit_fx30_C16.so",
+     "sha256": "fc16f672c3023c954a13b212433a4a6d22278487c78fdcbab0c206bd5bf6c4a9",
+     "bytes": 16248,
+     "level": 216,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz1600_fx30_v1",
+     "twin_of": "L16"
+    },
+    "C17": {
+     "file": "libJit_fx30_C17.so",
+     "sha256": "04742afac78c94adcf5950bda26a03cd9c9242cf4fea1792586b11e31f57fab2",
+     "bytes": 16248,
+     "level": 217,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz1600_fx30_v1",
+     "twin_of": "L17"
+    },
+    "C19": {
+     "file": "libJit_fx30_C19.so",
+     "sha256": "38c02e58f6ca76df9024bd5db78e01c50f3d66636656000aaf224634ce8e3971",
+     "bytes": 25968,
+     "level": 219,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile1600_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "C20": {
+     "file": "libJit_fx30_C20.so",
+     "sha256": "1dde80afd380dcab39cb90b006a0531079d8627fa013e2dc0cab04a5f6d4757b",
+     "bytes": 25968,
+     "level": 220,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile1600_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "D16": {
+     "file": "libJit_fx30_D16.so",
+     "sha256": "466885e3de90d1c861720ec92fcd7ebbfa74cb46bcce559b9b0edb55d0269e79",
+     "bytes": 17608,
+     "level": 316,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd240_fx30_v1",
+     "twin_of": "S16"
+    },
+    "D17": {
+     "file": "libJit_fx30_D17.so",
+     "sha256": "ca5d9b470c410a6c4df2c04b58d0f363afcc3f0d2f4c0032655f23ba0d4b371e",
+     "bytes": 17624,
+     "level": 317,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd240_fx30_v1",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia240_fx30_v1",
+    "output": "outsz1600_fx30_v1",
+    "encoder": "ogfile1600_hs_s_fx30_v1",
+    "screen": "lcd240_fx30_v1"
+   },
+   "screen": {
+    "ratio": [
+     5,
+     12
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      106,
+      640,
+      268
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      90,
+      640,
+      300
+     ],
+     "second output": [
+      0,
+      106,
+      640,
+      268
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "worked"
+   },
+   "not_shown": [
+    "anything on a camera",
+    "that the resize fit (0xa8c274) takes the whole front end with a vertical ratio above 1 (27/20); stock modes have 3/1 and 6/1, the open gate 27/32",
+    "that the picture-record row model holds at 2488 rows (proved between 3148 and 3976 by the author; 2488 is below)",
+    "phase-detect AF with 50 blocks and f2 = 32 (below every stock value of sensor mode 15: 34-41)"
+   ]
+  },
+  {
+   "id": "3.8K-2.66",
+   "base": "3.8K",
+   "code": "266",
+   "format": "2.66",
+   "label": "2.66",
+   "generated": true,
+   "dci": false,
+   "file": {
+    "width": 3840,
+    "height": 1440,
+    "ratio": 2.6667,
+    "ratio_error_pct": 0.251
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2240
+    ],
+    "row": 958,
+    "window_ratio": 2.6571,
+    "vertical_ratio": [
+     139,
+     93
+    ],
+    "vertical_ratio_rows": 3347.957,
+    "pixel_aspect_error_pct": -0.357,
+    "readout_line_periods": 1150,
+    "phase_detect_rows": 46,
+    "rule": "costruisci_fasce.geometria"
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC S 4K",
+     "XAVC HS 4K"
+    ],
+    "note": "any bit rate and 4:2:0 / 4:2:2 of those two formats at 23.98p; other frame rates find no descriptor while the band is on (the recording is refused). PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band266",
+   "launchers": {
+    "apply": "windows/cinema_band_266_apply.cmd",
+    "screen": "windows/cinema_band_266_screen.cmd",
+    "putback": "windows/cinema_band_266_putback.cmd",
+    "screen_putback": "windows/cinema_band_266_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "F266S5",
+     "F266U16",
+     "F266E19"
+    ],
+    "screen": "F266D16",
+    "putback": [
+     "F266D17",
+     "F266E20",
+     "F266U17",
+     "F266S6"
+    ],
+    "screen_putback": "F266D17"
+   },
+   "libraries": {
+    "F266S5": {
+     "file": "libJit_fx30_F266S5.so",
+     "sha256": "ca96a81a85b029c8c606ce8ca93587eb1ab77e0db8e92ab50668ba4eaa53be5f",
+     "bytes": 36184,
+     "level": 2905,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia266_fx30_v1",
+     "twin_of": "L5"
+    },
+    "F266S6": {
+     "file": "libJit_fx30_F266S6.so",
+     "sha256": "1e11d8b8c4fdfd75e53a5d087858d647e8a59b15998903ff8021c13a09f30317",
+     "bytes": 36200,
+     "level": 2906,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia266_fx30_v1",
+     "twin_of": "L6"
+    },
+    "F266U16": {
+     "file": "libJit_fx30_F266U16.so",
+     "sha256": "29394eca6bcf1b64de191d14b6670cfcb48cbb0fc29b0a517c49a9c939d11dec",
+     "bytes": 16248,
+     "level": 2916,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz1440_fx30_v1",
+     "twin_of": "L16"
+    },
+    "F266U17": {
+     "file": "libJit_fx30_F266U17.so",
+     "sha256": "6204d6e954986ad90ab454dd85f4f1cc678a02b302f6e1b91b11f846f47fccb7",
+     "bytes": 16264,
+     "level": 2917,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz1440_fx30_v1",
+     "twin_of": "L17"
+    },
+    "F266E19": {
+     "file": "libJit_fx30_F266E19.so",
+     "sha256": "1f8612d77854534061d4c612b45fb51501e07ccb5d083645b535871653506ae4",
+     "bytes": 25968,
+     "level": 2919,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile1440_hs_s_fx30_v1",
+     "twin_of": "L19"
+    },
+    "F266E20": {
+     "file": "libJit_fx30_F266E20.so",
+     "sha256": "e143ac5461785b9a4f81c5bb3bc79efeec40bb4a4383f1a544b1c7bc7bf7218c",
+     "bytes": 25976,
+     "level": 2920,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile1440_hs_s_fx30_v1",
+     "twin_of": "L20"
+    },
+    "F266D16": {
+     "file": "libJit_fx30_F266D16.so",
+     "sha256": "194985fb966b380c05f44eaf017d7cd5bd098cdf144105f4f12f78b6c3765c36",
+     "bytes": 17624,
+     "level": 2936,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd266_fx30_v1",
+     "twin_of": "S16"
+    },
+    "F266D17": {
+     "file": "libJit_fx30_F266D17.so",
+     "sha256": "441177227721c882d9a6e81b17669a2e44e8ca76b358ceff926f7bf5c32947af",
+     "bytes": 17624,
+     "level": 2937,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd266_fx30_v1",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia266_fx30_v1",
+    "output": "outsz1440_fx30_v1",
+    "encoder": "ogfile1440_hs_s_fx30_v1",
+    "screen": "lcd266_fx30_v1"
+   },
+   "screen": {
+    "ratio": [
+     3,
+     8
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      120,
+      640,
+      240
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      106,
+      640,
+      268
+     ],
+     "second output": [
+      0,
+      120,
+      640,
+      240
+     ]
+    },
+    "de_squeeze": "stays stock: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "anything on a camera (this band is GENERATED by the rule of costruisci_fasce.geometria; the rule's 2.40 and the 1.90 DCI have run on a camera)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 139/93 (off by -0.043 rows: 2240 x 139/93 = 3347.957; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a 3840 x 1440 file (5.5 Mpx), below the 6.1 Mpx of the 2.40: the lower edge of the 4K class is not known",
+    "the picture-record row model at 2248 rows, below every window run on a camera (2480 rows, the 2.40)",
+    "the vertical Lrc ENLARGING: 2248 first-stage rows into the 2442-row front end, step 3764 < 4096 in Q12 (every case seen reduces: 5625 stock, 4167 the 2.40, 6667 the open gate, 4233 the 5.7K; the step 4096 and below were never seen)",
+    "phase-detect AF with 46 blocks and f2 = 30, below every value run on a camera (f2 32, the 2.40; stock 34-41)",
+    "a file 3840 x 1440 whose pixels are 0.36% wider than square (5952/2240 = 2.6571, 3840/1440 = 2.6667): the window this sensor can read (phase-detect blocks in pairs) nearest the format"
+   ]
+  },
+  {
+   "id": "5.7K-1.78",
+   "base": "5.7K",
+   "code": "178",
+   "format": "1.78",
+   "label": "1.78",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 3264,
+    "ratio": 1.7647,
+    "ratio_error_pct": -0.859
+   },
+   "sensor": {
+    "window": [
+     5952,
+     3388
+    ],
+    "row": 382,
+    "window_ratio": 1.7568,
+    "vertical_ratio": [
+     251,
+     254
+    ],
+    "vertical_ratio_rows": 3347.984,
+    "pixel_aspect_error_pct": -0.449,
+    "readout_line_periods": 1724,
+    "phase_detect_rows": 70,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     3264
+    ],
+    "lrc_vertical_step_q12": 4252
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-178",
+   "launchers": {
+    "apply": "windows/cinema_band57_178_apply.cmd",
+    "screen": "windows/cinema_band57_178_screen.cmd",
+    "putback": "windows/cinema_band57_178_putback.cmd",
+    "screen_putback": "windows/cinema_band57_178_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z178S5",
+     "Z178U16",
+     "Z178E19"
+    ],
+    "screen": "Z178D16",
+    "putback": [
+     "Z178E20",
+     "Z178U17",
+     "Z178S6",
+     "Z178D17"
+    ],
+    "screen_putback": "Z178D17"
+   },
+   "libraries": {
+    "Z178S5": {
+     "file": "libJit_fx30_Z178S5.so",
+     "sha256": "1d69ebf3d69938101c594f0e9e2c0cf897882c5808c74916de338cebae3196bf",
+     "bytes": 36168,
+     "level": 4105,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_178_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z178S6": {
+     "file": "libJit_fx30_Z178S6.so",
+     "sha256": "92676965953809c842a42a563b517b2a82c358a8303f8f018c3b3e9d7b809705",
+     "bytes": 36184,
+     "level": 4106,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_178_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z178U16": {
+     "file": "libJit_fx30_Z178U16.so",
+     "sha256": "cf995fae3068db89f1daf14f546b9afdd2b2c9a325f18ada18f65d2654f6665b",
+     "bytes": 16440,
+     "level": 4116,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_3264_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z178U17": {
+     "file": "libJit_fx30_Z178U17.so",
+     "sha256": "39402cb5d486672eabfba7f022459ce695da6cc9d3b735a951ad035c187831e3",
+     "bytes": 16440,
+     "level": 4117,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_3264_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z178E19": {
+     "file": "libJit_fx30_Z178E19.so",
+     "sha256": "89b0e9f220a7df737e763f6fdff1f85a2180e7200936b18e9c721194b6d77cf8",
+     "bytes": 35208,
+     "level": 4119,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_3264_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z178E20": {
+     "file": "libJit_fx30_Z178E20.so",
+     "sha256": "f2c5f69e4050691f2c795c0388aa92d2186ee0e97ade36574b1264aa02bc82a9",
+     "bytes": 35216,
+     "level": 4120,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_3264_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z178D16": {
+     "file": "libJit_fx30_Z178D16.so",
+     "sha256": "a7a8d54fa9fc2918a63e1b73e03132cbdc519bc36b03c240b74adccd6c0fe222",
+     "bytes": 17624,
+     "level": 4136,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_178_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z178D17": {
+     "file": "libJit_fx30_Z178D17.so",
+     "sha256": "90792c9edfa394eda2cd07c6a38cd6e882b83653fe23d407e8b9d8dca8574a08",
+     "bytes": 17624,
+     "level": 4137,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_178_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_178_fx30_v4",
+    "output": "outsz57_3264_fx30_v2",
+    "encoder": "ogfile57_3264_hs_s_fx30_v3",
+    "screen": "lcd57_178_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     17,
+     30
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      58,
+      640,
+      364
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      36,
+      640,
+      408
+     ],
+     "second output": [
+      0,
+      58,
+      640,
+      364
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 3264. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 3273",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4252 (>= 4096, it reduces, as every Lrc seen), start phase 7318 in Q12 (about 1.8 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 3264 front end 1:1 into the 5760 x 3264 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 3264 rows as 1632 + 1632 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 3264-row picture (816 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 251/254 (off by -0.016 rows: 3388 x 251/254 = 3347.984; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "the picture-record row model at 3396 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "a file 5760 x 3264 whose pixels are 0.45% wider than square (5952/3388 = 1.7568, 5760/3264 = 1.7647): the window this sensor can read (phase-detect blocks in pairs) nearest the format",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-1.90",
+   "base": "5.7K",
+   "code": "190",
+   "format": "1.9",
+   "label": "1.90",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 3072,
+    "ratio": 1.875,
+    "ratio_error_pct": -1.316
+   },
+   "sensor": {
+    "window": [
+     5952,
+     3156
+    ],
+    "row": 502,
+    "window_ratio": 1.8859,
+    "vertical_ratio": [
+     157,
+     148
+    ],
+    "vertical_ratio_rows": 3347.919,
+    "pixel_aspect_error_pct": 0.583,
+    "readout_line_periods": 1608,
+    "phase_detect_rows": 64,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     3072
+    ],
+    "lrc_vertical_step_q12": 4208
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-190",
+   "launchers": {
+    "apply": "windows/cinema_band57_190_apply.cmd",
+    "screen": "windows/cinema_band57_190_screen.cmd",
+    "putback": "windows/cinema_band57_190_putback.cmd",
+    "screen_putback": "windows/cinema_band57_190_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z190S5",
+     "Z190U16",
+     "Z190E19"
+    ],
+    "screen": "Z190D16",
+    "putback": [
+     "Z190E20",
+     "Z190U17",
+     "Z190S6",
+     "Z190D17"
+    ],
+    "screen_putback": "Z190D17"
+   },
+   "libraries": {
+    "Z190S5": {
+     "file": "libJit_fx30_Z190S5.so",
+     "sha256": "5075fedda39e0316ec9f3cf7bdf49baa744d89fbcbb680f13d5d948e3685b779",
+     "bytes": 36200,
+     "level": 4205,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_190_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z190S6": {
+     "file": "libJit_fx30_Z190S6.so",
+     "sha256": "7ff3b2c032f0122bc5ce9e4a070a15c1d3999785e52c771245deb9e2c9c9a0fb",
+     "bytes": 36200,
+     "level": 4206,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_190_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z190U16": {
+     "file": "libJit_fx30_Z190U16.so",
+     "sha256": "d7c6c49780bde90b69b30279cf47a65d3753220681b8952d348b760223e9aa7a",
+     "bytes": 16440,
+     "level": 4216,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_3072_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z190U17": {
+     "file": "libJit_fx30_Z190U17.so",
+     "sha256": "cb9ea607a5c12ab3a9e4948d7a3d4123d19ecefce9ba8410d22f8d507d615cbf",
+     "bytes": 16440,
+     "level": 4217,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_3072_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z190E19": {
+     "file": "libJit_fx30_Z190E19.so",
+     "sha256": "a89b5e6695eaa531d160a0a133eac2be96cc966b22c5293a68b2f131e21337f6",
+     "bytes": 35208,
+     "level": 4219,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_3072_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z190E20": {
+     "file": "libJit_fx30_Z190E20.so",
+     "sha256": "ce76442b4aec1b6248c48aa3b0ad505725c61870b0444e76c70625a7eb4c21b0",
+     "bytes": 35216,
+     "level": 4220,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_3072_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z190D16": {
+     "file": "libJit_fx30_Z190D16.so",
+     "sha256": "a2e701b56d6ac44d7b8a5ce8f379397b3241eaf1b8e68efe3b7e2b9f9b35e866",
+     "bytes": 17624,
+     "level": 4236,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_190_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z190D17": {
+     "file": "libJit_fx30_Z190D17.so",
+     "sha256": "a5760c0bc72bee7f52165f1cfe347951b3d77ea6125c37c2754e3549ba349f14",
+     "bytes": 17624,
+     "level": 4237,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_190_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_190_fx30_v4",
+    "output": "outsz57_3072_fx30_v2",
+    "encoder": "ogfile57_3072_hs_s_fx30_v3",
+    "screen": "lcd57_190_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     8,
+     15
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      70,
+      640,
+      340
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      48,
+      640,
+      384
+     ],
+     "second output": [
+      0,
+      70,
+      640,
+      340
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 3072. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 3081",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4208 (>= 4096, it reduces, as every Lrc seen), start phase 8024 in Q12 (about 2.0 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 3072 front end 1:1 into the 5760 x 3072 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 3072 rows as 1536 + 1536 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 3072-row picture (768 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 157/148 (off by -0.081 rows: 3156 x 157/148 = 3347.919; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by -0.081 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 3164 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "a file 5760 x 3072 whose pixels are 0.58% taller than square (5952/3156 = 1.8859, 5760/3072 = 1.8750): the window this sensor can read (phase-detect blocks in pairs) nearest the format",
+    "pixels 0.583% off square, ABOVE the 0.5% limit: an exception of the rule (limit 0.60%; the height a multiple of 64 rounded up leaves no window of this sensor within 0.5%; costruisci_fasce.ECCEZIONE57)",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-2.00",
+   "base": "5.7K",
+   "code": "200",
+   "format": "2",
+   "label": "2.00",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 2880,
+    "ratio": 2.0,
+    "ratio_error_pct": 0.0
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2964
+    ],
+    "row": 598,
+    "window_ratio": 2.0081,
+    "vertical_ratio": [
+     218,
+     193
+    ],
+    "vertical_ratio_rows": 3347.938,
+    "pixel_aspect_error_pct": 0.405,
+    "readout_line_periods": 1512,
+    "phase_detect_rows": 60,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     2880
+    ],
+    "lrc_vertical_step_q12": 4216
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-200",
+   "launchers": {
+    "apply": "windows/cinema_band57_200_apply.cmd",
+    "screen": "windows/cinema_band57_200_screen.cmd",
+    "putback": "windows/cinema_band57_200_putback.cmd",
+    "screen_putback": "windows/cinema_band57_200_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z200S5",
+     "Z200U16",
+     "Z200E19"
+    ],
+    "screen": "Z200D16",
+    "putback": [
+     "Z200E20",
+     "Z200U17",
+     "Z200S6",
+     "Z200D17"
+    ],
+    "screen_putback": "Z200D17"
+   },
+   "libraries": {
+    "Z200S5": {
+     "file": "libJit_fx30_Z200S5.so",
+     "sha256": "e0f376a35f1721a0c15f0537ca063bcb9f52f77bb3d01f599d9838b525abe4f1",
+     "bytes": 36200,
+     "level": 4305,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_200_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z200S6": {
+     "file": "libJit_fx30_Z200S6.so",
+     "sha256": "9daab6debf56138b12c64fb012148fd947e4f1c473277ffad8304649e0db08ab",
+     "bytes": 36200,
+     "level": 4306,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_200_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z200U16": {
+     "file": "libJit_fx30_Z200U16.so",
+     "sha256": "8623c7daee29b3b9a677badf8d04f0b0a8c5e3663e598d476b3577101c58d46c",
+     "bytes": 16440,
+     "level": 4316,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_2880_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z200U17": {
+     "file": "libJit_fx30_Z200U17.so",
+     "sha256": "419aef6c4ba1d6cbbea870b273df34b479883c4ae09f0ac7614c91ebf865c03a",
+     "bytes": 16440,
+     "level": 4317,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_2880_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z200E19": {
+     "file": "libJit_fx30_Z200E19.so",
+     "sha256": "2777923b2c2dbcff1c1def0bf6bb4668ae99bf3a9c9b4cd8363b497280a7140a",
+     "bytes": 35208,
+     "level": 4319,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_2880_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z200E20": {
+     "file": "libJit_fx30_Z200E20.so",
+     "sha256": "7bbc19d855f5eacea554cc9cedc2c43649cf27ec41f533b2c8fff19ae252b88a",
+     "bytes": 35216,
+     "level": 4320,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_2880_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z200D16": {
+     "file": "libJit_fx30_Z200D16.so",
+     "sha256": "a8fbfa9f43f843f677857729a61ca7ac11d193486d7443306499edb3a6638201",
+     "bytes": 17624,
+     "level": 4336,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_200_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z200D17": {
+     "file": "libJit_fx30_Z200D17.so",
+     "sha256": "dd57c0a4363cae51408798b1a5d92e67b381a98697e731ea7ff5fc4019295318",
+     "bytes": 17624,
+     "level": 4337,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_200_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_200_fx30_v4",
+    "output": "outsz57_2880_fx30_v2",
+    "encoder": "ogfile57_2880_hs_s_fx30_v3",
+    "screen": "lcd57_200_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     1,
+     2
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      80,
+      640,
+      320
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      60,
+      640,
+      360
+     ],
+     "second output": [
+      0,
+      80,
+      640,
+      320
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 2880. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 2889",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4216 (>= 4096, it reduces, as every Lrc seen), start phase 7244 in Q12 (about 1.8 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 2880 front end 1:1 into the 5760 x 2880 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 2880 rows as 1440 + 1440 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 2880-row picture (720 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 218/193 (off by -0.062 rows: 2964 x 218/193 = 3347.938; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by -0.062 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 2972 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "a file 5760 x 2880 whose pixels are 0.40% taller than square (5952/2964 = 2.0081, 5760/2880 = 2.0000): the window this sensor can read (phase-detect blocks in pairs) nearest the format",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-2.10",
+   "base": "5.7K",
+   "code": "210",
+   "format": "2.1",
+   "label": "2.10",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 2752,
+    "ratio": 2.093,
+    "ratio_error_pct": -0.332
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2844
+    ],
+    "row": 658,
+    "window_ratio": 2.0928,
+    "vertical_ratio": [
+     93,
+     79
+    ],
+    "vertical_ratio_rows": 3348.0,
+    "pixel_aspect_error_pct": -0.009,
+    "readout_line_periods": 1452,
+    "phase_detect_rows": 58,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     2752
+    ],
+    "lrc_vertical_step_q12": 4233
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-210",
+   "launchers": {
+    "apply": "windows/cinema_band57_210_apply.cmd",
+    "screen": "windows/cinema_band57_210_screen.cmd",
+    "putback": "windows/cinema_band57_210_putback.cmd",
+    "screen_putback": "windows/cinema_band57_210_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z210S5",
+     "Z210U16",
+     "Z210E19"
+    ],
+    "screen": "Z210D16",
+    "putback": [
+     "Z210E20",
+     "Z210U17",
+     "Z210S6",
+     "Z210D17"
+    ],
+    "screen_putback": "Z210D17"
+   },
+   "libraries": {
+    "Z210S5": {
+     "file": "libJit_fx30_Z210S5.so",
+     "sha256": "bed2e6b3ffe6e6fbf34f120e0d1a4967cab572dec4653e258e68fa58d6f6b006",
+     "bytes": 36200,
+     "level": 4405,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_210_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z210S6": {
+     "file": "libJit_fx30_Z210S6.so",
+     "sha256": "db6fe4db2d6fa0a636fc054745be8047f3a57a90dd3e085d2f2149a46bc280f5",
+     "bytes": 36200,
+     "level": 4406,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_210_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z210U16": {
+     "file": "libJit_fx30_Z210U16.so",
+     "sha256": "582d31079fdcf6c03123a80ae55807f8f90d0db2e66e44d332fb670cc1647bc0",
+     "bytes": 16440,
+     "level": 4416,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_2752_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z210U17": {
+     "file": "libJit_fx30_Z210U17.so",
+     "sha256": "7e571c3df19c7766f9e284d1618c428ec6d51dfc28ff072d732b70f14a3387b4",
+     "bytes": 16440,
+     "level": 4417,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_2752_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z210E19": {
+     "file": "libJit_fx30_Z210E19.so",
+     "sha256": "3ed0f00c7086d63ae785a5bd1565f2dcd1505c371577f3814ccb24797f86b6d6",
+     "bytes": 35208,
+     "level": 4419,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_2752_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z210E20": {
+     "file": "libJit_fx30_Z210E20.so",
+     "sha256": "bad1013c7e8e2cdbfa0fab905563607b1ae16143fd3a6c1d7e88937923595b6f",
+     "bytes": 35216,
+     "level": 4420,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_2752_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z210D16": {
+     "file": "libJit_fx30_Z210D16.so",
+     "sha256": "df3fd4e7084f1c40bdfd34fab9cd6b550c3a11554442f2bfba8b032b23ee4d6f",
+     "bytes": 17624,
+     "level": 4436,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_210_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z210D17": {
+     "file": "libJit_fx30_Z210D17.so",
+     "sha256": "90adea687c2b17d2bb9afca497f07805bd62379e6f79078e6ed88dd7a055291d",
+     "bytes": 17624,
+     "level": 4437,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_210_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_210_fx30_v4",
+    "output": "outsz57_2752_fx30_v2",
+    "encoder": "ogfile57_2752_hs_s_fx30_v3",
+    "screen": "lcd57_210_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     43,
+     90
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      88,
+      640,
+      304
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      68,
+      640,
+      344
+     ],
+     "second output": [
+      0,
+      88,
+      640,
+      304
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 2752. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 2761",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4233 (>= 4096, it reduces, as every Lrc seen), start phase 7890 in Q12 (about 1.9 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 2752 front end 1:1 into the 5760 x 2752 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 2752 rows as 1376 + 1376 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 2752-row picture (688 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 93/79 (exact; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "the picture-record row model at 2852 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-2.20",
+   "base": "5.7K",
+   "code": "220",
+   "format": "2.2",
+   "label": "2.20",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 2624,
+    "ratio": 2.1951,
+    "ratio_error_pct": -0.222
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2716
+    ],
+    "row": 718,
+    "window_ratio": 2.1915,
+    "vertical_ratio": [
+     196,
+     159
+    ],
+    "vertical_ratio_rows": 3348.025,
+    "pixel_aspect_error_pct": -0.167,
+    "readout_line_periods": 1388,
+    "phase_detect_rows": 56,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     2624
+    ],
+    "lrc_vertical_step_q12": 4240
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-220",
+   "launchers": {
+    "apply": "windows/cinema_band57_220_apply.cmd",
+    "screen": "windows/cinema_band57_220_screen.cmd",
+    "putback": "windows/cinema_band57_220_putback.cmd",
+    "screen_putback": "windows/cinema_band57_220_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z220S5",
+     "Z220U16",
+     "Z220E19"
+    ],
+    "screen": "Z220D16",
+    "putback": [
+     "Z220E20",
+     "Z220U17",
+     "Z220S6",
+     "Z220D17"
+    ],
+    "screen_putback": "Z220D17"
+   },
+   "libraries": {
+    "Z220S5": {
+     "file": "libJit_fx30_Z220S5.so",
+     "sha256": "33fbd36f73af53cad9e7f959ad095dc615f1d1fc1d54aa06302666c14b4471aa",
+     "bytes": 36200,
+     "level": 4505,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_220_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z220S6": {
+     "file": "libJit_fx30_Z220S6.so",
+     "sha256": "d260a8290777aa085578245976d83842028237f0ddc586527c07caca55ecb2e8",
+     "bytes": 36200,
+     "level": 4506,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_220_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z220U16": {
+     "file": "libJit_fx30_Z220U16.so",
+     "sha256": "e986c482cdc8fae65a625200f3ec6d7049ea774f225f0f911804b9274c49372c",
+     "bytes": 16440,
+     "level": 4516,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_2624_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z220U17": {
+     "file": "libJit_fx30_Z220U17.so",
+     "sha256": "fba8e06a7a8a5bd22a246af534666c3275d119f9d27f6222ec330bef31da35c1",
+     "bytes": 16440,
+     "level": 4517,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_2624_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z220E19": {
+     "file": "libJit_fx30_Z220E19.so",
+     "sha256": "93f6602370ed095f7f589317db7665507a5cf3d7590f17763913b9919b7282cf",
+     "bytes": 35208,
+     "level": 4519,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_2624_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z220E20": {
+     "file": "libJit_fx30_Z220E20.so",
+     "sha256": "8a999b948334198fb8d9d4ebd1c967da1e77f7917b1e29d56f5e1ac812dea2fa",
+     "bytes": 35216,
+     "level": 4520,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_2624_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z220D16": {
+     "file": "libJit_fx30_Z220D16.so",
+     "sha256": "594e8997fa294c7fbfdbb7ffc3a070914378fdd2741b188b0b99bfe463edf45a",
+     "bytes": 17624,
+     "level": 4536,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_220_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z220D17": {
+     "file": "libJit_fx30_Z220D17.so",
+     "sha256": "8bb9568c820526446e54eb990418620f30dbb52399e7b46ee157da10728c7f38",
+     "bytes": 17624,
+     "level": 4537,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_220_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_220_fx30_v4",
+    "output": "outsz57_2624_fx30_v2",
+    "encoder": "ogfile57_2624_hs_s_fx30_v3",
+    "screen": "lcd57_220_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     41,
+     90
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      94,
+      640,
+      292
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      76,
+      640,
+      328
+     ],
+     "second output": [
+      0,
+      94,
+      640,
+      292
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 2624. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 2633",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4240 (>= 4096, it reduces, as every Lrc seen), start phase 7464 in Q12 (about 1.8 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 2624 front end 1:1 into the 5760 x 2624 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 2624 rows as 1312 + 1312 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 2624-row picture (656 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 196/159 (off by +0.025 rows: 2716 x 196/159 = 3348.025; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "the picture-record row model at 2724 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "a file 5760 x 2624 whose pixels are 0.17% wider than square (5952/2716 = 2.1915, 5760/2624 = 2.1951): the window this sensor can read (phase-detect blocks in pairs) nearest the format",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-2.35",
+   "base": "5.7K",
+   "code": "235",
+   "format": "2.35",
+   "label": "2.35",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 2496,
+    "ratio": 2.3077,
+    "ratio_error_pct": -1.8
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2580
+    ],
+    "row": 790,
+    "window_ratio": 2.307,
+    "vertical_ratio": [
+     170,
+     131
+    ],
+    "vertical_ratio_rows": 3348.092,
+    "pixel_aspect_error_pct": -0.031,
+    "readout_line_periods": 1320,
+    "phase_detect_rows": 52,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     2496
+    ],
+    "lrc_vertical_step_q12": 4234
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-235",
+   "launchers": {
+    "apply": "windows/cinema_band57_235_apply.cmd",
+    "screen": "windows/cinema_band57_235_screen.cmd",
+    "putback": "windows/cinema_band57_235_putback.cmd",
+    "screen_putback": "windows/cinema_band57_235_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z235S5",
+     "Z235U16",
+     "Z235E19"
+    ],
+    "screen": "Z235D16",
+    "putback": [
+     "Z235E20",
+     "Z235U17",
+     "Z235S6",
+     "Z235D17"
+    ],
+    "screen_putback": "Z235D17"
+   },
+   "libraries": {
+    "Z235S5": {
+     "file": "libJit_fx30_Z235S5.so",
+     "sha256": "1a6fcbe3198cc68fae03274ea8bee5f236b9d42f4a43cc93af16150a6b1c43f5",
+     "bytes": 36200,
+     "level": 4605,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_235_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z235S6": {
+     "file": "libJit_fx30_Z235S6.so",
+     "sha256": "1c4f01e6e68d62436aad6bc407498f4ec476228bacd6a8893df2710c4b4ddb78",
+     "bytes": 36200,
+     "level": 4606,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_235_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z235U16": {
+     "file": "libJit_fx30_Z235U16.so",
+     "sha256": "556146aba53f5627daa83f870fa4e370ca393c9212a3fb32aa4b85f187406072",
+     "bytes": 16440,
+     "level": 4616,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_2496_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z235U17": {
+     "file": "libJit_fx30_Z235U17.so",
+     "sha256": "3cae94b74f20f1fc1771a50a0921a2578d067cd4d6fc02a0e6bebb49d2a1d5ae",
+     "bytes": 16440,
+     "level": 4617,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_2496_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z235E19": {
+     "file": "libJit_fx30_Z235E19.so",
+     "sha256": "d21f5ba27f6df0751f3d7d747a0f46ce474bed3af066e440856dcd4266e693c7",
+     "bytes": 35208,
+     "level": 4619,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_2496_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z235E20": {
+     "file": "libJit_fx30_Z235E20.so",
+     "sha256": "39eaf3b0ef9e0108a59083c59745cf29de7703f306ace1a8248945d6ccaa4ffd",
+     "bytes": 35216,
+     "level": 4620,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_2496_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z235D16": {
+     "file": "libJit_fx30_Z235D16.so",
+     "sha256": "a31aed08cc9beba1da7a5e472cf6d9364b1c2cb721817cfa83a7e1b6f8b47151",
+     "bytes": 17624,
+     "level": 4636,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_235_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z235D17": {
+     "file": "libJit_fx30_Z235D17.so",
+     "sha256": "aace4927331fcde87b536aaf884af122ec188f661acff3f1a555698b92a74343",
+     "bytes": 17624,
+     "level": 4637,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_235_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_235_fx30_v4",
+    "output": "outsz57_2496_fx30_v2",
+    "encoder": "ogfile57_2496_hs_s_fx30_v3",
+    "screen": "lcd57_235_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     13,
+     30
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      102,
+      640,
+      276
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      84,
+      640,
+      312
+     ],
+     "second output": [
+      0,
+      102,
+      640,
+      276
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 2496. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 2505",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4234 (>= 4096, it reduces, as every Lrc seen), start phase 7793 in Q12 (about 1.9 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 2496 front end 1:1 into the 5760 x 2496 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 2496 rows as 1248 + 1248 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 2496-row picture (624 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 170/131 (off by +0.092 rows: 2580 x 170/131 = 3348.092; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by +0.092 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 2588 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-2.39",
+   "base": "5.7K",
+   "code": "239",
+   "format": "2.39",
+   "label": "2.39",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 2432,
+    "ratio": 2.3684,
+    "ratio_error_pct": -0.903
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2532
+    ],
+    "row": 814,
+    "window_ratio": 2.3507,
+    "vertical_ratio": [
+     160,
+     121
+    ],
+    "vertical_ratio_rows": 3348.099,
+    "pixel_aspect_error_pct": -0.748,
+    "readout_line_periods": 1296,
+    "phase_detect_rows": 52,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     2432
+    ],
+    "lrc_vertical_step_q12": 4265
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-239",
+   "launchers": {
+    "apply": "windows/cinema_band57_239_apply.cmd",
+    "screen": "windows/cinema_band57_239_screen.cmd",
+    "putback": "windows/cinema_band57_239_putback.cmd",
+    "screen_putback": "windows/cinema_band57_239_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z239S5",
+     "Z239U16",
+     "Z239E19"
+    ],
+    "screen": "Z239D16",
+    "putback": [
+     "Z239E20",
+     "Z239U17",
+     "Z239S6",
+     "Z239D17"
+    ],
+    "screen_putback": "Z239D17"
+   },
+   "libraries": {
+    "Z239S5": {
+     "file": "libJit_fx30_Z239S5.so",
+     "sha256": "336fa24f43c65ccaa73a6f5e25659cc220b55fef76d5e986f5181f72c4ee37c2",
+     "bytes": 36200,
+     "level": 4705,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_239_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z239S6": {
+     "file": "libJit_fx30_Z239S6.so",
+     "sha256": "bcdf2ffd08d148617c5d12dd734f49e253a40677c64b9190b459c7b8e5b02dde",
+     "bytes": 36200,
+     "level": 4706,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_239_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z239U16": {
+     "file": "libJit_fx30_Z239U16.so",
+     "sha256": "37ab1568d8d88945565125175f45c4778be361c5cbf9787469ec0830f738c37c",
+     "bytes": 16440,
+     "level": 4716,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_2432_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z239U17": {
+     "file": "libJit_fx30_Z239U17.so",
+     "sha256": "b5f77028254d578e0bbba75f1bb98936405ad93f2b10b2e9ba8a59082029730a",
+     "bytes": 16440,
+     "level": 4717,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_2432_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z239E19": {
+     "file": "libJit_fx30_Z239E19.so",
+     "sha256": "da97f3529be7624abb11ed59a88df7e4a2d5ea9a4b0c96ab78b6311c4e0a80bb",
+     "bytes": 35208,
+     "level": 4719,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_2432_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z239E20": {
+     "file": "libJit_fx30_Z239E20.so",
+     "sha256": "3afb314c2787de3df131c638da99715b30374baf1ae1200c0f0d1f9ab2325601",
+     "bytes": 35216,
+     "level": 4720,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_2432_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z239D16": {
+     "file": "libJit_fx30_Z239D16.so",
+     "sha256": "b47d21839c93694463b3329aca156636562dae2cb8d6b7bc4cc92199e2f4c7af",
+     "bytes": 17624,
+     "level": 4736,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_239_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z239D17": {
+     "file": "libJit_fx30_Z239D17.so",
+     "sha256": "b1e676cd89c9c51a7a5d875592a540ce236cbe337a756671953b26e28d5ded9c",
+     "bytes": 17624,
+     "level": 4737,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_239_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_239_fx30_v4",
+    "output": "outsz57_2432_fx30_v2",
+    "encoder": "ogfile57_2432_hs_s_fx30_v3",
+    "screen": "lcd57_239_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     19,
+     45
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      104,
+      640,
+      272
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      88,
+      640,
+      304
+     ],
+     "second output": [
+      0,
+      104,
+      640,
+      272
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 2432. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 2441",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4265 (>= 4096, it reduces, as every Lrc seen), start phase 7234 in Q12 (about 1.8 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 2432 front end 1:1 into the 5760 x 2432 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 2432 rows as 1216 + 1216 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 2432-row picture (608 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 160/121 (off by +0.099 rows: 2532 x 160/121 = 3348.099; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by +0.099 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 2540 rows (between windows run on a camera: 2480, 3140, 3348, 3968)",
+    "a file 5760 x 2432 whose pixels are 0.75% wider than square (5952/2532 = 2.3507, 5760/2432 = 2.3684): the window this sensor can read (phase-detect blocks in pairs) nearest the format",
+    "pixels 0.748% off square, ABOVE the 0.5% limit: an exception of the rule (limit 0.76%; the height a multiple of 64 rounded up leaves no window of this sensor within 0.5%; costruisci_fasce.ECCEZIONE57)",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-2.50",
+   "base": "5.7K",
+   "code": "250",
+   "format": "2.5",
+   "label": "2.50",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 2304,
+    "ratio": 2.5,
+    "ratio_error_pct": 0.0
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2376
+    ],
+    "row": 890,
+    "window_ratio": 2.5051,
+    "vertical_ratio": [
+     31,
+     22
+    ],
+    "vertical_ratio_rows": 3348.0,
+    "pixel_aspect_error_pct": 0.202,
+    "readout_line_periods": 1218,
+    "phase_detect_rows": 48,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     2304
+    ],
+    "lrc_vertical_step_q12": 4224
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-250",
+   "launchers": {
+    "apply": "windows/cinema_band57_250_apply.cmd",
+    "screen": "windows/cinema_band57_250_screen.cmd",
+    "putback": "windows/cinema_band57_250_putback.cmd",
+    "screen_putback": "windows/cinema_band57_250_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z250S5",
+     "Z250U16",
+     "Z250E19"
+    ],
+    "screen": "Z250D16",
+    "putback": [
+     "Z250E20",
+     "Z250U17",
+     "Z250S6",
+     "Z250D17"
+    ],
+    "screen_putback": "Z250D17"
+   },
+   "libraries": {
+    "Z250S5": {
+     "file": "libJit_fx30_Z250S5.so",
+     "sha256": "fede49b144d63a722adc5c68a9989fe648266d9965d88bc9b13c2ff1c9b78453",
+     "bytes": 36200,
+     "level": 4805,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_250_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z250S6": {
+     "file": "libJit_fx30_Z250S6.so",
+     "sha256": "bdc1687167cb06c3ad6eaaf3e604a6937c63e84df71fd67de206cc6174aee119",
+     "bytes": 36200,
+     "level": 4806,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_250_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z250U16": {
+     "file": "libJit_fx30_Z250U16.so",
+     "sha256": "930433649bbab4324eeda4c092db8aab70e4c7c41b2ba9e306c558dcb8cb5733",
+     "bytes": 16440,
+     "level": 4816,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_2304_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z250U17": {
+     "file": "libJit_fx30_Z250U17.so",
+     "sha256": "04aa98c995d1646901fcee81cd265ff80103885c9e1d181e2e4a98ca8bbe6ed2",
+     "bytes": 16440,
+     "level": 4817,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_2304_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z250E19": {
+     "file": "libJit_fx30_Z250E19.so",
+     "sha256": "cb277b2b919af81e12017e117fcd9153f516f88b7d9ee2f9e8ade2e2c0e1e419",
+     "bytes": 35208,
+     "level": 4819,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_2304_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z250E20": {
+     "file": "libJit_fx30_Z250E20.so",
+     "sha256": "45be315698bd3e3008d5e97776754ab6f2528a5f3e9b4184b5f3e19e1fd12445",
+     "bytes": 35216,
+     "level": 4820,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_2304_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z250D16": {
+     "file": "libJit_fx30_Z250D16.so",
+     "sha256": "8afb14836ea355d6222373343004a0175892001efac7440a3a83874120788aea",
+     "bytes": 17640,
+     "level": 4836,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_250_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z250D17": {
+     "file": "libJit_fx30_Z250D17.so",
+     "sha256": "7933d011609fb6eaa72bb4c21a986de2d36edd8b1cc12477509f976cfb765bbc",
+     "bytes": 17640,
+     "level": 4837,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_250_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_250_fx30_v4",
+    "output": "outsz57_2304_fx30_v2",
+    "encoder": "ogfile57_2304_hs_s_fx30_v3",
+    "screen": "lcd57_250_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     2,
+     5
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      112,
+      640,
+      256
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      96,
+      640,
+      288
+     ],
+     "second output": [
+      0,
+      112,
+      640,
+      256
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "not tried"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 2304. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 2313",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4224 (>= 4096, it reduces, as every Lrc seen), start phase 8000 in Q12 (about 2.0 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 2304 front end 1:1 into the 5760 x 2304 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 2304 rows as 1152 + 1152 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 2304-row picture (576 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 31/22 (exact; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "the picture-record row model at 2384 rows, below every window run on a camera (2480 rows, the 2.40)",
+    "phase-detect AF with 48 blocks and f2 = 31, below every value run on a camera (f2 32, the 2.40; stock 34-41)",
+    "a file 5760 x 2304 whose pixels are 0.20% taller than square (5952/2376 = 2.5051, 5760/2304 = 2.5000): the window this sensor can read (phase-detect blocks in pairs) nearest the format",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  },
+  {
+   "id": "5.7K-2.66",
+   "base": "5.7K",
+   "code": "266",
+   "format": "2.66",
+   "label": "2.66",
+   "generated": true,
+   "dci": false,
+   "on_top_of": "the 5.7K state (K5, K16, K19, S16)",
+   "requires": {
+    "kit": "the 5.7K applied in this power-on: K5, K16, K19 and S16 (open_gate_apply_57*.cmd); R19/Q19/T19, if wanted, BEFORE the band",
+    "put_back_order": "the band's putback (cinema_band57_<c>_putback) before open_gate_putback_57 and before the R20/Q20/T20 put backs"
+   },
+   "file": {
+    "width": 5760,
+    "height": 2176,
+    "ratio": 2.6471,
+    "ratio_error_pct": -0.487
+   },
+   "sensor": {
+    "window": [
+     5952,
+     2248
+    ],
+    "row": 954,
+    "window_ratio": 2.6477,
+    "vertical_ratio": [
+     70,
+     47
+    ],
+    "vertical_ratio_rows": 3348.085,
+    "pixel_aspect_error_pct": 0.024,
+    "readout_line_periods": 1154,
+    "phase_detect_rows": 46,
+    "rule": "costruisci_fasce.geometria57",
+    "front_end": [
+     5760,
+     2176
+    ],
+    "lrc_vertical_step_q12": 4232
+   },
+   "menu": {
+    "mode": "MOVIE",
+    "system": "NTSC",
+    "frame_rate": "23.98p",
+    "file_formats": [
+     "XAVC HS 4K",
+     "XAVC S 4K"
+    ],
+    "note": "as with the 5.7K state (K19): its settings at 23.98p; with R19/Q19/T19 applied first, their settings too. PAL is refused before a session starts. De-Squeeze Display Off."
+   },
+   "command": "band57-266",
+   "launchers": {
+    "apply": "windows/cinema_band57_266_apply.cmd",
+    "screen": "windows/cinema_band57_266_screen.cmd",
+    "putback": "windows/cinema_band57_266_putback.cmd",
+    "screen_putback": "windows/cinema_band57_266_screen_putback.cmd"
+   },
+   "steps": {
+    "apply": [
+     "Z266S5",
+     "Z266U16",
+     "Z266E19"
+    ],
+    "screen": "Z266D16",
+    "putback": [
+     "Z266E20",
+     "Z266U17",
+     "Z266S6",
+     "Z266D17"
+    ],
+    "screen_putback": "Z266D17"
+   },
+   "libraries": {
+    "Z266S5": {
+     "file": "libJit_fx30_Z266S5.so",
+     "sha256": "52cc5ea2b563f4e1f1b3f456e8372f03d65c47950cb080e8830b3e540b179352",
+     "bytes": 36200,
+     "level": 4905,
+     "part": "sensor",
+     "action": "apply",
+     "design": "fascia57_266_fx30_v4",
+     "twin_of": "K5"
+    },
+    "Z266S6": {
+     "file": "libJit_fx30_Z266S6.so",
+     "sha256": "18fb3814c67f7ef2760f05ce154b5e9512a9f40aff3267e6884bc75f35457e90",
+     "bytes": 36200,
+     "level": 4906,
+     "part": "sensor",
+     "action": "put back",
+     "design": "fascia57_266_fx30_v4",
+     "twin_of": "K6"
+    },
+    "Z266U16": {
+     "file": "libJit_fx30_Z266U16.so",
+     "sha256": "46bedc23d8c3dcd9f96f3d70b03aaa31506c631e45abe9f3788f95d741fc6977",
+     "bytes": 16440,
+     "level": 4916,
+     "part": "output",
+     "action": "apply",
+     "design": "outsz57_2176_fx30_v2",
+     "twin_of": "K16"
+    },
+    "Z266U17": {
+     "file": "libJit_fx30_Z266U17.so",
+     "sha256": "6375531ad3c54658ee0ecabfa10bbaf62fda9d20c792d0f980346bac921fff15",
+     "bytes": 16440,
+     "level": 4917,
+     "part": "output",
+     "action": "put back",
+     "design": "outsz57_2176_fx30_v2",
+     "twin_of": "K17"
+    },
+    "Z266E19": {
+     "file": "libJit_fx30_Z266E19.so",
+     "sha256": "a87386c30bbc832001eb943999e081a7c6f747e1512ba07be43d1cb4f53561d8",
+     "bytes": 35208,
+     "level": 4919,
+     "part": "encoder",
+     "action": "apply",
+     "design": "ogfile57_2176_hs_s_fx30_v3",
+     "twin_of": "K19"
+    },
+    "Z266E20": {
+     "file": "libJit_fx30_Z266E20.so",
+     "sha256": "81bf3255f61abf4417d93a750f8dcefa76ce9ee073dedbc15d583246894fef24",
+     "bytes": 35216,
+     "level": 4920,
+     "part": "encoder",
+     "action": "put back",
+     "design": "ogfile57_2176_hs_s_fx30_v3",
+     "twin_of": "K20"
+    },
+    "Z266D16": {
+     "file": "libJit_fx30_Z266D16.so",
+     "sha256": "d678fb9db82ea706e9c0fcdf017d2b10ebeaedd4fc8ee106507b19816da3d99e",
+     "bytes": 17624,
+     "level": 4936,
+     "part": "screen",
+     "action": "apply",
+     "design": "lcd57_266_fx30_v3",
+     "twin_of": "S16"
+    },
+    "Z266D17": {
+     "file": "libJit_fx30_Z266D17.so",
+     "sha256": "5049ebb5c4912531bc3426f217ae38fee87268668e988f44a7361761b7f9e150",
+     "bytes": 17624,
+     "level": 4937,
+     "part": "screen",
+     "action": "put back",
+     "design": "lcd57_266_fx30_v3",
+     "twin_of": "S17"
+    }
+   },
+   "designs": {
+    "sensor": "fascia57_266_fx30_v4",
+    "output": "outsz57_2176_fx30_v2",
+    "encoder": "ogfile57_2176_hs_s_fx30_v3",
+    "screen": "lcd57_266_fx30_v3"
+   },
+   "screen": {
+    "ratio": [
+     17,
+     45
+    ],
+    "exact": true,
+    "focus_frames": {
+     "rear output, 4:3 panel": [
+      0,
+      120,
+      640,
+      240
+     ],
+     "rear output, 3:2 panel": [
+      0,
+      104,
+      640,
+      272
+     ],
+     "second output": [
+      0,
+      120,
+      640,
+      240
+     ]
+    },
+    "de_squeeze": "S16's De-Squeeze words stay as S16 leaves them: use De-Squeeze Display Off"
+   },
+   "status": {
+    "camera": "worked"
+   },
+   "not_shown": [
+    "this band on a camera (the same construction records at heights that are multiples of 64; other heights stop the encoder)",
+    "a first stage whose output is not 5760 x 3840 on the 5.7K: the front end is 5760 x 2176. Front-end heights seen: 2438 (every 3.8K mode and band), 3840 (the 5.7K) and 2160 (Sony's 1:1 mode); the 43 height fields per side follow rules that hold on all three. Nothing but this record pair carries the front-end size in the kit's steps (K5 writes only the tables and this pair; K16's buffer holds 5760 x 3840, larger), but the firmware may keep it elsewhere too",
+    "two fields per side by hypothesis (+0x7cc, +0x880, a row that is front_h + 8 in the 3.8K and the 1:1 and front_h + 9 in the 5.7K, where the paired column wraps): kept in og57n's form, front_h + 9 = 2185",
+    "fields seen only with the 5.7K, which is at once wider and taller (10 -> 11 at +0x79e, +0x7a6, +0x7b6, +0x852, +0x85a, +0x86a; bit 13 of R +0x934 cleared): kept as og57n, i.e. taken to follow the width (5760, unchanged); if they follow the height, the band needs the 3.8K values",
+    "the vertical Lrc: step 4232 (>= 4096, it reduces, as every Lrc seen), start phase 7476 in Q12 (about 1.8 rows; the 3.8K 2.40 that works on a camera has 7552)",
+    "that the second scaler takes the 5760 x 2176 front end 1:1 into the 5760 x 2176 file (as the 5.7K open gate does at 5760 x 3840)",
+    "the two encoder cores split 2176 rows as 1088 + 1088 (K19's 'rows for the first core', +0x56 of its 29 profiles, 1920 -> half the band's height rounded up to 16, Sony's own rule: 3240 -> 1632, 4320 -> 2160)",
+    "K16's four scaler units with a 2176-row picture (544 rows each if they split by rows; 5760 / 4 = 1440 columns if by columns)",
+    "that the resize fit (0xa8c274) takes the whole front end with the vertical ratio 70/47 (off by +0.085 rows: 2248 x 70/47 = 3348.085; on a camera: 27/20 exact, 161/151 off by 0.05 rows, 27/32 exact)",
+    "a vertical ratio off by +0.085 rows, BEYOND the 0.053 rows of the one inexact ratio run on a camera (161/151, the 1.90 DCI)",
+    "the picture-record row model at 2256 rows, below every window run on a camera (2480 rows, the 2.40)",
+    "phase-detect AF with 46 blocks and f2 = 30, below every value run on a camera (f2 32, the 2.40; stock 34-41)",
+    "the order with the 5.7K kit: K5, K16, K19, S16 (and R19/Q19/T19) first; the band's putback before theirs (they check every K19 site, the band's heights among them)"
+   ]
+  }
+ ]
+}

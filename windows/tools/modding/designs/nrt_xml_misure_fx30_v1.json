@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "design": "nrt_xml_misure_fx30_v1",
+  "camera": "ILME-FX30 (FX30)",
+  "build": "fx30_601",
+  "version_txt": "31182_15.2025122501",
+  "title": "NRT XML (*M01.XML e meta->xml dell'MP4) con la misura vera del file: pixel e numOfVerticalLine dalla riga 0 di g_videoParamComb nei modi UHD (3840x2560, 5760x3840, ogni fascia), aspectRatio omesso; FHD, proxy, DCI e 8K come in camera",
+  "derived_from": "contrib/fx30_nrt_xml/nrt_xml_fx30_601_guarded.json (stesse 15 istruzioni, stessi byte di serie e stesse guardie)",
+  "target_process_library": "/usr/lib/libmpr.so",
+  "mechanism": "volatile /proc/self/mem via libJit.so (RAM-only), livelli 19/20 di readcheck.c (passi A19/A20)",
+  "persistent_writes": false,
+  "artifact_sha256": {
+    "libmpr.so": "2ba4e927c2f9eef19802c46adbce8de3902536af300a9827b22356658924e9ce"
+  },
+  "elf_segment_check": {
+    "pt_load0_p_offset": 0,
+    "pt_load0_p_vaddr": 0,
+    "pt_load0_p_filesz": 3021148,
+    "max_site_end": 2425548
+  },
+  "behavior": {
+    "predicate": "larghezza del descrittore == 3840 (UHD); i byte UHD vengono dalla riga 0 di g_videoParamComb (0x2cb13c)",
+    "uhd_con_passo_encoder": "pixel/numOfVerticalLine = la riga (3840x2560, 5760x3840, 3840x1600, 5760x2176, ...), aspectRatio omesso, <Device> e il resto di Init invariati (SetVideoFrame e' gia' passato)",
+    "uhd_senza_passo_encoder": "pixel=3840 numOfVerticalLine=2160, aspectRatio OMESSO: per questo A19 rifiuta se la riga e' ancora di serie",
+    "dci_4096x2160": "come in camera (256:135)",
+    "fhd_1920x1080": "come in camera (16:9)",
+    "proxy_1280x720": "come in camera (16:9)",
+    "uhd_8k_7680x4320": "come in camera (16:9)",
+    "code_cave_required": false,
+    "branches_added": 0,
+    "memory_read": "g_videoParamComb riga 0 (4 byte), solo lettura",
+    "registers_clobbered": "x4, x5, x7, x9 (temporanei; x3 non toccato), flag NZCV (nessuno li legge prima della chiamata)"
+  },
+  "requires": "un passo encoder che porti la riga 0 di g_videoParamComb alla misura del file: L19 (3840x2560), K19 (5760x3840), le fasce 3.8K (ogfile<h>) o 5.7K (Z<c>E19). Si applica DOPO quello e si toglie PRIMA",
+  "patches": [
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-01",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x250290",
+      "va": "0x250290",
+      "old": "a0ff08a9",
+      "new": "bf0308a9",
+      "old_asm": "stp x0, xzr, [x29, #0x88]",
+      "new_asm": "stp xzr, x0, [x29, #0x80]",
+      "code": true,
+      "note": "b_pixelAspectValid = 0 (+0x80) e puntatore della std::string vuota (+0x88), come l'autore"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-02",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x250294",
+      "va": "0x250294",
+      "old": "e20315aa",
+      "new": "bf7f09a9",
+      "old_asm": "mov x2, x21",
+      "new_asm": "stp xzr, xzr, [x29, #0x90]",
+      "code": true,
+      "note": "lunghezza della stringa = 0 (+0x90) e buffer SSO azzerato (+0x98), come l'autore"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-03",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x250298",
+      "va": "0x250298",
+      "old": "80ba4079",
+      "new": "84ba4079",
+      "old_asm": "ldrh w0, [x20, #0x5c]",
+      "new_asm": "ldrh w4, [x20, #0x5c]",
+      "code": true,
+      "note": "larghezza del descrittore"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-04",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502a0",
+      "va": "0x2502a0",
+      "old": "bf630239",
+      "new": "e20315aa",
+      "old_asm": "strb wzr, [x29, #0x98]",
+      "new_asm": "mov x2, x21",
+      "code": true,
+      "note": "terzo argomento: &VideoLayout (x29 + 0x70)"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-05",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502a4",
+      "va": "0x2502a4",
+      "old": "a07300b9",
+      "new": "e9713d10",
+      "old_asm": "str w0, [x29, #0x70]",
+      "new_asm": "adr x9, #0x2cb0e0",
+      "code": true,
+      "note": "x9 = riga 0 di g_videoParamComb - 0x5c (PC-relativo, nessun dato scritto)"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-06",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502a8",
+      "va": "0x2502a8",
+      "old": "80be4079",
+      "new": "9f003c71",
+      "old_asm": "ldrh w0, [x20, #0x5e]",
+      "new_asm": "cmp w4, #0xf00",
+      "code": true,
+      "note": "UHD? Il descrittore dice 3840 solo nei modi 4K UHD (anche quando il file e' open gate, 5.7K o fascia)"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-07",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502ac",
+      "va": "0x2502ac",
+      "old": "bf030239",
+      "new": "2901949a",
+      "old_asm": "strb wzr, [x29, #0x80]",
+      "new_asm": "csel x9, x9, x20, eq",
+      "code": true,
+      "note": "UHD: si legge dalla riga; altrimenti dal descrittore, come in camera"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-08",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502b0",
+      "va": "0x2502b0",
+      "old": "a07700b9",
+      "new": "24b94079",
+      "old_asm": "str w0, [x29, #0x74]",
+      "new_asm": "ldrh w4, [x9, #0x5c]",
+      "code": true,
+      "note": "pixel"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-09",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502b4",
+      "va": "0x2502b4",
+      "old": "20008052",
+      "new": "20bd4079",
+      "old_asm": "mov w0, #1",
+      "new_asm": "ldrh w0, [x9, #0x5e]",
+      "code": true,
+      "note": "numOfVerticalLine"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-10",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502b8",
+      "va": "0x2502b8",
+      "old": "bfa30239",
+      "new": "e5079f1a",
+      "old_asm": "strb wzr, [x29, #0xa8]",
+      "new_asm": "cset w5, ne",
+      "code": true,
+      "note": "b_aspectValid: 0 in UHD (aspectRatio omesso), 1 negli altri modi"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-11",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502bc",
+      "va": "0x2502bc",
+      "old": "a0e30139",
+      "new": "874a40b9",
+      "old_asm": "strb w0, [x29, #0x78]",
+      "new_asm": "ldr w7, [x20, #0x48]",
+      "code": true,
+      "note": "aspectRatio del descrittore"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-12",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502c0",
+      "va": "0x2502c0",
+      "old": "804a40b9",
+      "new": "a4030e29",
+      "old_asm": "ldr w0, [x20, #0x48]",
+      "new_asm": "stp w4, w0, [x29, #0x70]",
+      "code": true,
+      "note": "VideoLayout.pixel, VideoLayout.numOfVerticalLine"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-13",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502c4",
+      "va": "0x2502c4",
+      "old": "bfaf00b9",
+      "new": "a51f0f29",
+      "old_asm": "str wzr, [x29, #0xac]",
+      "new_asm": "stp w5, w7, [x29, #0x78]",
+      "code": true,
+      "note": "VideoLayout.b_aspectValid, VideoLayout.aspectRatio"
+    },
+    {
+      "binary": "libmpr.so",
+      "kind": "L3-nrt-misure-14",
+      "function": "FUN_002500fc (NrtMetaWrapper::Init)",
+      "file_off": "0x2502c8",
+      "va": "0x2502c8",
+      "old": "a07f00b9",
+      "new": "bf5700f9",
+      "old_asm": "str w0, [x29, #0x7c]",
+      "new_asm": "str xzr, [x29, #0xa8]",
+      "code": true,
+      "note": "campo opzionale finale (+0xa8 flag, +0xac valore) = 0, come l'autore"
+    }
+  ],
+  "guards": [
+    {
+      "binary": "libmpr.so",
+      "file_off": "0x0",
+      "va": "0x0",
+      "bytes": "7f454c46020101030000000000000000",
+      "note": "ELF64 header magic guard"
+    },
+    {
+      "binary": "libmpr.so",
+      "file_off": "0x25027c",
+      "va": "0x25027c",
+      "bytes": "7312971a88c0f897330d0035a0a20091",
+      "note": "pre-site 16B guard before guarded NrtMetaWrapper::Init block (0x250290)"
+    },
+    {
+      "binary": "libmpr.so",
+      "file_off": "0x25029c",
+      "va": "0x25029c",
+      "bytes": "01008012",
+      "note": "untouched mov w1, #-1 inside guarded span"
+    },
+    {
+      "binary": "libmpr.so",
+      "file_off": "0x2502cc",
+      "va": "0x2502cc",
+      "bytes": "c00640f9e49fff97f303002aa06f40b9",
+      "note": "post-site 16B guard after guarded NrtMetaWrapper::Init block (0x2502c8)"
+    }
+  ],
+  "needs_changed": [
+    {
+      "binary": "libmpr.so",
+      "file_off": "0x2cb13c",
+      "va": "0x2cb13c",
+      "bytes": "000f7008",
+      "note": "g_videoParamComb riga 0 (3840x2160 di serie): A19 rifiuta se e' ancora cosi' (nessun passo encoder applicato); mai scritta. A20 non la guarda (il ritorno va sempre)"
+    }
+  ],
+  "listing": [
+    {
+      "va": "0x250290",
+      "bytes": "bf0308a9",
+      "asm": "stp xzr, x0, [x29, #0x80]",
+      "note": "b_pixelAspectValid = 0 (+0x80) e puntatore della std::string vuota (+0x88), come l'autore"
+    },
+    {
+      "va": "0x250294",
+      "bytes": "bf7f09a9",
+      "asm": "stp xzr, xzr, [x29, #0x90]",
+      "note": "lunghezza della stringa = 0 (+0x90) e buffer SSO azzerato (+0x98), come l'autore"
+    },
+    {
+      "va": "0x250298",
+      "bytes": "84ba4079",
+      "asm": "ldrh w4, [x20, #0x5c]",
+      "note": "larghezza del descrittore"
+    },
+    {
+      "va": "0x25029c",
+      "bytes": "01008012",
+      "asm": "mov w1, #-1",
+      "note": "INVARIATA: secondo argomento di SetVideoLayout"
+    },
+    {
+      "va": "0x2502a0",
+      "bytes": "e20315aa",
+      "asm": "mov x2, x21",
+      "note": "terzo argomento: &VideoLayout (x29 + 0x70)"
+    },
+    {
+      "va": "0x2502a4",
+      "bytes": "e9713d10",
+      "asm": "adr x9, #0x2cb0e0",
+      "note": "x9 = riga 0 di g_videoParamComb - 0x5c (PC-relativo, nessun dato scritto)"
+    },
+    {
+      "va": "0x2502a8",
+      "bytes": "9f003c71",
+      "asm": "cmp w4, #0xf00",
+      "note": "UHD? Il descrittore dice 3840 solo nei modi 4K UHD (anche quando il file e' open gate, 5.7K o fascia)"
+    },
+    {
+      "va": "0x2502ac",
+      "bytes": "2901949a",
+      "asm": "csel x9, x9, x20, eq",
+      "note": "UHD: si legge dalla riga; altrimenti dal descrittore, come in camera"
+    },
+    {
+      "va": "0x2502b0",
+      "bytes": "24b94079",
+      "asm": "ldrh w4, [x9, #0x5c]",
+      "note": "pixel"
+    },
+    {
+      "va": "0x2502b4",
+      "bytes": "20bd4079",
+      "asm": "ldrh w0, [x9, #0x5e]",
+      "note": "numOfVerticalLine"
+    },
+    {
+      "va": "0x2502b8",
+      "bytes": "e5079f1a",
+      "asm": "cset w5, ne",
+      "note": "b_aspectValid: 0 in UHD (aspectRatio omesso), 1 negli altri modi"
+    },
+    {
+      "va": "0x2502bc",
+      "bytes": "874a40b9",
+      "asm": "ldr w7, [x20, #0x48]",
+      "note": "aspectRatio del descrittore"
+    },
+    {
+      "va": "0x2502c0",
+      "bytes": "a4030e29",
+      "asm": "stp w4, w0, [x29, #0x70]",
+      "note": "VideoLayout.pixel, VideoLayout.numOfVerticalLine"
+    },
+    {
+      "va": "0x2502c4",
+      "bytes": "a51f0f29",
+      "asm": "stp w5, w7, [x29, #0x78]",
+      "note": "VideoLayout.b_aspectValid, VideoLayout.aspectRatio"
+    },
+    {
+      "va": "0x2502c8",
+      "bytes": "bf5700f9",
+      "asm": "str xzr, [x29, #0xa8]",
+      "note": "campo opzionale finale (+0xa8 flag, +0xac valore) = 0, come l'autore"
+    }
+  ]
+}
