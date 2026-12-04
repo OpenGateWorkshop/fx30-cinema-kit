@@ -116,6 +116,13 @@ WRITE_STEPS = {
 }
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "B": 700, "F": 800, "V": 900, "K": 1000, "M": 1100}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+# This branch's steps (the 5.7K bit-rate and chroma steps, the 3.8K chroma step, the cinema bands, the screen marker): fx30_steps_extra.py
+# adds them to the tables above; their readcheck.c levels are NAMED_LEVELS (rc_level), their pinned sizes PINNED_SIZES.
+import fx30_steps_extra  # noqa: E402
+fx30_steps_extra.register(WRITE_STEPS, PINS, LEVELS)
+from fx30_steps_extra import *  # noqa: E402,F401,F403
+
+
 WHICH = "check"
 DESIGN_MODES = ("0x820", "0x880", "0x890", "0x8c0", "0x8d0")
 # Libraries this kit published before and no longer runs (kit v1, 2026-11-26). With PINS they are the files a run may delete from the camera's
@@ -159,14 +166,15 @@ def write_result(data):
                "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("nothing is written" in ln for ln in lines) else "UNKNOWN")
     problems, notes = split_problems(lines)
     variant = pick("the stored records are the ")
-    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % WHICH[1:]),
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0] == "readcheck 1 level %s" % rc_level(WHICH),
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
             "complete": any(ln.startswith("== done") for ln in lines[-3:]),
             "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO", "READY", "APPLIED"),
                    "outcome_line": verdict or pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"),
                    "flash_lines": [ln for ln in lines if ln.startswith(("InfraHotshoe instance", "table ", "  shoe entry", "instance bytes"))] if WHICH[0] == "F" else
                                   [ln for ln in lines if ln.startswith(("libmpr.so", "  site "))] if WHICH[0] == "V" else [],
-                   "timing_variant": variant, "problem_lines": problems, "notes": notes}}
+                   "timing_variant": variant, "problem_lines": problems, "notes": notes,
+                   "refusal_lines": fx30_steps_extra.refusal_lines(lines, WHICH, HARMLESS)}}
 
 
 def twin():
@@ -226,6 +234,12 @@ def check_result(data):
         if sv.get("agree") is False:                 # found by the PC, not printed by the helper: the fault of kit v1
             s3["problem_lines"].append("!! (found by this script) the sensor is programmed for %d rows from row %d, the stored records say %d rows from row %d: "
                                        "the picture will not fill the frame" % (sv["sensor"][0], sv["sensor"][1], sv["record"][0], sv["record"][1]))
+    # The cinema bands (fx30_fascia.py): the library does not know them (with a band applied it says NOT READY); this says what is there.
+    try:
+        import fx30_fascia
+        s3["band"] = fx30_fascia.state(lines, pages or None)
+    except Exception as e:                       # a reading aid: it must never stop the read-only run
+        s3["band"] = {"summary": "not read (%s: %s)" % (type(e).__name__, e), "parts": {}, "band_present": None, "open_gate_present": None, "band_complete": False}
     import hashlib
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": head.startswith("fx30read ") and "ILME-FX30 6.01" in head, "euid": "not read",
             "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(s3["problem_lines"]), "complete": "== done" in lines[-3:],
@@ -419,6 +433,13 @@ def decode_pages(pages):
         got = [mem(int(w["address"], 16), 4).hex() for w in sw]
         disp["screen_words"] = {"stock": sum(g == w["stock"] for g, w in zip(got, sw)), "new": sum(g == w["new"] for g, w in zip(got, sw)),
                                 "other": sum(g not in (w["stock"], w["new"]) for g, w in zip(got, sw))}
+    # The screen marker (H16 / G16, fx30_steps_extra.py): the two words of the live view's vertical centring. H16 makes the first movs r0, #0
+    # (the 3:2 view at the top), G16 the second's lsrs #1 a movs r0, r0 (at the bottom). With either on, 6 of the 30 screen words are "other".
+    cw = mem(0x1E30FC, 8)
+    if cw is not None:
+        a_st, a_top, b_st, b_bot = bytes.fromhex("801a00eb"), bytes.fromhex("002000eb"), bytes.fromhex("d0704008"), bytes.fromhex("d0700000")
+        disp["screen_marker"] = ("none (the view centred)" if cw == a_st + b_st else "TOP: the 5.7K mark (H16)" if cw == a_top + b_st
+                                 else "BOTTOM: the 5.7K + 150M mark (G16)" if cw == a_st + b_bot else "not the expected instructions (%s)" % cw.hex())
     if disp:
         out["display"] = disp
     return out
@@ -440,14 +461,18 @@ def run_helper(data):
     if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_fx30/emu_fx30_write.py (and emu_fx30_flash.py); here only the session flow
         last = ("== level 18 verdict: READY: every guard is as in the file and every site holds the stock bytes (canned)" if WHICH in ("F18", "V18")
                 else "DONE: every site holds the target bytes (canned)")
-        text = "readcheck 1 level %s\neuid 0\n== level %s\n%s\n== done, bytes written before this line: 0\n" % (WHICH[1:], WHICH[1:], last)
+        text = "readcheck 1 level %s\neuid 0\n== level %s\n%s\n== done, bytes written before this line: 0\n" % (rc_level(WHICH), rc_level(WHICH), last)
         return text.encode(), "canned"
     try:
         import emu_fx30
     except Exception:
         # one identity line (2026-11-29): the one-session apply's check for the flash and card-speed steps reads the identity lines, as last_identity()
+        # The first line as the library prints it (fx30read.c run(): FX30_LABEL, then " check" or " dump"): the 5.7K twins say "5.7K check" /
+        # "5.7K dump", not "check57" (with "check57" the one-session gate check_ready57 would refuse the canned check, and the self-test
+        # run_live does before the camera would fail).
+        label = {"check57": "5.7K check", "dump57": "5.7K dump"}.get(WHICH, WHICH)
         text = ("fx30read fx30read_v2 %s for ILME-FX30 6.01; read-only\n== file /proc/version\nLinux (simulated)\n\n== end 18 bytes\n"
-                "identity (canned) SAME as the 6.01 update\n== summary\nVERDICT READY (canned)\n== done\n" % WHICH)
+                "identity (canned) SAME as the 6.01 update\n== summary\nVERDICT READY (canned)\n== done\n" % label)
         return text.encode(), "canned"
     r, text = emu_fx30.run(bytes(data))
     if r.bad:
@@ -469,6 +494,8 @@ def use(which):
     name, sha = PINS[which]
     if not (S3 / name).is_file():
         raise SystemExit("%s is not in this kit%s. Nothing was sent." % (name, " (the write steps are not published yet)" if which in WRITE_STEPS else ""))
+    if which in PINNED_SIZES and (S3 / name).stat().st_size != PINNED_SIZES[which]:
+        raise SystemExit("%s is not the pinned build (%d bytes, pinned %d). Nothing was sent." % (name, (S3 / name).stat().st_size, PINNED_SIZES[which]))
     R.LEVEL, R.DESIGN, R.LIB, R.LIB_SHA256 = LEVELS[which], "og4k_data_v1", S3 / name, sha
     R.check_result, R.known_answer, R.run_helper, R.make_sim = check_result, known_answer, run_helper, make_sim
     R.KNOWN_LIBS = known_libs()
@@ -496,6 +523,10 @@ def selftest(lib):
     f = r.get("result", {}).get("s3", {})
     if WHICH in WRITE_STEPS:
         check(f.get("ok") and r["result"]["header_ok"], "normal run: the step's result is read as DONE")
+        lvl = rc_level(WHICH)
+        says = lambda n: write_result(("readcheck 1 level %s\neuid 0\nDONE: every site holds the target bytes (canned)\n" % n).encode())["header_ok"]
+        check(says(lvl) and not says(lvl + "0") and (WHICH not in NAMED_LEVELS or not says(WHICH[1:])),
+              "the result must say readcheck level %s%s" % (lvl, " (not level %s)" % WHICH[1:] if WHICH in NAMED_LEVELS else ""))
     else:
         check(f.get("ready") and not f.get("identity_differs"), "normal run: the %s helper reports a stock 6.01 camera as READY" % sim.how)
     if sim.how == "emulated":
@@ -503,6 +534,9 @@ def selftest(lib):
               and len(f["libmpr_sites"]) == expected()["lm_sites"] == (14 if twin() else 6),
               "normal run: every coprocessor site, 6 libmpr (4 rows, 2 MP4 header heights) and 101 av-cam sites are reported")
         check(f.get("stored_records") == {m: "stock (NTSC)" for m in DESIGN_MODES}, "normal run: the five stored records read as stock (NTSC)")
+        if WHICH in ("check", "dump"):
+            check(f.get("band", {}).get("summary") == "stock" and set(f["band"]["parts"].values()) == {"stock"},
+                  "normal run: fx30_fascia.py reads every part as stock (no cinema band, no open gate)")
         if WHICH in ("dump", "dump57"):
             d = f.get("decoded", {})
             check(d.get("matrix_equals_file") and len(d.get("stored_records", {})) == 31 and d.get("size_table"), "dump: the pages decode (matrix, 31 records, size table)")
@@ -580,6 +614,10 @@ def report(session, facts, which):
     lines = ["FX30 6.01 %s, %s" % (which, time.strftime("%Y-%m-%d %H:%M:%S")), f["header"], f["verdict"],
              "identity: %d same, %d differ" % (f["identity_same"], f["identity_differs"]),
              "kernel: %s" % f["kernel_version"], "command line: %s" % f["kernel_command_line"]]
+    if f.get("band"):                               # fourth line, so that it is among those printed on screen
+        b = f["band"]
+        lines.insert(3, "open gate / cinema band (read by this script, fx30_fascia.py): %s%s" % (
+            b["summary"], "  [" + ", ".join("%s %s" % kv for kv in b["parts"].items()) + "]" if b.get("parts") else ""))
     for s in f["coprocessor_sites"]:
         lines.append("  coprocessor %-22s %s len %-4d %s%s" % (s["name"], s["address"], s["length"], s["state"], "" if s["shown"] is None else "  (" + s["shown"] + ")"))
     lines.append("stored records of the five open-gate modes: " + ", ".join("%s %s" % kv for kv in f.get("stored_records", {}).items()))
@@ -636,6 +674,8 @@ def report(session, facts, which):
                 lines.append("  De-Squeeze Display ratios: 1.3x %s, 1.5x %s, 1.6x %s, 2.0x %s (%s); 2.0x crop %s" % (q.get("1.3x"), q.get("1.5x"), q.get("1.6x"), q.get("2.0x"), q["state"], dp.get("crop_2x")))
             if "screen_words" in dp:
                 lines.append("  screen step words: %(stock)d stock, %(new)d applied, %(other)d other" % dp["screen_words"])
+            if "screen_marker" in dp:
+                lines.append("  screen marker (where the 3:2 view sits; 6 'other' screen words when one is on): %s" % dp["screen_marker"])
             for t, rw in dp.get("frame_rectangles_16x9_picture", {}).items():
                 lines.append("  frame table %s: row 0 %s, row 1 %s, row 2 %s" % (t, rw["row0"], rw["row1"], rw["row2"]))
     session.save_bytes("fx30_report.txt", ("\n".join(lines) + "\n").encode())
@@ -667,7 +707,7 @@ def main():
     ap.add_argument("--remove-library", metavar="SHA256", help="a libJit.so left on the camera's service partition that is none of this kit's: delete it first, "
                                                                "only if its SHA-256 is this (a library of this kit, v1 or v2, is deleted without being named)")
     ap.add_argument("--firmware-shown")
-    ap.add_argument("--writes-memory", action="store_true", help="needed for a write step (L5, L6, B5, B6, L16, L17, L19, L20, N19, S16, S17, P29, P30, K5, K6, K16, K17, K19, K20, M19): it changes the running camera's memory")
+    ap.add_argument("--writes-memory", action="store_true", help="needed for a write step (L5, L6, B5, B6, L16, L17, L19, L20, N19, S16, S17, P29, P30, K5, K6, K16, K17, K19, K20, M19, and the steps of fx30_steps_extra.py): it changes the running camera's memory")
     a = ap.parse_args()
     if a.which in WRITE_STEPS and a.go and not (a.dry_run or a.selftest) and not a.writes_memory:
         raise SystemExit("%s is a write step: %s. It needs --writes-memory as well. Use fx30_apply.py. Nothing was sent." % (a.which, WRITE_STEPS[a.which][2]))

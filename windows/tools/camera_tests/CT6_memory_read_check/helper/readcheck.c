@@ -106,14 +106,246 @@
 #ifndef LEVEL
 #define LEVEL 1
 #endif
-#if LEVEL < 1 || LEVEL > 39 || LEVEL == 11
-#error "LEVEL must be 1 to 10, or 12 to 39"
+/* Cinema band 2.40 (this branch): levels 205/206, 216/217 (and 316/317) and 219/220 are the
+ * code of levels 5/6, 16/17 and 19/20, built with the band's own headers (each defines FASCIA_DESIGN; the build stops without one). They report their own
+ * number (SHOWN_LEVEL) in the result; everything else is the kit level's code, unchanged. */
+/* The generated cinema bands (this branch, windows/tools/fasce): built with -DLEVEL=<the kit level whose code
+ * they are: 5/6, 16/17, 19/20> -DSHOWN_LEVEL=<their own number>. The number is 2000-2999 (base 3.8K) or 4000-4999 (base 5.7K), and its last two
+ * digits are the kit level (36/37 for a screen step: the code of 16/17). BAND_GEN is the band's number (SHOWN_LEVEL / 100); its headers define
+ * FASCIA_GEN, and the build stops if the two differ (one band's level with another band's header). Nothing else changes for any other level. */
+#if defined(SHOWN_LEVEL)
+#if SHOWN_LEVEL < 2000 || SHOWN_LEVEL > 4999 || (SHOWN_LEVEL > 2999 && SHOWN_LEVEL < 4000)
+#error "-DSHOWN_LEVEL is only for the generated cinema bands: 2000-2999 or 4000-4999"
+#endif
+#if !(LEVEL == 5 || LEVEL == 6 || LEVEL == 16 || LEVEL == 17 || LEVEL == 19 || LEVEL == 20) ||     !(SHOWN_LEVEL % 100 == LEVEL || ((LEVEL == 16 || LEVEL == 17) && SHOWN_LEVEL % 100 == LEVEL + 20))
+#error "a generated band's -DSHOWN_LEVEL must end in its kit level: 05/06, 16/17, 19/20, or 36/37 for the screen (code of 16/17)"
+#endif
+#define BAND_GEN (SHOWN_LEVEL / 100)
+#elif LEVEL == 205
+#undef LEVEL
+#define LEVEL 5
+#define SHOWN_LEVEL 205
+#elif LEVEL == 206
+#undef LEVEL
+#define LEVEL 6
+#define SHOWN_LEVEL 206
+#elif LEVEL == 216
+#undef LEVEL
+#define LEVEL 16
+#define SHOWN_LEVEL 216
+#elif LEVEL == 217
+#undef LEVEL
+#define LEVEL 17
+#define SHOWN_LEVEL 217
+#elif LEVEL == 219
+#undef LEVEL
+#define LEVEL 19
+#define SHOWN_LEVEL 219
+#elif LEVEL == 220
+#undef LEVEL
+#define LEVEL 20
+#define SHOWN_LEVEL 220
+#elif LEVEL == 316                         /* the band's screen step (D16/D17): the code of 16/17, its own number apart from 216/217 */
+#undef LEVEL
+#define LEVEL 16
+#define SHOWN_LEVEL 316
+#elif LEVEL == 317
+#undef LEVEL
+#define LEVEL 17
+#define SHOWN_LEVEL 317
+/* The 3.8K chroma step (this branch): levels 147 (U19) and 148 (U20) are the code of levels 119 / 120 (a step on top of L19 applied, L19's
+ * sites as kind 2) built with the og70m header: the menu XAVC HS 4K 23.98p 30M 4:2:0 records 4:2:2 10-bit at about 70 Mbps in the
+ * 3840x2560 open gate. OG70_LEVEL adds one entry kind, 3: the frame-duration site in this step's row, as in the file or as a 24.000p
+ * duration step would leave it, never written. 119 / 120 build only with OG70_LEVEL. Every other level's build is byte for byte as before. */
+#elif LEVEL == 147
+#undef LEVEL
+#define LEVEL 119
+#define SHOWN_LEVEL 147
+#define OG70_LEVEL 1
+#elif LEVEL == 148
+#undef LEVEL
+#define LEVEL 120
+#define SHOWN_LEVEL 148
+#define OG70_LEVEL 1
+/* Cinema band 1.90 DCI (this branch): 405/406, 416/417, 419/420, 436/437, the same
+ * remapping; their headers define FASCIA_DCI as well, and a 4xx level does not build without it (nor a 2xx/3xx level with it). */
+#elif LEVEL == 405
+#undef LEVEL
+#define LEVEL 5
+#define SHOWN_LEVEL 405
+#define BAND_DCI 1
+#elif LEVEL == 406
+#undef LEVEL
+#define LEVEL 6
+#define SHOWN_LEVEL 406
+#define BAND_DCI 1
+#elif LEVEL == 416
+#undef LEVEL
+#define LEVEL 16
+#define SHOWN_LEVEL 416
+#define BAND_DCI 1
+#elif LEVEL == 417
+#undef LEVEL
+#define LEVEL 17
+#define SHOWN_LEVEL 417
+#define BAND_DCI 1
+#elif LEVEL == 419
+#undef LEVEL
+#define LEVEL 19
+#define SHOWN_LEVEL 419
+#define BAND_DCI 1
+#elif LEVEL == 420
+#undef LEVEL
+#define LEVEL 20
+#define SHOWN_LEVEL 420
+#define BAND_DCI 1
+#elif LEVEL == 436
+#undef LEVEL
+#define LEVEL 16
+#define SHOWN_LEVEL 436
+#define BAND_DCI 1
+#elif LEVEL == 437
+#undef LEVEL
+#define LEVEL 17
+#define SHOWN_LEVEL 437
+#define BAND_DCI 1
+/* The screen mode marker (this branch): levels 616/617 (H16/H17, the 3:2 live view at the
+ * top) and 516/517 (G16/G17, at the bottom) are the code of levels 16/17 built with the marker's own headers, applied on top of S16 and put back to
+ * it (each header defines INDICATORE_DESIGN; the build stops without one). They report their own number; everything else is S16/S17's code.
+ * MARK_LEVEL is the apply level of the pair (616 or 516); each header says which pair it belongs to (INDICATORE_LEVEL), and the build stops if
+ * the two differ (the top header with 516/517, or the bottom one with 616/617). MARK_LEVEL is used only here and in the checks below. */
+#elif LEVEL == 616
+#undef LEVEL
+#define LEVEL 16
+#define SHOWN_LEVEL 616
+#define MARK_LEVEL 616
+#elif LEVEL == 617
+#undef LEVEL
+#define LEVEL 17
+#define SHOWN_LEVEL 617
+#define MARK_LEVEL 616
+#elif LEVEL == 516
+#undef LEVEL
+#define LEVEL 16
+#define SHOWN_LEVEL 516
+#define MARK_LEVEL 516
+#elif LEVEL == 517
+#undef LEVEL
+#define LEVEL 17
+#define SHOWN_LEVEL 517
+#define MARK_LEVEL 516
+/* The 5.7K bit-rate and chroma steps: levels 141 to 144 (R19, R20, Q19, Q20) and 145 / 146 (T19, T20) are the code of levels 19 / 20 (141,
+ * 143, 145: 19; 142, 144, 146: 20) built with their own header, plus RC_K2: kind 2 entries, the sites of K19 (ogfile57r300m1_fx30_v4) carried
+ * as guards in two states. They report their own number. */
+#elif LEVEL == 141
+#undef LEVEL
+#define LEVEL 19
+#define SHOWN_LEVEL 141
+#define RC_K2 1
+#elif LEVEL == 142
+#undef LEVEL
+#define LEVEL 20
+#define SHOWN_LEVEL 142
+#define RC_K2 1
+#elif LEVEL == 143
+#undef LEVEL
+#define LEVEL 19
+#define SHOWN_LEVEL 143
+#define RC_K2 1
+#elif LEVEL == 144
+#undef LEVEL
+#define LEVEL 20
+#define SHOWN_LEVEL 144
+#define RC_K2 1
+#elif LEVEL == 145
+#undef LEVEL
+#define LEVEL 19
+#define SHOWN_LEVEL 145
+#define RC_K2 1
+#elif LEVEL == 146
+#undef LEVEL
+#define LEVEL 20
+#define SHOWN_LEVEL 146
+#define RC_K2 1
+/* The NRT XML step: levels 149 (A19) and 150 (A20) are the code of 19 / 20 with the header nrt_xml_misure_fx30_v1 (kind 4 = MP_KIND4: a
+ * row an encoder step changes, never written); they report their own number. */
+#elif LEVEL == 149
+#undef LEVEL
+#define LEVEL 19
+#define SHOWN_LEVEL 149
+#define NRT_LEVEL 1
+#elif LEVEL == 150
+#undef LEVEL
+#define LEVEL 20
+#define SHOWN_LEVEL 150
+#define NRT_LEVEL 1
+/* Narrow formats, the sensor step of T2 (J5/J6, from the test T1): levels 6005/6006 (steps J5/J6) are the
+ * code of levels 105/106 (on top of L5 applied: stored-record bytes only, the same chain, buffer and 64-byte line transfers), built with the
+ * T1 header (expected_w5_hratio32_og_fx30_v1.h, windows/tools/stretti/costruisci_t1.py): bytes +0x4 +0x5 of the five stored records, the
+ * horizontal sampling ratio, 1/1 <-> 3/2. The header defines STRETTI_DESIGN and its own report texts; the build stops without it, and a
+ * 6005/6006 header does not build as 105/106. Every other level's build is byte for byte as before. */
+#elif LEVEL == 6005
+#undef LEVEL
+#define LEVEL 105
+#define SHOWN_LEVEL 6005
+#define STRETTI_LEVEL 1
+#elif LEVEL == 6006
+#undef LEVEL
+#define LEVEL 106
+#define SHOWN_LEVEL 6006
+#define STRETTI_LEVEL 1
+/* Narrow formats, test T2 : 1:1 at 2560x2560 on the 3.8K base. Levels 6116/6117
+ * (steps SQ16/SQ17) are the code of levels 16/17 built with expected_words_outsz2560sq_fx30_v1.h (the output size, one word, 3840x2160 <->
+ * 2560x2560); 6119/6120 (SQ19/SQ20) are the code of levels 19/20 built with expected_mp_ogfile2560sq_hs_s_fx30_v1.h (the encoder and MP4 sites
+ * at 2560x2560). Both headers come from windows/tools/stretti/costruisci_t2.py and define STRETTI_T2_DESIGN: the build stops without it, and a
+ * T2 header does not build at any other level. Every other level's build is byte for byte as before. */
+#elif LEVEL == 6116
+#undef LEVEL
+#define LEVEL 16
+#define SHOWN_LEVEL 6116
+#define STRETTI_T2_LEVEL 1
+#elif LEVEL == 6117
+#undef LEVEL
+#define LEVEL 17
+#define SHOWN_LEVEL 6117
+#define STRETTI_T2_LEVEL 1
+#elif LEVEL == 6119
+#undef LEVEL
+#define LEVEL 19
+#define SHOWN_LEVEL 6119
+#define STRETTI_T2_LEVEL 1
+#elif LEVEL == 6120
+#undef LEVEL
+#define LEVEL 20
+#define SHOWN_LEVEL 6120
+#define STRETTI_T2_LEVEL 1
+#endif
+#ifndef BAND_DCI
+#define BAND_DCI 0
+#endif
+#ifndef BAND_GEN
+#define BAND_GEN 0
+#endif
+#ifndef SHOWN_LEVEL
+#define SHOWN_LEVEL LEVEL
+#define BAND_LEVEL 0
+#elif defined(MARK_LEVEL) || defined(OG70_LEVEL) || defined(RC_K2) || defined(NRT_LEVEL) || defined(STRETTI_LEVEL) || defined(STRETTI_T2_LEVEL)
+#define BAND_LEVEL 0
+#else
+#define BAND_LEVEL 1
+#endif
+#ifndef MARK_LEVEL
+#define MARK_LEVEL 0
+#endif
+#if LEVEL < 1 || (LEVEL > 39 && LEVEL != 105 && LEVEL != 106 && LEVEL != 119 && LEVEL != 120) || LEVEL == 11 || ((LEVEL == 119 || LEVEL == 120) && !defined(OG70_LEVEL)) \
+    || ((LEVEL == 105 || LEVEL == 106) && !defined(STRETTI_LEVEL))
+#error "LEVEL must be 1 to 10, 12 to 39, or one of this branch's numbers: 141 to 150, 205 to 437, 6005/6006 and 6116/6117/6119/6120 (T2) (the 2.40 and 1.90 bands), 516/517, 616/617 (the screen marker), or a generated band built with -DSHOWN_LEVEL"
 #endif
 #if LEVEL >= 3 && defined(HOST_TEST)
 #error "levels 3 to 8 have no PC build: they call three functions of the camera's libsencore.so (see emu_built.py)"
 #endif
-#if (LEVEL == 2 || (LEVEL >= 18 && LEVEL <= 20) || LEVEL == 22 || LEVEL == 26 || LEVEL == 27) && !defined(AVCAM_PHYS)
-#error "levels 2, 18 to 20, 22 and 26 need -DAVCAM_PHYS=<physical load address of av-cam.bin, read from a level 1 result>"
+#if (LEVEL == 2 || (LEVEL >= 18 && LEVEL <= 20) || LEVEL == 22 || LEVEL == 26 || LEVEL == 27 || LEVEL == 119 || LEVEL == 120) && !defined(AVCAM_PHYS)
+#error "levels 2, 18 to 20, 22, 26, 119 and 120 need -DAVCAM_PHYS=<physical load address of av-cam.bin, read from a level 1 result>"
 #endif
 /* The design whose site table levels 5, 6 and 8 carry. Another design is built with -DSITES_H='"expected_sites_<name>.h"'
  * -DDESIGN_LABEL='"<name>"' (build.sh does this from DESIGN=<name>); without them the build is the og4k_data_v1 one, byte for
@@ -210,7 +442,8 @@ static i64 sys_mmap_ro(int fd, u64 len, u64 off)
 }
 #endif
 /* The only writable mapping call in this file (and levels 29 and 30's ad_map_code). Levels 4 to 6, 13, 14, 16 and 17 map their own transfer buffer to fill it; levels 19 and 20 map the pages of av-cam.bin's tables; levels 24 and 25 one page of a codec firmware copy at a time; levels 29 and 30 one page of av-cam.bin's data. */
-#if (LEVEL >= 4 && LEVEL <= 6) || LEVEL == 13 || LEVEL == 14 || LEVEL == 16 || LEVEL == 17 || LEVEL == 19 || LEVEL == 20 || LEVEL == 24 || LEVEL == 25 || LEVEL == 27 || LEVEL == 29 || LEVEL == 30 || LEVEL == 32
+#if (LEVEL >= 4 && LEVEL <= 6) || LEVEL == 13 || LEVEL == 14 || LEVEL == 16 || LEVEL == 17 || LEVEL == 19 || LEVEL == 20 || LEVEL == 24 || LEVEL == 25 || LEVEL == 27 || LEVEL == 29 || LEVEL == 30 || LEVEL == 32 \
+    || LEVEL == 105 || LEVEL == 106 || LEVEL == 119 || LEVEL == 120
 static i64 sys_mmap_rw(int fd, u64 len, u64 off)
 {
     i64 r = sc(NR_mmap, 0, (i64)len, 3 /* PROT_READ | PROT_WRITE */, 1 /* MAP_SHARED */, fd, (i64)off);
@@ -596,6 +829,28 @@ out:
 
 #if LEVEL == 5 || LEVEL == 6
 #include SITES_H                           /* generated by gen_expected.py from the design file */
+#if BAND_LEVEL && !defined(FASCIA_DESIGN)
+#error "levels 205/206, 216/217, 219/220, 316/317 (2.40) and 405/406, 416/417, 419/420, 436/437 (1.90 DCI) need a band header (it defines FASCIA_DESIGN): windows/tools/fasce/costruisci_fasce.py"
+#endif
+#if !BAND_LEVEL && defined(FASCIA_DESIGN)
+#error "a band header (FASCIA_DESIGN) goes only with levels 205/206, 216/217, 219/220, 316/317 (2.40) or 4xx (1.90 DCI)"
+#endif
+#if BAND_DCI && !defined(FASCIA_DCI)
+#error "levels 405/406, 416/417, 419/420, 436/437 need a 1.90 DCI band header (it defines FASCIA_DCI)"
+#endif
+#if !BAND_DCI && defined(FASCIA_DCI)
+#error "a 1.90 DCI band header (FASCIA_DCI) goes only with levels 405/406, 416/417, 419/420, 436/437"
+#endif
+#if BAND_GEN && (!defined(FASCIA_GEN) || FASCIA_GEN != BAND_GEN)
+#error "a generated band's level needs that band's own header (FASCIA_GEN = SHOWN_LEVEL / 100): windows/tools/fasce/costruisci_fasce.py"
+#endif
+#if !BAND_GEN && defined(FASCIA_GEN)
+#error "a generated band's header (FASCIA_GEN) goes only with -DSHOWN_LEVEL=<that band's number>"
+#endif
+#if BAND_LEVEL                             /* the band: the report names the header's design, whatever -DDESIGN_LABEL said */
+#undef DESIGN_LABEL
+#define DESIGN_LABEL FASCIA_DESIGN
+#endif
 
 /* The three imports, all from libsencore.so (finding F512). Nothing else is called outside this file. */
 extern u64 cam_dmm_alloc(u32 size, u32 *handle) __asm__("_Z9dmm_allocjPj");
@@ -755,7 +1010,7 @@ static void level5(void)
 {
     static u8 done[N_SITES];                                   /* 1: this run wrote the site */
     u32 handle = 0;
-    puts_("== level " ); putnum(LEVEL); puts_(": " VERB " the " SITES_TEXT " sites of " DESIGN_LABEL " and the stored record\n");
+    puts_("== level " ); putnum(SHOWN_LEVEL); puts_(": " VERB " the " SITES_TEXT " sites of " DESIGN_LABEL " and the stored record\n");
     l5_phys = cam_dmm_alloc(CP_PAGE, &handle);
     if (!l5_phys) { puts_("!! buffer allocation failed; nothing is written\n"); return; }
     u8 be[8];
@@ -828,6 +1083,237 @@ static void level5(void)
     }
     puts_(left ? "!! UNDO INCOMPLETE. Cold boot the camera (battery out) before anything else.\n"
                : "NOT DONE: a step failed; every site this run touched was put back\n");
+out:
+    sys_munmap((void *)m, maplen);
+    sys_close((int)fd);
+    cam_dmm_free(handle);
+    puts_("buffer released\n");
+}
+#endif
+
+/* ------------------------------------------------------------------ levels 105 and 106 (S1+ step W5/W6): two stored records, 60 Hz <-> 50 Hz */
+
+/* On top of level 5's open gate applied on an
+ * NTSC camera (design W5_BASE_DESIGN), the stored records of the two modes the header names with sites (0x8c0 and its long-line twin 0x8d0) get the
+ * bytes the camera's own calculator gives with its 50 Hz timing row (24.000p instead of 23.976p), and level 106 gives them back their 60 Hz bytes.
+ * The same chain, buffer and 64-byte line transfers as levels 5 and 6. Before anything is written: L5's nine sites must hold what L5 writes, and
+ * in each of the five records the checked bytes (L5's 24 and the timing row, apart from the sites) must hold L5's NTSC bytes; each site record must
+ * hold one of the two sets. Each write reads the record again first and writes only over the bytes checked; each write is read back; on any
+ * mismatch every record this run wrote gets the site bytes read at the start back, only where it still holds what this run left. A cold boot
+ * undoes it. */
+#if LEVEL == 105 || LEVEL == 106
+#ifndef W5_H
+#error "levels 105 and 106 need -DW5_H with the header helper_fx30/gen_fx30_s1plus.py writes (expected_w5_<name>.h)"
+#endif
+#include W5_H
+#if defined(STRETTI_LEVEL) && !defined(STRETTI_DESIGN)
+#error "levels 6005 and 6006 (steps J5/J6) need the T1 header (it defines STRETTI_DESIGN): windows/tools/stretti/costruisci_t1.py"
+#endif
+#if !defined(STRETTI_LEVEL) && defined(STRETTI_DESIGN)
+#error "the T1 header (STRETTI_DESIGN) goes only with levels 6005/6006, not with 105/106"
+#endif
+#ifndef W5_WHAT                            /* the report's words for what the sites hold: the T1 header names its own */
+#define W5_WHAT "the 50 Hz bytes of "
+#endif
+#ifndef W5_NEITHER
+#define W5_NEITHER "!! holds neither the 60 Hz nor the 50 Hz bytes; nothing is written\n"
+#endif
+
+/* The three imports, all from libsencore.so, as in levels 5 and 6. Nothing else is called outside this file. */
+extern u64 cam_dmm_alloc(u32 size, u32 *handle) __asm__("_Z9dmm_allocjPj");
+extern u64 cam_dmm_free(u32 handle) __asm__("_Z8dmm_freej");
+extern u32 sen_dma_transfer(u32 dir, u64 src, u64 dst, u32 size);   /* dir 0: coprocessor to buffer; dir 1: buffer to coprocessor */
+
+#define CP_PAGE 4096U
+#define F_RDWR_SYNC (2 | 0x101000)         /* O_RDWR | O_SYNC: for the helper's own buffer only */
+#define RAM_LO 0x400000000UL
+#define RAM_HI 0x500000000UL
+#define CP_LO 0x108000UL                   /* every coprocessor address read or written must lie between these */
+#define CP_HI 0x10000000UL
+#define W5_MAX_SITE 64                     /* more sites than a record has: check 2 refuses a header with more, before anything is written */
+#if LEVEL == 105
+#define W5_FROM(r) ((r)->site_ntsc)        /* what a site record must hold before */
+#define W5_TO(r) ((r)->site_pal)           /* what it holds after */
+#define W5_VERB "apply"
+#else
+#define W5_FROM(r) ((r)->site_pal)
+#define W5_TO(r) ((r)->site_ntsc)
+#define W5_VERB "put back"
+#endif
+
+static u64 w5_phys;
+static u8 *w5_buf;
+static u64 w5_addr[W5_N_RECS];             /* where each record is, once the chain has been followed */
+static u8 w5_snap[W5_N_RECS][W5_MAX_SITE]; /* each record's site bytes as check 2 read them: the undo gives them back */
+
+static u64 w5_line(u64 a) { return a & ~63UL; }
+static u32 w5_span(u64 a, u32 n) { return (u32)(((a + n + 63) & ~63UL) - w5_line(a)); }
+
+/* The whole 64-byte lines of [a, a + n) into the buffer. Returns the bytes of a, or null if refused or failed. Only reads. */
+static const u8 *w5_read(u64 a, u32 n)
+{
+    u32 len = w5_span(a, n);
+    if (a < CP_LO || a + n > CP_HI || len > CP_PAGE) return 0;
+    for (u32 i = 0; i < len; i++) w5_buf[i] = 0xee;
+    if (sen_dma_transfer(0, w5_line(a), w5_phys, len)) return 0;
+    return w5_buf + (a - w5_line(a));
+}
+static u32 w5_le32(const u8 *p) { return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24; }
+static int w5_bad_pointer(u32 v) { return (v & 3) || v < CP_LO || v >= CP_HI; }
+
+/* The chain of levels 5 and 6: sensor object -> control -> drive-parameter object {vtable, count, ids, 0, records}. 0 on success. Only reads. */
+static int w5_find(void)
+{
+    const u8 *p = w5_read(W5_IMAGER, 4);
+    if (!p) return 1;
+    u32 ctrl = w5_le32(p);
+    if (w5_bad_pointer(ctrl) || !(p = w5_read((u64)ctrl + W5_CTRL_DRVPARAM, 4))) return 1;
+    u32 obj = w5_le32(p);
+    if (w5_bad_pointer(obj) || !(p = w5_read(obj, 0x18))) return 1;
+    u32 count = w5_le32(p + 4), ids = w5_le32(p + 8), base = w5_le32(p + 0x10);
+    if (count == 0 || count > 64 || w5_bad_pointer(ids) || w5_bad_pointer(base) || !(p = w5_read(ids, count * 4))) return 1;
+    for (u32 r = 0; r < W5_N_RECS; r++) {
+        u32 index = 0xff;
+        for (u32 i = 0; i < count; i++) if (w5_le32(p + 4 * i) == w5_recs[r].mode && index == 0xff) index = i;
+        if (index == 0xff) return 1;
+        w5_addr[r] = (u64)base + index * W5_REC;
+        if (w5_addr[r] + W5_REC > CP_HI) return 1;
+    }
+    return 0;
+}
+
+static int w5_has(const u8 *p, const unsigned short *offs, const u8 *bytes, u32 n)
+{
+    for (u32 i = 0; i < n; i++) if (p[offs[i]] != bytes[i]) return 0;
+    return 1;
+}
+/* After w5_read of record r: 1 if its checked bytes hold L5's NTSC bytes. */
+static int w5_guards_ok(u32 r, const u8 *p) { return w5_has(p, w5_recs[r].guard_offs, w5_recs[r].guard_bytes, w5_recs[r].n_guard); }
+
+/* THE ONLY TRANSFER TOWARDS THE COPROCESSOR IN LEVELS 105 AND 106: the lines of one site record, as just read, with its site bytes replaced.
+ * (Review 2026-11-30, problem 3.) The lines are read again first and nothing is sent unless that read still holds the checked bytes and, at
+ * every site, one of the bytes in `from` or `alt` (alt may be null: then `from` only). Returns 0 sent, 1 the read failed (nothing sent),
+ * 2 the record is no longer as checked (nothing sent), 3 the transfer failed (the record may be partly written). */
+static int w5_write(u32 r, const u8 *from, const u8 *alt, const u8 *bytes)
+{
+    const struct w5_rec *e = &w5_recs[r];
+    u8 *p = (u8 *)w5_read(w5_addr[r], W5_REC);                   /* the other bytes of those lines are written back as they are now */
+    if (!p) return 1;
+    if (!w5_guards_ok(r, p)) return 2;
+    for (u32 i = 0; i < e->n_site; i++) {
+        u8 b = p[e->site_offs[i]];
+        if (b != from[i] && (!alt || b != alt[i])) return 2;
+    }
+    for (u32 i = 0; i < e->n_site; i++) p[e->site_offs[i]] = bytes[i];
+    return sen_dma_transfer(1, w5_phys, w5_line(w5_addr[r]), w5_span(w5_addr[r], W5_REC)) != 0 ? 3 : 0;
+}
+/* Read record r back: 1 if its sites hold `bytes` and its checked bytes are unchanged. */
+static int w5_is(u32 r, const u8 *bytes)
+{
+    const u8 *p = w5_read(w5_addr[r], W5_REC);
+    return p && w5_guards_ok(r, p) && w5_has(p, w5_recs[r].site_offs, bytes, w5_recs[r].n_site);
+}
+static void w5_say(const char *what, u64 a, const char *mode)
+{
+    u8 be[4] = { (u8)(a >> 24), (u8)(a >> 16), (u8)(a >> 8), (u8)a };
+    puts_(what); puts_(" 0x"); puthex(be, 4); if (mode) { puts_(" mode "); puts_(mode); } puts_(": ");
+}
+
+static void level105(void)
+{
+    static u8 todo[W5_N_RECS], done[W5_N_RECS];
+    u32 handle = 0, n_todo = 0;
+    puts_("== level "); putnum(SHOWN_LEVEL); puts_(": " W5_VERB " " W5_WHAT W5_N_SITES_TEXT " stored records (" W5_DESIGN "), on top of " W5_BASE_DESIGN " applied (NTSC)\n");
+    w5_phys = cam_dmm_alloc(CP_PAGE, &handle);
+    if (!w5_phys) { puts_("!! buffer allocation failed; nothing is written\n"); return; }
+    u8 be[8];
+    for (int k = 0; k < 8; k++) be[k] = (u8)(w5_phys >> (8 * (7 - k)));
+    puts_("buffer physical 0x"); puthex(be, 8); puts_(" handle "); putnum(handle); puts_("\n");
+    if ((w5_phys & 0x3f) || w5_phys < RAM_LO || w5_phys + CP_PAGE > RAM_HI) {
+        puts_("!! buffer address is not 64-byte aligned inside system RAM; nothing is written\n");
+        cam_dmm_free(handle);
+        return;
+    }
+    i64 fd = sys_open(TEST_ROOT "/dev/mem", F_RDWR_SYNC, 0);
+    if (fd < 0) { puts_("!! /dev/mem open failed "); putnum(fd); puts_("; nothing is written\n"); cam_dmm_free(handle); return; }
+    u64 lead = w5_phys & 0xfff, maplen = (lead + CP_PAGE + 0xfff) & ~0xfffUL;
+    i64 m = sys_mmap_rw((int)fd, maplen, w5_phys - lead);              /* the helper's own buffer, nothing else */
+    if (m == -1) { puts_("!! mmap of the buffer failed; nothing is written\n"); sys_close((int)fd); cam_dmm_free(handle); return; }
+    w5_buf = (u8 *)m + lead;
+
+    puts_("check 1: the sites of " W5_BASE_DESIGN " must hold what level 5 writes (the open gate applied)\n");
+    for (u32 i = 0; i < W5_N_GUARD_SITES; i++) {
+        const struct w5_area *g = &w5_guard_sites[i];
+        const u8 *p = w5_read(g->address, g->length);
+        w5_say("site", g->address, 0);
+        if (!p) { puts_("!! read failed; nothing is written\n"); goto out; }
+        u32 k = 0;
+        while (k < g->length && p[k] == g->bytes[k]) k++;
+        if (k < g->length) { puts_("!! is not as level 5 leaves it: the open gate (" W5_BASE_DESIGN ") is not applied; nothing is written\n"); goto out; }
+        puts_("as level 5 leaves it\n");
+    }
+    if (w5_find()) { puts_("!! a stored record was not found where the pointers lead; nothing is written\n"); goto out; }
+    puts_("check 2: the stored records; nothing is written unless all are as expected\n");
+    for (u32 r = 0; r < W5_N_RECS; r++) {
+        const struct w5_rec *e = &w5_recs[r];
+        const u8 *p = w5_read(w5_addr[r], W5_REC);
+        w5_say("stored record", w5_addr[r], e->text);
+        if (!p) { puts_("!! read failed; nothing is written\n"); goto out; }
+        if (!w5_guards_ok(r, p)) { puts_("!! its checked bytes are not level 5's NTSC (60 Hz) bytes; nothing is written\n"); goto out; }
+        if (!e->n_site) { puts_("level 5's NTSC bytes\n"); continue; }
+        if (e->n_site > W5_MAX_SITE) { puts_("!! more sites than this build has room for; nothing is written\n"); goto out; }
+        {   /* one ldrb per byte: the buffer is a /dev/mem mapping with O_SYNC (maybe Device memory) and p is only 4-byte aligned; a plain
+             * copy loop becomes ldp q (REVISIONE-E36 P2), as the first build of this fix did (REVISIONE-S1PLUS.md, «Correzioni fatte») */
+            const volatile u8 *vp = p;
+            for (u32 i = 0; i < e->n_site; i++) w5_snap[r][i] = vp[e->site_offs[i]];
+        }
+        if (w5_has(p, e->site_offs, W5_FROM(e), e->n_site)) { todo[r] = 1; n_todo++; puts_("as expected\n"); }
+        else if (w5_has(p, e->site_offs, W5_TO(e), e->n_site)) puts_("already holds the target bytes\n");
+        else { puts_(W5_NEITHER); goto out; }
+    }
+    if (!n_todo) { puts_("NOTHING TO DO: every site already holds the target bytes\n"); goto out; }
+
+    puts_("pass 2: write, and read each record back\n");
+    int failed = 0;
+    for (u32 r = 0; r < W5_N_RECS && !failed; r++) {
+        const struct w5_rec *e = &w5_recs[r];
+        if (!todo[r]) continue;
+        w5_say("stored record", w5_addr[r], e->text);
+        int w = w5_write(r, W5_FROM(e), 0, W5_TO(e));             /* only over the bytes check 2 found */
+        if (w == 1) { puts_("!! read failed; not written\n"); failed = 1; break; }
+        if (w == 2) { puts_("!! changed since check 2; not written\n"); failed = 1; break; }
+        done[r] = 1;                                                 /* from here on it counts as touched */
+        if (w == 3) { puts_("!! write failed\n"); failed = 1; break; }
+        if (!w5_is(r, W5_TO(e))) { puts_("!! not as written on read-back\n"); failed = 1; break; }
+        puts_("written and read back\n");
+    }
+    if (!failed) {
+        puts_("pass 3: read every site record once more\n");
+        for (u32 r = 0; r < W5_N_RECS; r++) {
+            if (!w5_recs[r].n_site) continue;
+            if (!w5_is(r, W5_TO(&w5_recs[r]))) { w5_say("stored record", w5_addr[r], w5_recs[r].text); puts_("!! does not hold the target bytes\n"); failed = 1; }
+        }
+    }
+    if (!failed) { puts_("DONE: all " W5_N_SITES_TEXT " sites hold the target bytes (" W5_VERB ")\n"); goto out; }
+
+    /* The undo gives each touched record the site bytes check 2 read (w5_snap), and writes only over what this run can have left there:
+     * the checked bytes as before and, at each site, the bytes read in check 2 or the bytes this run wrote. A record that holds anything
+     * else has been changed by the camera since: it is not written over, and the run says to cold boot. */
+    puts_("undo: every record this run touched gets the site bytes read in check 2 back\n");
+    int left = 0;
+    for (u32 r = 0; r < W5_N_RECS; r++) {
+        const struct w5_rec *e = &w5_recs[r];
+        u8 was[W5_MAX_SITE];
+        if (!done[r]) continue;
+        for (u32 i = 0; i < e->n_site; i++) was[i] = w5_snap[r][i];
+        w5_say("undo", w5_addr[r], e->text);
+        int w = w5_write(r, was, W5_TO(e), was);
+        if (w == 2) { puts_("!! changed by something else since this run wrote it: not written over, NOT PUT BACK\n"); left++; }
+        else if (w || !w5_is(r, was)) { puts_("!! NOT PUT BACK\n"); left++; }
+        else puts_("put back and read back\n");
+    }
+    puts_(left ? "!! UNDO INCOMPLETE. Cold boot the camera (battery out) before anything else.\n"
+               : "NOT DONE: a step failed; every record this run touched was put back\n");
 out:
     sys_munmap((void *)m, maplen);
     sys_close((int)fd);
@@ -1623,6 +2109,39 @@ out:
 #error "levels 16 and 17 need -DWORDS_H with the header that `gen_expected.py --words <design>` writes"
 #endif
 #include WORDS_H                           /* ram_words, ram_guards, WORDS_DESIGN */
+#if defined(STRETTI_T2_LEVEL) && !defined(STRETTI_T2_DESIGN)
+#error "levels 6116/6117 and 6119/6120 (steps SQ16/SQ17, SQ19/SQ20) need a T2 header (it defines STRETTI_T2_DESIGN): windows/tools/stretti/costruisci_t2.py"
+#endif
+#if !defined(STRETTI_T2_LEVEL) && defined(STRETTI_T2_DESIGN)
+#error "a T2 header (STRETTI_T2_DESIGN) goes only with levels 6116/6117 or 6119/6120"
+#endif
+#if BAND_LEVEL && !defined(FASCIA_DESIGN)
+#error "levels 205/206, 216/217, 219/220, 316/317 (2.40) and 405/406, 416/417, 419/420, 436/437 (1.90 DCI) need a band header (it defines FASCIA_DESIGN): windows/tools/fasce/costruisci_fasce.py"
+#endif
+#if !BAND_LEVEL && defined(FASCIA_DESIGN)
+#error "a band header (FASCIA_DESIGN) goes only with levels 205/206, 216/217, 219/220, 316/317 (2.40) or 4xx (1.90 DCI)"
+#endif
+#if BAND_DCI && !defined(FASCIA_DCI)
+#error "levels 405/406, 416/417, 419/420, 436/437 need a 1.90 DCI band header (it defines FASCIA_DCI)"
+#endif
+#if !BAND_DCI && defined(FASCIA_DCI)
+#error "a 1.90 DCI band header (FASCIA_DCI) goes only with levels 405/406, 416/417, 419/420, 436/437"
+#endif
+#if BAND_GEN && (!defined(FASCIA_GEN) || FASCIA_GEN != BAND_GEN)
+#error "a generated band's level needs that band's own header (FASCIA_GEN = SHOWN_LEVEL / 100): windows/tools/fasce/costruisci_fasce.py"
+#endif
+#if !BAND_GEN && defined(FASCIA_GEN)
+#error "a generated band's header (FASCIA_GEN) goes only with -DSHOWN_LEVEL=<that band's number>"
+#endif
+#if MARK_LEVEL && !defined(INDICATORE_DESIGN)
+#error "levels 616/617, 516/517 need a screen-marker header (it defines INDICATORE_DESIGN): windows/tools/indicatore/costruisci_indicatore.py"
+#endif
+#if !MARK_LEVEL && defined(INDICATORE_DESIGN)
+#error "a screen-marker header (INDICATORE_DESIGN) goes only with levels 616/617, 516/517"
+#endif
+#if MARK_LEVEL && (!defined(INDICATORE_LEVEL) || INDICATORE_LEVEL != MARK_LEVEL)
+#error "this screen-marker header is for the other pair (INDICATORE_LEVEL): the top marker is 616/617, the bottom one 516/517"
+#endif
 
 /* The three imports, all from libsencore.so (finding F512). Nothing else is called outside this file. */
 extern u64 cam_dmm_alloc(u32 size, u32 *handle) __asm__("_Z9dmm_allocjPj");
@@ -1695,7 +2214,7 @@ static void level16(void)
     const struct ram_word *volatile words = ram_words;
     const struct ram_guard *volatile guards = ram_guards;
     u32 handle = 0;
-    puts_("== level "); putnum(LEVEL); puts_(": " VERB " the words of " WORDS_DESIGN "\n");
+    puts_("== level "); putnum(SHOWN_LEVEL); puts_(": " VERB " the words of " WORDS_DESIGN "\n");
     l16_phys = cam_dmm_alloc(CP_PAGE, &handle);
     if (!l16_phys) { puts_("!! buffer allocation failed; nothing is written\n"); return; }
     if ((l16_phys & 0x3f) || l16_phys < RAM_LO || l16_phys + CP_PAGE > RAM_HI) {
@@ -1776,11 +2295,35 @@ out:
 
 /* ------------------------------------------------------------------ level 18: the encoder-side sites on the main processor, read-only */
 
-#if LEVEL >= 18 && LEVEL <= 20
+#if (LEVEL >= 18 && LEVEL <= 20) || LEVEL == 119 || LEVEL == 120
 #ifndef MP_H
 #error "levels 18 to 20 need -DMP_H with the header that `gen_expected.py --mp <design>` writes"
 #endif
 #include MP_H                              /* MP_DESIGN, MP_AV_FIRST, MP_AV_BYTES, struct mp_site, mp_av[], mp_lm[] */
+#if defined(STRETTI_T2_LEVEL) && !defined(STRETTI_T2_DESIGN)
+#error "levels 6116/6117 and 6119/6120 (steps SQ16/SQ17, SQ19/SQ20) need a T2 header (it defines STRETTI_T2_DESIGN): windows/tools/stretti/costruisci_t2.py"
+#endif
+#if !defined(STRETTI_T2_LEVEL) && defined(STRETTI_T2_DESIGN)
+#error "a T2 header (STRETTI_T2_DESIGN) goes only with levels 6116/6117 or 6119/6120"
+#endif
+#if BAND_LEVEL && !defined(FASCIA_DESIGN)
+#error "levels 205/206, 216/217, 219/220, 316/317 (2.40) and 405/406, 416/417, 419/420, 436/437 (1.90 DCI) need a band header (it defines FASCIA_DESIGN): windows/tools/fasce/costruisci_fasce.py"
+#endif
+#if !BAND_LEVEL && defined(FASCIA_DESIGN)
+#error "a band header (FASCIA_DESIGN) goes only with levels 205/206, 216/217, 219/220, 316/317 (2.40) or 4xx (1.90 DCI)"
+#endif
+#if BAND_DCI && !defined(FASCIA_DCI)
+#error "levels 405/406, 416/417, 419/420, 436/437 need a 1.90 DCI band header (it defines FASCIA_DCI)"
+#endif
+#if !BAND_DCI && defined(FASCIA_DCI)
+#error "a 1.90 DCI band header (FASCIA_DCI) goes only with levels 405/406, 416/417, 419/420, 436/437"
+#endif
+#if BAND_GEN && (!defined(FASCIA_GEN) || FASCIA_GEN != BAND_GEN)
+#error "a generated band's level needs that band's own header (FASCIA_GEN = SHOWN_LEVEL / 100): windows/tools/fasce/costruisci_fasce.py"
+#endif
+#if !BAND_GEN && defined(FASCIA_GEN)
+#error "a generated band's header (FASCIA_GEN) goes only with -DSHOWN_LEVEL=<that band's number>"
+#endif
 #ifndef MP_LIB                             /* the library the mp_lm table is in; a header may name another (lcdcycle_v1: appFw.so) */
 #define MP_LIB "libmpr.so"
 #endif
@@ -2490,8 +3033,8 @@ close:
 
 /* ------------------------------------------------------------------ levels 19 and 20: the encoder-side sites, applied or put back */
 
-#if LEVEL == 19 || LEVEL == 20
-#if LEVEL == 19
+#if LEVEL == 19 || LEVEL == 20 || LEVEL == 119 || LEVEL == 120     /* 119/120: U19/U20, the same code (OG70_LEVEL) */
+#if LEVEL == 19 || LEVEL == 119
 #define MP_FROM(e) ((e)->stock)
 #define MP_TO(e) ((e)->changed)
 #define MP_VERB "apply"
@@ -2558,6 +3101,15 @@ static int mp_refuse(const char *tag, const struct mp_site *e, const char *why)
 }
 
 static u8 mp_do_av[MP_MAX], mp_do_lm[MP_MAX];          /* per entry: 0 leave, 1 to write, 2 touched by this run */
+#ifdef RC_K2
+/* Kind 2 (levels 141 to 144 only): a site of K19 carried as a guard in two states. `stock` = the bytes K19 leaves, `changed` = the file's.
+ * Level 19 (R19, Q19) wants every one as K19 leaves it. Level 20 (R20, Q20) takes either state, the same for all of them: as K19 leaves
+ * them, or as in the file (K20 has run after R19 / Q19: this step's sites are then put back over stock rows). Mixed or foreign: refused. */
+static int mp_k2_state;                                /* 0 none seen yet, 1 as K19 leaves them, 2 as in the file */
+#endif
+#if LEVEL == 119 || LEVEL == 120
+static int mp_l19;                                     /* pass 1: level 19's sites (kind 2) found 1 as L19 leaves them, 2 as in the file */
+#endif
 #ifdef MP_LD
 static u8 mp_do_ld[MP_MAX];
 
@@ -2578,10 +3130,50 @@ static int mp_pass1(const char *tag, const struct mp_site *t, u64 n, u8 *todo, c
             if (!mp_kview(fd, (u64)AVCAM_PHYS + e->off, kv, e->len)) return mp_refuse(tag, e, "the kernel's own view cannot be read");
             if (!mp_eq(kv, got, e->len)) return mp_refuse(tag, e, "the kernel's own view differs from the mapping");
         }
+#ifdef RC_K2
+        if (e->kind == 2) {
+            int st = mp_eq(got, e->stock, e->len) ? 1 : mp_eq(got, e->changed, e->len) ? 2 : 0;
+#if LEVEL == 19
+            if (st != 1) return mp_refuse(tag, e, "is not as K19 leaves it (the 5.7K encoder step ogfile57r300m1_fx30_v4 is not applied)");
+            mp_k2_state = 1;
+#else
+            if (!st) return mp_refuse(tag, e, "holds neither the bytes K19 leaves nor the file's");
+            if (mp_k2_state && st != mp_k2_state) return mp_refuse(tag, e, "is not in the state of the K19 sites before it (some applied, some not)");
+            mp_k2_state = st;
+#endif
+            continue;
+        }
+        if (e->kind > 2) return mp_refuse(tag, e, "has an unknown kind");
+#endif
+#ifdef MP_KIND4
+        if (e->kind == 4) {                            /* NRT XML (A19/A20): a row an open-gate encoder step changes; never written */
+#if LEVEL == 19
+            if (mp_eq(got, e->stock, e->len)) return mp_refuse(tag, e, "is still as in the file (apply an open-gate encoder step first)");
+            mp_where(tag, e); puts_(": changed by an encoder step, as needed\n");
+#endif
+            continue;
+        }
+#endif
         if (!e->kind) {
             if (!mp_eq(got, e->stock, e->len)) return mp_refuse(tag, e, "is not as in the file");
             continue;
         }
+#ifdef OG70_LEVEL
+        if (e->kind == 3) {                            /* the frame-duration site in this step's row: as in the file or 24.000p's; never written */
+            if (!mp_eq(got, e->stock, e->len) && !mp_eq(got, e->changed, e->len)) return mp_refuse(tag, e, "holds neither the file's bytes nor the ones W19 leaves");
+            continue;
+        }
+#endif
+#if LEVEL == 119 || LEVEL == 120
+        if (e->kind == 2) {                            /* a site of level 19: `stock` as L19 leaves it, `changed` as in the file (review, problem 1) */
+            int st = mp_eq(got, e->stock, e->len) ? 1 : (LEVEL == 120 && mp_eq(got, e->changed, e->len)) ? 2 : 0;
+            if (!st) return mp_refuse(tag, e, LEVEL == 119 ? "is not as level 19 leaves it (the encoder step L19 is not applied)"
+                                                           : "holds neither level 19's bytes nor the file's");
+            if (mp_l19 && st != mp_l19) return mp_refuse(tag, e, "level 19's sites are partly applied and partly as in the file");
+            mp_l19 = st;
+            continue;
+        }
+#endif
         if (mp_eq(got, MP_FROM(e), e->len)) { todo[i] = 1; (*n_todo)++; mp_where(tag, e); puts_(": as expected\n"); }
         else if (mp_eq(got, MP_TO(e), e->len)) { mp_where(tag, e); puts_(": already holds the target bytes\n"); }
         else return mp_refuse(tag, e, "holds neither set of bytes");
@@ -2607,8 +3199,23 @@ static void mp_run(volatile u8 *av, int fd, int pm, u64 lo, u64 hi)
     u64 n_av = sizeof mp_av / sizeof mp_av[0], n_lm = sizeof mp_lm / sizeof mp_lm[0];
     u32 n_todo = 0;
     int failed = 0, undo_bad = 0;
+#ifdef RC_K2
+    mp_k2_state = 0;
+#endif
+#if LEVEL == 119 || LEVEL == 120
+    mp_l19 = 0;
+#endif
     if (!mp_pass1("av", mp_av, n_av, mp_do_av, av, MP_AV_FIRST, MP_AV_BYTES, fd, &n_todo)) return;
     if (!mp_pass1("lm", mp_lm, n_lm, mp_do_lm, (const volatile u8 *)lo, 0, hi - lo, -1, &n_todo)) return;
+#ifdef RC_K2
+    if (!mp_k2_state) { puts_("!! no K19 site was checked; nothing is written\n"); return; }
+    puts_(mp_k2_state == 1 ? "the K19 sites are as K19 leaves them (the 5.7K encoder step is applied)\n"
+                           : "the K19 sites are as in the file (K19 is put back; this step's rows are stock rows now)\n");
+#endif
+#if LEVEL == 119 || LEVEL == 120
+    puts_(mp_l19 == 2 ? "level 19's sites are as in the file (the encoder step was put back first): only this step's bytes are put back\n"
+                      : "level 19's sites are as level 19 leaves them\n");
+#endif
 #ifdef MP_LD
     u64 n_ld = sizeof mp_ld / sizeof mp_ld[0];
     if (!mp_ld_pass1(lo, &n_todo)) return;
@@ -2626,7 +3233,7 @@ static void mp_run(volatile u8 *av, int fd, int pm, u64 lo, u64 hi)
     }
 #ifdef MP_LM_ORDERED                       /* the lm table is in apply order (code before the branches into it): put back runs in reverse */
     for (u64 k = 0; k < n_lm && !failed; k++) {
-        u64 i = LEVEL == 19 ? k : n_lm - 1 - k;
+        u64 i = (LEVEL == 19 || LEVEL == 119) ? k : n_lm - 1 - k;
 #else
     for (u64 i = 0; i < n_lm && !failed; i++) {
 #endif
@@ -2661,7 +3268,7 @@ static void mp_run(volatile u8 *av, int fd, int pm, u64 lo, u64 hi)
 #endif
 #ifdef MP_LM_ORDERED                       /* an undo runs opposite to the writes: branches out before the code they point at */
     for (u64 k = 0; k < n_lm; k++) {
-        u64 i = LEVEL == 19 ? n_lm - 1 - k : k;
+        u64 i = (LEVEL == 19 || LEVEL == 119) ? n_lm - 1 - k : k;
 #else
     for (u64 i = 0; i < n_lm; i++) {
 #endif
@@ -2685,7 +3292,7 @@ static void mp_run(volatile u8 *av, int fd, int pm, u64 lo, u64 hi)
 static void level19(void)
 {
     u64 lo = 0, hi = 0; char perms[8];
-    puts_("== level " RC_STR(LEVEL) ": " MP_VERB " the main-processor sites of " MP_DESIGN "\n");
+    puts_("== level " RC_STR(SHOWN_LEVEL) ": " MP_VERB " the main-processor sites of " MP_DESIGN "\n");
     /* Read-write, and without O_SYNC: for memory the kernel has in its own map this gives an ordinary cached mapping, as the kernel's own is,
      * so both see one copy. (With O_SYNC the camera's kernel makes a write-combining mapping and reports a cache-type mismatch.) */
     i64 fd = sys_open(TEST_ROOT "/dev/mem", F_RDWR, 0);
@@ -3747,7 +4354,7 @@ static void run(void)
     i64 fd = sys_open(RESULT_PATH, F_NEW, 0600);      /* O_EXCL: if a result is already there, do nothing at all */
     if (fd < 0) return;
     out_fd = (int)fd;
-    puts_("readcheck 1 level "); putnum(LEVEL); puts_("\neuid "); putnum(sys_geteuid()); puts_("\n");
+    puts_("readcheck 1 level "); putnum(SHOWN_LEVEL); puts_("\neuid "); putnum(sys_geteuid()); puts_("\n");
     level1();
 #if LEVEL == 2
     level2();
@@ -3760,6 +4367,9 @@ static void run(void)
 #endif
 #if LEVEL == 5 || LEVEL == 6
     level5();
+#endif
+#if LEVEL == 105 || LEVEL == 106
+    level105();
 #endif
 #if LEVEL == 7 || LEVEL == 8
     level7();
@@ -3785,7 +4395,7 @@ static void run(void)
 #if LEVEL == 18
     level18();
 #endif
-#if LEVEL == 19 || LEVEL == 20
+#if LEVEL == 19 || LEVEL == 20 || LEVEL == 119 || LEVEL == 120
     level19();
 #endif
 #if LEVEL == 22

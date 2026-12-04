@@ -470,6 +470,67 @@ class GuardedDriver:
 
 
 # --------------------------------------------------------------------------
+# Guard 2b: SCSI commands to the camera's mass-storage device (fx30_espelli.py)
+# --------------------------------------------------------------------------
+
+SCSI_TEST_UNIT_READY = bytes(6)
+SCSI_EJECT = bytes([0x1B, 0x00, 0x00, 0x00, 0x02, 0x00])     # START STOP UNIT: Immed 0, Power condition 0, LoEj 1, Start 0
+SCSI_NO_DATA = {SCSI_TEST_UNIT_READY: "TEST UNIT READY", SCSI_EJECT: "START STOP UNIT (eject: LoEj 1, Start 0)"}
+
+
+def scsi_inquiry_ok(command, size):
+    """INQUIRY, standard data only (EVPD 0, page 0), allocation length = size: what PMCA-RE's MscDevice.getDeviceInfo sends."""
+    return len(command) == 6 and command[0] == 0x12 and command[1:4] == b"\0\0\0" and command[4] == size and command[5] == 0 and 0 < size <= 0xFF
+
+
+class GuardedMscDriver:
+    """Stands in for a PMCA MSC driver (bulk-only transport). Three SCSI commands only: TEST UNIT READY and the eject (no data), and
+    INQUIRY (data in). After an error status PMCA-RE's own driver asks REQUEST SENSE (03 00 00 00 12 00, a read) below this guard, as
+    connect() does today; the log marks it (auto_request_sense). Nothing with data going to the camera, no READ/WRITE of the card, no vendor request, no Sony extended command.
+    None of them writes the camera's memory, its settings or its card: the eject tells the camera that the computer let go of the medium."""
+
+    def __init__(self, inner, session):
+        self._inner = inner
+        self._session = session
+        self.last_auto_request_sense = False
+        own = getattr(inner, "requestSense", None)
+        if own is not None:                          # PMCA-RE calls it after a CSW with an error status: note it, whatever the sense says
+            def noted():
+                self.last_auto_request_sense = True
+                return own()
+            inner.requestSense = noted
+
+    def getId(self):
+        return self._inner.getId()
+
+    def reset(self):
+        self._inner.reset()
+
+    def sendCommand(self, command):
+        name = SCSI_NO_DATA.get(bytes(command))
+        if name is None:
+            raise GuardRefusal("SCSI command %s (no data) is not on the list" % bytes(command).hex())
+        self._session.log("scsi_out", name=name, cdb=bytes(command).hex())
+        self.last_auto_request_sense = False
+        sense = self._inner.sendCommand(command)
+        self._session.log("scsi_in", name=name, sense=list(sense), auto_request_sense=self.last_auto_request_sense or tuple(sense) != (0, 0, 0))
+        return sense
+
+    def sendReadCommand(self, command, size):
+        if not scsi_inquiry_ok(bytes(command), size):
+            raise GuardRefusal("SCSI command %s (data in, %d bytes) is not on the list" % (bytes(command).hex(), size))
+        self._session.log("scsi_out", name="INQUIRY", cdb=bytes(command).hex(), size=size)
+        self.last_auto_request_sense = False
+        sense, data = self._inner.sendReadCommand(command, size)
+        self._session.log("scsi_in", name="INQUIRY", sense=list(sense), bytes=len(data), head=bytes(data[:36]).hex(),
+                          auto_request_sense=self.last_auto_request_sense or tuple(sense) != (0, 0, 0))
+        return sense, data
+
+    def sendWriteCommand(self, command, data):
+        raise GuardRefusal("SCSI command %s with %d bytes going to the camera: none is sent" % (bytes(command).hex(), len(data)))
+
+
+# --------------------------------------------------------------------------
 # Guard 3: PTP operations for the PC Remote snapshot.
 # --------------------------------------------------------------------------
 

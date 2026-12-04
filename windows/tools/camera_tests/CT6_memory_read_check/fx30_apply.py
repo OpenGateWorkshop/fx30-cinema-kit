@@ -9,6 +9,14 @@
   python fx30_apply.py playback | playback-putback  [--dry-run]      (optional, NOT RUN ON ANY CAMERA: in-camera playback)
   python fx30_apply.py flash | flash-putback | flash-check  [--dry-run]   (NOT RUN ON ANY CAMERA: an external flash with the electronic shutter)
   python fx30_apply.py cardspeed | cardspeed-putback | cardspeed-check  [--dry-run]   (NOT RUN ON ANY CAMERA: no card-speed check, e.g. V90 for S-I)
+  python fx30_apply.py nrt-xml | nrt-xml-putback  [--dry-run]   (the clip XML says the file's real size)
+  python fx30_apply.py square2560 | square2560-putback  [--dry-run]   (T2: a 1:1 file at 2560x2560 on the 3.8K; fx30_stretti.py)
+  python fx30_apply.py bitrate57-150 | bitrate57-150-putback  [--420] [--replug] [--dry-run]   (on top of the 5.7K: the 50M setting at 150 Mbps)
+  python fx30_apply.py chroma57-422-70 | chroma57-422-70-putback  [--replug] [--dry-run]   (on top of the 5.7K: 30M 4:2:0 -> 4:2:2 at 70 Mbps)
+  python fx30_apply.py band57-<c> | band57-<c>-screen | band57-<c>-putback | band57-<c>-screen-putback  [--dry-run]   (the
+                 cinema bands ON TOP OF the 5.7K, c = 178 190 200 210 220 235 239 250 266; windows/tools/fasce/fasce.json)
+  python fx30_apply.py apply --57 [--con-150 [--420]] [--con-422-70] [--movie-check] [--dry-run]   (the 5.7K
+                 and its steps on top in ONE USB session: check57, K5, K16, K19, S16, then R19 (Q19 with --420) and/or T19; one flag at least)
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
 
 ONE USB SESSION (2026-11-29): every step of a run goes to the camera in ONE service session (one_session.py): one wait for the camera as a
@@ -47,6 +55,16 @@ THE CARD-SPEED STEP (session MR1, 2026-11-27; modding/CARD_SPEED_CHECK.md; indep
   cardspeed-check    V18: READ-ONLY, what the two sites hold now (READY = stock, APPLIED = no card-speed check, NOT READY).
   Same rule as the flash commands: a saved read-only check of this kit whose identity lines are all SAME.
 
+THE NRT XML STEP (this branch; from the base kit's contrib/fx30_nrt_xml; emulated, not yet run on a camera):
+  nrt-xml            one step, A19 (design nrt_xml_misure_fx30_v1): the clip's CxxxxM01.XML and the MP4's meta -> xml box say the file's
+                     real size (VideoLayout pixel / numOfVerticalLine: 3840x2560, 5760x3840, every band), without aspectRatio (the
+                     camera's list has no 3:2 nor the bands' ratios). FHD, proxy and DCI clips keep the camera's own values. 14
+                     instructions of libmpr.so's NrtMetaWrapper::Init; the size is read from the table the encoder step already holds
+                     at the file's size. Run it AFTER an open-gate apply (4K, --57 or a band) in the same power-on: on a camera without
+                     one it writes nothing. One step for every size: a band changed later is followed by itself.
+  nrt-xml-putback    A20: the 14 stock instructions back (the XML says 3840x2160 16:9 again). Run it BEFORE the open-gate put back.
+  Same rule as the flash commands: a saved read-only check of this kit whose identity lines are all SAME.
+
 The FX30 port (2026-11-26) of the open-gate state that works on the A7 IV, A7S III and FX3: a true 3840x2560 file of the 3:2 area of
 the sensor, shown at 3:2 on the rear screen. How it is built (modding/FX30_PORT.md):
   - The FX30 reads its 4K (6K-oversampled) picture from a 5952x3348 window of the sensor. The window is set in two places: seven sensor
@@ -76,9 +94,10 @@ the sensor, shown at 3:2 on the rear screen. How it is built (modding/FX30_PORT.
              K19  the encoder on both cores, 300 Mbps on the 100M record settings, I and P pictures only (no B pictures), and MP4 headers
                   that say 5760x3840 (M19 with --no-meta: the headers keep 3840x2160);
              S16  the same screen step.
-           It is a state of its own: start from a cold boot, not from an applied 4K open gate. putback --57 runs S17, K20, K17, K6; a plain
-           putback finds the 5.7K steps too (each 4K put back that wrote nothing is followed by its 5.7K twin). The closing session reads
-           with the 5.7K twin of the dump (dump57), to which this state is READY.
+           It is a state of its own: start from a cold boot, not from an applied 4K open gate. putback --57 runs S17, R20, Q20, K20, K17,
+           K6 (R20 and Q20 put back the 5.7K bitrate step if it is applied and say NOTHING TO DO otherwise); a plain putback finds the
+           5.7K steps too (each 4K put back that wrote nothing is followed by its 5.7K twin), but not the bitrate step. The closing session
+           reads with the 5.7K twin of the dump (dump57), to which this state is READY.
   VARIANT B of the sensor step (an A/B test; apply --variant-b, or switch-to-b after a normal apply): ogsq_fx30_v2b is ogsq_fx30_v2 with the
            two values a tester reported clean colour with (repo issue 1): first phase-detect row = window row + 51 = 145 instead of 121,
            read-out length 2020 instead of 2014. Sensor registers, picture records and every other step are the same. A is the default
@@ -94,6 +113,30 @@ The closing session (apply, screen and the switches; --movie-check only since 20
 and runs the read-only dump itself, which reads
 the window the SENSOR is programmed for, what the five stored records say, whether the two agree, the panel type, and the screen state.
 Nothing is written in that session. The sensor gets its registers when the camera sets the movie mode: enter Movie AFTER the apply.
+
+THE 5.7K BITRATE STEP (independent of the other steps):
+  bitrate57-150          one step, R19 (design bitrate57_150m_hs422_fx30_v1), ON TOP OF THE 5.7K STATE (apply --57, with K19): the menu
+                         setting XAVC HS 4K 23.98p 50M 4:2:2 10 bit records at about 150 Mbps instead of 50. It changes the 24 bytes of
+                         one profile row that hold the bit rate (target, HRD, CPB) to the values of Sony's own 150 Mbps entry (class 23:
+                         150 / 160 / 160 Mbit); level 6.0 high tier stays. --420: Q19, the same for 50M 4:2:0 10 bit.
+  bitrate57-150-putback  R20 (Q20 with --420): the 50 Mbps bytes back; it works with K19 applied or already put back by K20.
+  Both run in ONE USB session that starts with the 5.7K read-only check (check57): nothing is written unless it says VERDICT READY with
+  the 6.01 software, and, for bitrate57-150, unless all 296 + 14 sites of K19 hold K19's bytes (the 5.7K encoder step is applied). The
+  library itself checks the same again (every K19 site, the whole profile row and descriptor) before it writes.
+  With --replug (launcher open_gate_57_bitrate150_replug.cmd), TWO sessions: check57 alone, then an unplug and replug, then the step in
+  its own session, only if the newest saved session is still that check57 (the pinned library, firmware 6.01 typed in) and it passes the
+  same gate. --movie-check does not go with these commands: the closing dump57 does not read the bit-rate row.
+  putback --57 runs R20, Q20 and T20 before K20 (K20 does not know these steps): with a step applied they put it back, without it they
+  say NOTHING TO DO, and in a state they do not know they write nothing and the put back goes on. A plain putback does not run them.
+
+THE 5.7K CHROMA STEP (independent of the other steps):
+  chroma57-422-70          one step, T19 (design chroma57_422_70m_fx30_v1), ON TOP OF THE 5.7K STATE (apply --57, with K19): the menu
+                           setting XAVC HS 4K 23.98p 30M 4:2:0 10 bit records 4:2:2 10 bit (HEVC RExt) at about 70 Mbps instead of 4:2:0 at
+                           33. It changes 28 bytes: the four sampling bytes of the descriptor and profile row (as in the 4:2:2 twin, 50M
+                           4:2:2) and the bit-rate block (Sony's 70 Mbps 4:2:2 entry, class 32: 70 / 80 / 80 Mbit). The entry's identity
+                           (class, chroma flags, key) is kept, so the menu still finds it. Level 6.0 high tier stays.
+  chroma57-422-70-putback  T20: the 30M 4:2:0 bytes back; it works with K19 applied or already put back by K20.
+  The same gate and session rules as the bitrate step (check57 first, or --replug). --420 does not go with these commands.
 
 Rules it keeps:
 - It writes only after the read-only check of this kit says VERDICT READY (the flash and card-speed steps: shows the 6.01 software): in the
@@ -122,10 +165,50 @@ FIRMWARE = fx30_run.FIRMWARE
 STEPS = {"apply": ("L5", "L16", "L19"), "putback": ("L20", "L17", "L6"), "screen": ("S16",), "screen-putback": ("S17",),
          "playback": ("P29",), "playback-putback": ("P30",), "switch-to-b": ("L6", "B5"), "switch-to-a": ("B6", "L5"),
          "flash": ("F19",), "flash-putback": ("F20",), "flash-check": ("F18",),
-         "cardspeed": ("V19",), "cardspeed-putback": ("V20",), "cardspeed-check": ("V18",)}
+         "cardspeed": ("V19",), "cardspeed-putback": ("V20",), "cardspeed-check": ("V18",),
+         "bitrate57-150": ("R19",), "bitrate57-150-putback": ("R20",),
+         "chroma57-422-70": ("T19",), "chroma57-422-70-putback": ("T20",),
+         "nrt-xml": ("A19",), "nrt-xml-putback": ("A20",)}
+BITRATE57_PUTBACK = ("R20", "Q20", "T20")         # in putback --57, before K20; one that writes nothing (another state) does not stop it
+RATE57 = ("bitrate57-150", "bitrate57-150-putback")              # --420 goes with these
+CHROMA57 = ("chroma57-422-70", "chroma57-422-70-putback")       # 30M 4:2:0 -> 4:2:2 10-bit at about 70 Mbps (T19 / T20)
+BITRATE57 = RATE57 + CHROMA57                     # every step on top of the 5.7K state: check57 first (check_k19 / check_ready57)
+ON_K19 = ("bitrate57-150", "chroma57-422-70")     # the applies: check57 must show K19 applied (check_k19)
+ON_K19_STEPS = ("R19", "Q19", "T19")
+BITRATE57_STEP = {"bitrate57-150": "R19", "bitrate57-150-putback": "R20", "chroma57-422-70": "T19", "chroma57-422-70-putback": "T20"}
+Q420 = {"R19": "Q19", "R20": "Q20"}                    # --420: the 4:2:0 10-bit 50M setting instead of the 4:2:2 one
+# The cinema bands on the 5.7K: from windows/tools/fasce/fasce.json, as fx30_run.py's pins. Each band:
+# band57-<c> (sensor, output, encoder), band57-<c>-screen (S16's view to the band), band57-<c>-putback, band57-<c>-screen-putback; all ON TOP
+# OF the 5.7K state, in ONE USB session that starts with check57. The applies want check57 READY with K19 applied and no PAL record; the
+# screen step and the put backs want check57 with the 6.01 software (the band's own bytes make check57 NOT READY). Each library checks
+# every byte it relies on: on a stock camera, the 4K open gate, another band or a half-done state it writes nothing.
+BAND57 = {_v["code"]: _v for _v in (json.loads(fx30_run.FASCE_JSON.read_text(encoding="utf8"))["bands"] if fx30_run.FASCE_JSON.is_file() else [])
+          if _v.get("base") == "5.7K"}
+for _c, _v in BAND57.items():
+    _s = _v["steps"]
+    STEPS.update({"band57-%s" % _c: tuple(_s["apply"]), "band57-%s-screen" % _c: (_s["screen"],), "band57-%s-putback" % _c: tuple(_s["putback"]),
+                  "band57-%s-screen-putback" % _c: (_s["screen_putback"],)})
+BAND57_MAIN = tuple("band57-%s" % c for c in BAND57)
+BAND57_SCREEN = tuple("band57-%s-screen" % c for c in BAND57)
+BAND57_CMDS = BAND57_MAIN + BAND57_SCREEN + tuple("band57-%s-putback" % c for c in BAND57) + tuple("band57-%s-screen-putback" % c for c in BAND57)
+BAND57_FIRST = {_v["steps"]["apply"][0] for _v in BAND57.values()}            # the first step of a band57-<c>: the gate wants K19 applied
+BAND57_STEP_NAMES = {k for _v in BAND57.values() for k in _v["libraries"]}
+
+
+def band57_of(what):
+    return BAND57[what.split("-")[1]]
+
+
+# This branch's commands on the 3.8K (the cinema bands, the screen marker, the 3.8K chroma step U19): fx30_cinema.py runs them.
+import fx30_cinema  # noqa: E402
+import fx30_stretti  # noqa: E402
+STEPS.update(fx30_cinema.STEPS)
+STEPS.update(fx30_stretti.STEPS)                 # T2, 1:1 at 2560x2560 (square2560): fx30_stretti.py runs it
+OG70_PUTBACK = ("U20",)                           # putback (4K): U20 before L20, as R20/Q20/T20 before K20; NOTHING WRITTEN does not stop it
 FLASH = ("flash", "flash-putback", "flash-check")
 CARDSPEED = ("cardspeed", "cardspeed-putback", "cardspeed-check")
-INDEPENDENT = FLASH + CARDSPEED                  # steps that need only the identity lines of a saved check, not the open-gate sites stock
+NRTXML = ("nrt-xml", "nrt-xml-putback")         # the clip XML's size (A19 / A20): the library itself wants an encoder step applied
+INDEPENDENT = FLASH + CARDSPEED + NRTXML         # steps that need only the identity lines of a saved check, not the open-gate sites stock
 READ_ONLY = ("flash-check", "cardspeed-check")
 VARIANT_B = {"L5": "B5", "L6": "B6"}             # --variant-b: the sensor step and its put back
 K57 = {"L5": "K5", "L16": "K16", "L19": "K19", "N19": "M19", "L20": "K20", "L17": "K17", "L6": "K6"}     # --57: the 5.7K state's steps
@@ -307,6 +390,200 @@ def check_identity(facts):
                 "%s: not the 6.01 software of this kit (%d identity lines differ); nothing is written" % (f.get("verdict", "no verdict line"), f.get("identity_differs", 0)))
 
 
+CHECK57_HEAD = "fx30read fx30read_v2 5.7K check for ILME-FX30 6.01; read-only"   # check57's first line (fx30read.c run(), FX30_LABEL of the 5.7K twin)
+
+
+def check_ready57(facts):
+    """For bitrate57-150-putback: the 5.7K read-only check (check57) of this kit says VERDICT READY with the 6.01 software. (ok, text)"""
+    f = facts.get("s3") or {}
+    head = f.get("header", "")
+    ok = (bool(facts.get("header_ok")) and head.startswith(CHECK57_HEAD) and bool(f.get("ready"))
+          and not f.get("identity_differs") and bool(f.get("identity_same")))
+    return ok, "%s%s" % (f.get("verdict", "no verdict line"), "" if ok else ": nothing is written unless the 5.7K read-only check says READY")
+
+
+def check57_identity(facts):
+    """For a 5.7K band's screen step and put backs: check57 of this kit with the 6.01 software (identity lines all SAME); its verdict may be NOT
+    READY (the band's bytes are neither stock nor the 5.7K's). (ok, text)"""
+    f = facts.get("s3") or {}
+    ok = (bool(facts.get("header_ok")) and f.get("header", "").startswith(CHECK57_HEAD) and not f.get("identity_differs") and bool(f.get("identity_same")))
+    return ok, ("check57 with the 6.01 software (%d identity lines SAME)" % f.get("identity_same", 0) if ok else
+                "%s: not this kit's check57 with the 6.01 software; nothing is written" % f.get("verdict", "no verdict line"))
+
+
+def check_band57(facts):
+    """For band57-<c>: check_k19, and no stored record in PAL timing (the bands are built and tried for NTSC 23.98p only). (ok, text)"""
+    ok, text = check_k19(facts)
+    pal = [m for m, v in ((facts.get("s3") or {}).get("stored_records") or {}).items() if "PAL" in v]
+    if ok and pal:
+        return False, "the stored records are in PAL timing (%s): the cinema bands are for NTSC 23.98p only; nothing is written" % ", ".join(pal)
+    return ok, text
+
+
+def gate57(first):
+    """The gate of a session that starts with check57, by its first write step."""
+    if first in ON_K19_STEPS:
+        return check_k19
+    if first in BAND57_FIRST:
+        return check_band57
+    if first in BAND57_STEP_NAMES:
+        return check57_identity
+    return check_ready57
+
+
+def check_k19(facts):
+    """For bitrate57-150: check57 READY (as check_ready57) and the 5.7K encoder step K19 applied: all 296 av-cam.bin sites TARGET (none stock,
+    none other) and all 14 libmpr.so sites TARGET. (ok, text)"""
+    ok, text = check_ready57(facts)
+    if not ok:
+        return ok, text
+    f = facts.get("s3") or {}
+    lm = f.get("libmpr_sites") or []
+    k19 = (f.get("avcam_target"), f.get("avcam_stock"), f.get("avcam_other")) == (296, 0, 0) and len(lm) == 14 and all(ln.rstrip().endswith("  TARGET") for ln in lm)
+    if k19:
+        return True, "%s; K19 applied (296 + 14 sites TARGET)" % f.get("verdict")
+    return False, ("the 5.7K encoder step K19 is not applied (av-cam.bin sites: %s target, %s stock, %s other; libmpr.so: %d of %d target): run apply --57 "
+                   "first; nothing is written" % (f.get("avcam_target"), f.get("avcam_stock"), f.get("avcam_other"),
+                                                  sum(ln.rstrip().endswith("  TARGET") for ln in lm), len(lm)))
+
+
+def canned_check57(state):
+    """A simulated check57 result for the one-session self-test of the bitrate steps: 'k19' (K19 applied), 'stock' or 'not ready'."""
+    tag = {"k19": "TARGET", "stock": "STOCK", "not ready": "OTHER"}[state]
+    lines = [CHECK57_HEAD, "  bytes 3517008 sha256 (simulated)  SAME as the 6.01 update"]
+    lines += ["lm 0x%06x at 0x7f5ffe%04x bytes 000f7008  %s" % (0x2cb000 + 4 * k, 0xb000 + 4 * k, tag) for k in range(14)]
+    lines += ["av 0x%06x bytes 0000000001000000  %s" % (0x3a0000 + 8 * k, tag) for k in range(296)]
+    lines += ["== summary", "VERDICT NOT READY (simulated)" if state == "not ready" else "VERDICT READY (simulated)", "== done"]
+    return ("\n".join(lines) + "\n").encode()
+
+
+def saved_check57_gate(what, folder, man):
+    """--replug for the bitrate steps: the newest saved session of this kit must be a 5.7K read-only check (check57) that fetched a
+    result, made with the pinned check57 library and firmware 6.01 typed in, and its result must pass the same gate as in one session
+    (check_k19 for bitrate57-150 and chroma57-422-70, check_ready57 for the put backs). (ok, text)"""
+    if man is None:
+        return False, "there is no saved session of this kit"
+    res = man.get("results", {})
+    facts = (res.get("ct6") or {}).get("result")
+    name = getattr(folder, "name", folder)
+    if res.get("which") != "check57" or not facts or not facts.get("s3"):
+        return False, "the newest saved session (%s) is not a 5.7K read-only check (check57) with a result" % name
+    if res.get("library_sha256") != fx30_run.PINS["check57"][1] or res.get("firmware_shown_on_camera") != FIRMWARE:
+        return False, "the newest saved check57 (%s) was not made with this kit's pinned check57 library and firmware %s" % (name, FIRMWARE)
+    ok, text = gate57(STEPS[what][0])(facts)
+    return ok, "%s (%s)" % (text, name)
+
+
+def newest_session():
+    found = sessions()
+    return found[0] if found else (None, None)
+
+
+def replug_check57(what):
+    """--replug for the bitrate steps, session 1 of 2: check57 alone (it only reads), then an unplug and replug. Returns only if the check
+    just saved passes saved_check57_gate and is still the newest saved session after the replug; the step then runs in its own session."""
+    if not wait_for_drive(True):
+        raise SystemExit("The camera did not show up as a USB drive. Nothing was sent.")
+    before = newest_session()[0]
+    say()
+    say("=" * 78)
+    say("Session 1 of 2: check57, the 5.7K read-only check (it only reads)")
+    cmd = [sys.executable, "-I", "-B", str(RUNNER), "check57", "--go", "--firmware-shown", FIRMWARE]
+    clear = last_result_sha()
+    if clear:
+        cmd += ["--clear-result", clear]
+    rc = subprocess.run(cmd).returncode
+    folder, man = newest_session()
+    ok, text = saved_check57_gate(what, folder, man)
+    fresh = not rc and folder is not None and folder != before
+    if not fresh or not ok:
+        say()
+        say("STOPPED after check57: %s. Nothing was written." % (text if fresh else "the session did not finish or saved no new result"))
+        raise SystemExit(1)
+    say()
+    say("check57: %s" % text)
+    say()
+    say(">>> Unplug the USB cable from the camera and plug it in again (still in a still mode).")
+    say(">>> Do NOT power the camera off or pull the battery: that would remove the 5.7K state.")
+    say("Waiting for the unplug and the replug (Ctrl+C to stop; nothing has been written yet) ...")
+    if not wait_for_replug():
+        raise SystemExit("The camera did not come back as a USB drive. Nothing was written.")
+    now, man = newest_session()
+    ok, text = saved_check57_gate(what, now, man)
+    if now != folder or not ok:
+        raise SystemExit("The newest saved session is no longer that check57 (%s). Nothing was written." % text)
+
+
+def replug_check57_selftest(what, q420=False):
+    """The --replug gate and session 1 on canned results and a fake USB: the step's session may follow only a fresh, passing check57."""
+    import types
+    step = BITRATE57_STEP[what] if not q420 else Q420[BITRATE57_STEP[what]]
+    was = fx30_run.WHICH
+    try:
+        fx30_run.WHICH = "check57"
+        facts = {st: fx30_run.check_result(canned_check57(st)) for st in ("k19", "stock", "not ready")}
+        four_k = fx30_run.check_result(canned_check57("k19").replace(CHECK57_HEAD.encode(), CHECK57_HEAD.replace(" 5.7K", "").encode(), 1))
+    finally:
+        fx30_run.WHICH = was
+
+    def man(which="check57", st="k19", sha=fx30_run.PINS["check57"][1], fw=FIRMWARE, result=None):
+        return {"results": {"which": which, "library_sha256": sha, "firmware_shown_on_camera": fw, "ct6": {"result": result or facts[st]}}}
+
+    cases = [("a check57 with K19 applied", man(), True),
+             ("a check57 of a stock 5.7K camera (K19 not applied)", man(st="stock"), what not in ON_K19),
+             ("a check57 that says NOT READY", man(st="not ready"), False),
+             ("a 4K check (check)", man(which="check", sha=fx30_run.PINS["check"][1], result=four_k), False),
+             ("a check57 with the 4K check's first line", man(result=four_k), False),
+             ("a check57 made with another library", man(sha="0" * 64), False),
+             ("a check57 with another firmware typed in", man(fw="6.00"), False),
+             ("a step's result (%s) newer than the check" % step, man(which=step, result={"s3": {"outcome": "DONE"}}), False),
+             ("no saved session", None, False)]
+    good, bad = [], []
+    for text, m, want in cases:
+        ok = saved_check57_gate(what, "CT6_test", m)[0]
+        (good if ok == want else bad).append("saved check: %s: %s" % (text, "the step may follow" if want else "refused"))
+    keep = {k: globals()[k] for k in ("sessions", "wait_for_drive", "wait_for_replug", "last_result_sha", "say")}
+    real_run = subprocess.run
+    flows = (("a fresh check57 with K19, then the replug", man(), None, 0, True),
+             ("check57 of a stock 5.7K camera", man(st="stock"), None, 0, what not in ON_K19),
+             ("check57 saved no new result (the session failed)", None, None, 1, False),
+             ("check57 ended with an error after saving", man(), None, 1, False),
+             ("another session saved during the replug", man(), man(which=step, result={"s3": {"outcome": "DONE"}}), 0, False))
+    for text, saved, extra, rc, want in flows:
+        state = {"list": [("CT6_old", man(which="dump57"))], "runs": []}
+
+        def run(cmd, **kw):
+            state["runs"].append(cmd[4])
+            if saved is not None:
+                state["list"].insert(0, ("CT6_new", saved))
+            return types.SimpleNamespace(returncode=rc)
+
+        def replug():
+            if extra is not None:
+                state["list"].insert(0, ("CT6_newer", extra))
+            return True
+        globals().update(sessions=lambda: list(state["list"]), wait_for_drive=lambda first, timeout=0: True, wait_for_replug=replug,
+                         last_result_sha=lambda: None, say=lambda *x: None)
+        subprocess.run = run
+        try:
+            replug_check57(what)
+            ok = True
+        except SystemExit:
+            ok = False
+        finally:
+            subprocess.run = real_run
+            globals().update(keep)
+        (good if ok == want and state["runs"] == ["check57"] else bad).append(
+            "session 1: %s: %s" % (text, "goes on to %s in session 2" % step if want else "stops, %s is not sent" % step))
+    for line in good:
+        say("PASS  replug: " + line)
+    for line in bad:
+        say("FAIL  replug: " + line)
+    if bad:
+        raise SystemExit("STOP: the --replug self-test failed. Nothing was sent to any device.")
+    say("--replug for %s (%s): every check passed. Nothing was sent to any device." % (what, step))
+
+
 def one_session_plan(steps, gate):
     """The read-only check first when the run needs one (nothing is written unless it passes), then the steps."""
     return (("check",) if gate else ()) + tuple(steps)
@@ -314,14 +591,18 @@ def one_session_plan(steps, gate):
 
 def kit_adapter(plan, identity=False):
     import one_session as osn
-    return osn, osn.KitAdapter(fx30_run.R, fx30_run.c, fx30_run, also_ok=ALSO_OK, check_ok=check_identity if identity else check_ready,
-                               name="fx30_one_session_%dsteps" % len(plan))
+    gate = check_identity if identity else check_ready
+    if plan and plan[0] == "check57":                              # the bitrate steps: on top of the 5.7K state
+        gate = gate57(plan[1])
+    return osn, osn.KitAdapter(fx30_run.R, fx30_run.c, fx30_run, also_ok=ALSO_OK, check_ok=gate, name="fx30_one_session_%dsteps" % len(plan))
 
 
 def one_session_selftest(plan, identity=False):
     """The whole plan as ONE session on the simulated camera (one_session.selftest). Nothing is sent to any device."""
     osn, ad = kit_adapter(plan, identity)
     libs = osn.libraries(plan, ad)
+    if plan[0] == "check57":
+        return bitrate57_selftest(plan, osn, ad, libs)
     good, bad = osn.selftest(plan, libs, ad)
     if plan[0] == "check":                                         # this kit's gate: a check that does not pass stops before any write
         keep = fx30_run.run_helper
@@ -343,6 +624,61 @@ def one_session_selftest(plan, identity=False):
     say("The %d steps in ONE session on the simulated camera: every check passed. Nothing was sent to any device." % len(plan))
 
 
+def bitrate57_selftest(plan, osn, ad, libs):
+    """The bitrate steps' session on the simulated camera, with simulated check57 results: K19 applied (the normal session); for R19 / Q19
+    also a stock camera and a check that is NOT READY, where the session must stop after the check without sending the step."""
+    keep = fx30_run.run_helper
+    good, bad = [], []
+    lib = (fx30_run.S3 / fx30_run.PINS["check57"][0]).read_bytes()   # the pinned check57 library prints CHECK57_HEAD as these three strings
+    parts = (b"fx30read fx30read_v2 5.7K\x00", b" check\x00", b" for ILME-FX30 6.01; read-only\n\x00")
+    (good if all(p in lib for p in parts) and CHECK57_HEAD == "".join(p[:-1].decode() for p in parts).rstrip("\n") else bad).append(
+        "the gate's first line is the one the pinned check57 library prints: %s" % CHECK57_HEAD)
+    was = fx30_run.WHICH
+    try:
+        fx30_run.WHICH = "check57"
+        facts = lambda text: fx30_run.check_result(text)
+        k19, stock = facts(canned_check57("k19")), facts(canned_check57("stock"))
+        four_k = facts(canned_check57("k19").replace(CHECK57_HEAD.encode(), CHECK57_HEAD.replace(" 5.7K", "").encode(), 1))
+    finally:
+        fx30_run.WHICH = was
+    gate = gate57(plan[1])
+    (good if gate(k19)[0] else bad).append("%s passes a READY check57 with K19 applied" % gate.__name__)
+    (good if not gate(four_k)[0] else bad).append("%s refuses the 4K check's result (header without 5.7K)" % gate.__name__)
+    (good if check_ready57(stock)[0] and not check_k19(stock)[0] else bad).append("a stock 5.7K check: READY for the put back, refused for R19 / Q19 / T19")
+    try:
+        fx30_run.run_helper = lambda data: (canned_check57("k19"), "canned") if fx30_run.WHICH == "check57" else keep(data)
+        g, b = osn.selftest(plan, libs, ad)
+        good, bad = g + good, b + bad
+        for state in (("stock", "not ready") if gate in (check_k19, check_band57) else ("not ready",) if gate is check_ready57 else ()):
+            fx30_run.run_helper = lambda data, st=state: (canned_check57(st), "canned") if fx30_run.WHICH == "check57" else keep(data)
+            s, sim, stopped = osn.simulate(plan, libs, ad)
+            writes = [e["name"] for e in s.events if e["kind"] == "service_out"].count("SET_FILE2")
+            (good if stopped and writes == 1 else bad).append("check57 on a %s camera: the session stops after it, %s is not sent"
+                                                              % ("stock (K19 not applied)" if state == "stock" else "NOT READY", plan[1]))
+        if gate is check_band57:
+            (good if not check_band57(dict(k19, s3=dict(k19["s3"], stored_records={"0x8c0": "applied (PAL)"})))[0] else bad).append(
+                "a check57 with a PAL stored record: %s is not sent" % plan[1])
+    finally:
+        fx30_run.run_helper = keep
+    for line in good:
+        say("PASS  one session: " + line)
+    for line in bad:
+        say("FAIL  one session: " + line)
+    if bad:
+        raise SystemExit("STOP: the one-session self-test failed. Nothing was sent to any device.")
+    say("The %d steps in ONE session on the simulated camera: every check passed. Nothing was sent to any device." % len(plan))
+
+
+REPLUG57 = ("open_gate_apply_57_replug.cmd, then open_gate_57_bitrate150_replug.cmd and open_gate_57_chroma422_70_replug.cmd "
+            "(the steps one session each)")
+
+
+def tutto_plan(plan):
+    """The 5.7K run with its steps on top (--con-150 / --con-422-70), or the 3.8K with U19 (--con-u19): the read-only check, then the
+    state's steps, in one session."""
+    return len(plan) > 1 and (plan[0] == "check57" and plan[1] == "K5" or plan[0] == "check" and "U19" in plan)
+
+
 def one_session_apply(what, plan, shown, applying, identity=False):
     """Every step in ONE USB session: one wait for the camera, the read-only check first, no replug. Stops at the first step that is not
     done; a step whose undo did not complete always stops."""
@@ -361,20 +697,44 @@ def one_session_apply(what, plan, shown, applying, identity=False):
         % (len(plan), ", the read-only check first" if plan[0] == "check" else ""))
     say("done. Before it, the whole plan runs on the simulated camera, and each library passes its own refusals and self-test.")
     import platform
-    res = osn.run_live(plan, libs, ad, shown, first_clear=last_result_sha(),
-                       record={"which": "one_session", "model": fx30_run.MODEL, "what": what,
-                               "pc": {"platform": platform.platform(), "python": sys.version.split()[0]}})
+    keep = fx30_run.run_helper
+    if plan[0] == "check57" and len(plan) > 1 and (plan[1] in ON_K19_STEPS or plan[1] in BAND57_STEP_NAMES):
+        # the self-test run_live does before the camera runs the plan on the SIMULATED camera, whose check57 must show K19 applied for
+        # check_k19 (as bitrate57_selftest does for --selftest). The real camera never calls run_helper: it runs the library itself.
+        fx30_run.run_helper = lambda data: (canned_check57("k19"), "canned") if fx30_run.WHICH == "check57" else keep(data)
+    try:
+        try:
+            res = osn.run_live(plan, libs, ad, shown, first_clear=last_result_sha(),
+                               record={"which": "one_session", "model": fx30_run.MODEL, "what": what,
+                                       "pc": {"platform": platform.platform(), "python": sys.version.split()[0]}})
+        finally:
+            fx30_run.run_helper = keep
+    except (Exception, KeyboardInterrupt) as exc:     # not a clean stop (USB error, Ctrl+C) in the middle of the session
+        if not tutto_plan(plan):
+            raise
+        say()
+        say("!! THE SESSION WAS CUT OFF: %s: %s" % (type(exc).__name__, exc))
+        say("!! Some steps may be in memory and others not. Battery out for 10 seconds (that returns the camera to stock), then send the")
+        say("!! newest folders in camera_private. Its manifest lists the steps that ended in DONE or NOTHING TO DO.")
+        raise SystemExit(1)
     rec = res.get("one_session") or {}
     for n, e in enumerate(rec.get("steps", []), 1):
         say("Step %d (%s): %s." % (n, e.get("step"), e.get("text")))
     if rec.get("done") == len(plan):
+        fx30_cinema.say_mixed_state(rec)
         return
     n = rec.get("stopped_at")
     say()
     say("STOPPED %s: %s." % ("at step %d (%s)" % (n, plan[n - 1]) if n else "before the first step", res.get("one_session_stop") or "see the lines above"))
-    checked = plan[0] == "check" and rec.get("done", 0) >= 1
+    checked = plan[0] in ("check", "check57") and rec.get("done", 0) >= 1
     written = rec.get("done", 0) - (1 if checked else 0)          # write steps that passed
-    if plan[0] == "check" and not checked:
+    if plan[0] == "check57" and not checked and len(plan) > 1 and plan[1] == "K5":
+        say("The 5.7K read-only check did not say READY (or did not finish): NOTHING WAS WRITTEN. Its lines are above.")
+        say("Start from a cold boot (battery out for 10 seconds) in %s, and run this again." % STILL)
+    elif plan[0] == "check57" and not checked:
+        say("The 5.7K read-only check did not say READY with K19 applied (or did not finish): NOTHING WAS WRITTEN. Its lines are above.")
+        say("%s goes on top of the 5.7K state: apply --57 first (from a cold boot), then this. Nothing of this run is in memory." % what)
+    elif plan[0] == "check" and not checked:
         say("The read-only check did not %s (or did not finish): NOTHING WAS WRITTEN. Its lines are above."
             % ("show the 6.01 software" if identity else "say READY"))
         if not identity:
@@ -385,8 +745,14 @@ def one_session_apply(what, plan, shown, applying, identity=False):
     else:
         say("Steps before it are %s, the rest are not. To be sure of the camera's state: cold boot it (battery out for 10 seconds)."
             % ("applied" if applying else "put back"))
-        say("If the camera does not take a second library in one session, run this again after a cold boot with --replug.")
+        if not tutto_plan(plan):
+            say("If the camera does not take a second library in one session, run this again after a cold boot with --replug.")
     ct6 = (rec.get("steps") or [{}])[-1].get("ct6") or {}
+    if tutto_plan(plan) and n and n >= 2 and ct6.get("library_sent") and not ct6.get("result_found") and "write_error" not in ct6:
+        say("Library %d (%s) was %s by the camera but gave no result: it did not run and wrote nothing.%s"
+            % (n, plan[n - 1], "accepted" if ct6.get("write_status") == 0 else "refused",
+               " The camera probably does not load a second library in one session." if n == 2 else ""))
+        say("After a cold boot, use the proven flow: %s." % REPLUG57)
     if ct6.get("library_sent") and ct6.get("library_on_camera_after") is not False:
         say("This step's library may still be on the camera's service partition (a cold boot does not remove it). It is not loaded again")
         say("  by itself, and the next run of any launcher of this kit deletes it before doing anything else.")
@@ -403,14 +769,36 @@ def main():
     ap.add_argument("--replug", action="store_true", help="the old way: each step in its own USB session, with an unplug and replug in between "
                                                           "(and the newest saved check_readonly must say READY first); putback always runs so")
     ap.add_argument("--movie-check", action="store_true", help="with apply, screen or a switch: end with the read-only session in movie mode (a second connection)")
-    ap.add_argument("--no-movie-session", action="store_true", help="without the closing read-only session: the default since 2026-11-29 (kept for old launchers)")
+    ap.add_argument("--no-movie-session", "--senza-dump", dest="no_movie_session", action="store_true", help="without the closing read-only session: the default since 2026-11-29 (kept for old launchers)")
     ap.add_argument("--no-meta", action="store_true", help="with apply: the encoder step without the MP4 header heights (N19); the headers keep saying 3840x2160")
     ap.add_argument("--variant-b", action="store_true", help="with apply or putback: the sensor step's variant B (B5 / B6: first phase-detect row 145, read-out length 2020)")
+    ap.add_argument("--420", dest="q420", action="store_true", help="with bitrate57-150, bitrate57-150-putback or apply --57 --con-150: the 50M 4:2:0 10-bit setting (Q19 / Q20) instead of 4:2:2 (R19 / R20)")
     ap.add_argument("--57", dest="k57", action="store_true", help="with apply or putback: the 5.7K state (K5, K16, K19 / M19: a real 5760x3840 file, 300 Mbps, no B pictures). NOT RUN ON ANY FX30")
+    ap.add_argument("--con-150", dest="with150", action="store_true", help="with apply --57 (one session): R19 (or Q19 with --420) after S16, in the same session "
+                                                                         "(the 50M setting at about 150 Mbps); the session starts with check57")
+    ap.add_argument("--con-422-70", dest="with422", action="store_true", help="with apply --57 (one session): T19 last, in the same session (30M 4:2:0 -> 4:2:2 at about "
+                                                                             "70 Mbps); the session starts with check57")
+    ap.add_argument("--con-u19", dest="with_u19", action="store_true", help="with apply (the 3.8K, one session): U19 last, in the same session "
+                                                                           "(XAVC HS 4K 23.98p 30M 4:2:0 -> 4:2:2 at about 70 Mbps)")
     a = ap.parse_args()
     if a.movie_check and a.no_movie_session:
         raise SystemExit("--movie-check and --no-movie-session say opposite things. Nothing was sent.")
     steps = STEPS[a.what]
+    if a.what in fx30_cinema.COMMANDS:               # this branch's 3.8K commands: fx30_cinema.py
+        fx30_cinema.bind(sys.modules[__name__])
+        return fx30_cinema.main(a, steps)
+    if a.what in fx30_stretti.COMMANDS:              # T2: fx30_stretti.py
+        fx30_stretti.bind(sys.modules[__name__])
+        return fx30_stretti.main(a, steps)
+    if a.with_u19 and not (a.what == "apply" and not a.k57 and not a.replug and not a.no_meta and not a.variant_b):
+        raise SystemExit("--con-u19 goes with apply in one session (not with --57, --replug, --no-meta or --variant-b). Nothing was sent.")
+    tutto = a.with150 or a.with422                   # the 5.7K and its steps on top in one session
+    if tutto and not (a.what == "apply" and a.k57 and not a.replug and not a.no_meta):
+        raise SystemExit("--con-150 and --con-422-70 go with apply --57 in one session (not with --replug or --no-meta). Nothing was sent.")
+    if a.q420 and a.what not in RATE57 and not a.with150:
+        raise SystemExit("--420 goes with bitrate57-150, bitrate57-150-putback or --con-150. Nothing was sent.")
+    if a.q420:
+        steps = tuple(Q420.get(k, k) for k in steps)
     if a.k57 and (a.what not in ("apply", "putback") or a.variant_b):
         raise SystemExit("--57 goes with apply or putback, and not with --variant-b. Nothing was sent.")
     if a.variant_b and a.what not in ("apply", "putback"):
@@ -428,6 +816,16 @@ def main():
     with_screen = not a.no_screen
     if a.what in ("apply", "putback") and with_screen:
         steps = steps + STEPS["screen"] if a.what == "apply" else STEPS["screen-putback"] + steps
+    if tutto:                                        # on top of K19, in the same session: each library checks every K19 site itself
+        steps = steps + (("Q19" if a.q420 else "R19",) if a.with150 else ()) + (("T19",) if a.with422 else ())
+    if a.with_u19:                                   # on top of L19, in the same session: U19's library checks every L19 site itself
+        steps = steps + ("U19",)
+    if not a.k57 and a.what == "putback" and "L20" in steps:   # U20 before L20 (NOTHING TO DO without U19)
+        i = steps.index("L20")
+        steps = steps[:i] + OG70_PUTBACK + steps[i:]
+    if a.k57 and a.what == "putback":                # K20 does not know the 5.7K bitrate step: its put backs run first (NOTHING TO DO without it)
+        i = steps.index("K20")
+        steps = steps[:i] + BITRATE57_PUTBACK + steps[i:]
     switching = a.what in ("switch-to-b", "switch-to-a")
     applying = a.what in ("apply", "screen", "playback") or switching
     closing = a.what in ("apply", "screen") or switching   # the closing read-only session in Movie: after the open-gate, screen or switch steps
@@ -440,23 +838,37 @@ def main():
     movie = closing and a.movie_check
     one = not a.replug and a.what != "putback"       # putback: which put back runs next depends on the camera's answer (OTHER_PUTBACK)
     identity = a.what in INDEPENDENT
-    plan = one_session_plan(steps, applying or identity)
+    if a.what in BAND57_CMDS and (a.k57 or a.no_screen or a.no_meta or a.variant_b or a.q420 or tutto or a.replug):
+        # --replug would run the steps one session each WITHOUT check57 first, so without the K19 and PAL gate
+        raise SystemExit("The 5.7K band commands run in ONE session that starts with check57: they take none of --replug, --57, --no-screen, "
+                         "--no-meta, --variant-b, --420, --con-150, --con-422-70. Nothing was sent.")
+    plan = ("check57",) + tuple(steps) if a.what in BITRATE57 or tutto or a.what in BAND57_CMDS else one_session_plan(steps, applying or identity)
     say("FX30 6.01, %s: %d steps, %s" % (a.what, len(steps), "one USB session per step, with a replug in between" if not one else
                                           "all in ONE USB session" + (", after the read-only check in the same session" if plan[0] == "check" else "")))
     if one and plan[0] == "check":
         say("  0. check  %s  (library %s...)" % ("the read-only check: nothing is written unless it %s" % ("shows the 6.01 software" if identity else "says VERDICT READY"),
                                                  fx30_run.PINS["check"][1][:16]))
+    elif plan[0] == "check57":
+        say("  0. check57  the 5.7K read-only check: nothing is written unless it %s  (library %s...)"
+            % ("shows the 6.01 software (a band's bytes make it NOT READY)" if gate57(steps[0]) is check57_identity else
+               "says VERDICT READY" + (" and all 296 + 14 sites of K19 hold K19's bytes" if a.what in ON_K19 or a.what in BAND57_MAIN else "")
+               + (", with no PAL stored record" if a.what in BAND57_MAIN else ""), fx30_run.PINS["check57"][1][:16]))
+        if not one:
+            say("     --replug: in its own session; then an unplug and replug, and the step only if that check is still the newest saved session")
     for n, k in enumerate(steps, 1):
         say("  %d. %s  %s  (library %s...)" % (n, k, fx30_run.WRITE_STEPS[k][2], fx30_run.WRITE_STEPS[k][1][:16]))
     if a.what == "putback" and not a.replug:
         say("  (putback stays one USB session per step: a put back that finds another variant or state writes nothing, and the next one runs)")
     if movie:
         say("  then one read-only session (dump) in Movie: it records the state for the report. Nothing is written in it.")
+    elif tutto or a.with_u19:
+        say("  WITHOUT the closing %s (no --movie-check): at the end unplug, Movie, look at the screen, REC. The check of the state is skipped."
+            % ("dump" if a.with_u19 else "dump57"))
     elif a.movie_check:
         say("  (--movie-check goes with apply, screen or a switch: there is no closing session after %s)" % a.what)
     if a.dry_run or a.selftest:
         mode = "--selftest" if a.selftest else "--dry-run"
-        for k in (plan if one else list(steps) + extra):
+        for k in (plan if one or a.what in BITRATE57 else list(steps) + extra):
             say()
             say("--- %s, %s:" % (k, "its self-test on the simulated camera" if a.selftest else "what the session would send"))
             r = subprocess.run([sys.executable, "-I", "-B", str(RUNNER), k, mode], capture_output=True, text=True, encoding="utf8", errors="replace")
@@ -467,10 +879,19 @@ def main():
         if one:
             say()
             one_session_selftest(plan, identity)
+        elif a.what in BITRATE57 and a.selftest and a.what not in BAND57_CMDS:
+            say()
+            replug_check57_selftest(a.what, a.q420)
         say()
         say("Self-test only: nothing was sent to any device." if a.selftest else "Dry run only: nothing was sent to any device.")
         return
-    if one:                                          # the read-only check runs first in the same connection instead of a saved one
+    fx30_stretti.bind(sys.modules[__name__])        # T2 in memory: every write refused but its own put back
+    fx30_stretti.guard(a.what)
+    if a.what in fx30_cinema.OPEN_GATE_COMMANDS and not a.k57:   # a cinema band of the 3.8K and the open gate exclude each other
+        why = fx30_cinema.band_conflict(a.what)
+        if why:
+            raise SystemExit(why + " Nothing was sent.")
+    if one or a.what in BITRATE57 or a.what in BAND57_CMDS:   # the read-only check runs first: in the same connection, or (--replug) in its own session
         pass
     elif a.what in INDEPENDENT:
         ident = last_identity()
@@ -508,6 +929,52 @@ def main():
         say("While it is applied the camera lets you record any movie setting on any card it accepts. A card that is too slow fills the")
         say("  camera's buffer and the camera stops the recording with its own card-write message; the clip up to that point is normally kept.")
         say("Before you go on: a charged battery and %s." % STILL)
+    elif a.what in NRTXML:
+        say("The NRT XML step changes 14 instructions of libmpr.so (the recorder library) in the main application's memory: the ones that")
+        say("  fill the clip XML's VideoLayout. Its library first checks libmpr.so's header and the code around them against the 6.01 file;")
+        say("  if anything is not as expected it writes nothing. It does not touch the picture, the open-gate steps, the settings or the")
+        say("  firmware. A cold boot (battery out for 10 seconds) returns it to stock.")
+        if a.what == "nrt-xml":
+            say("  It goes AFTER an open-gate apply (4K, --57 or a band) in this power-on: without one, its library writes nothing.")
+        else:
+            say("  Put it back BEFORE the open-gate put back (a plain open-gate put back would leave UHD clips without aspectRatio).")
+        say("Before you go on: a charged battery and %s." % STILL)
+    elif a.what in BAND57_CMDS:
+        v = band57_of(a.what)
+        say("The cinema band %s on the 5.7K is GENERATED (windows/tools/fasce). It goes ON TOP OF the 5.7K state" % v["label"])
+        say("  (K5, K16, K19 and S16 applied in this power-on; R19, Q19 or T19 before it, if wanted). Each library checks every byte it relies")
+        say("  on and writes nothing if one is not as expected; every write is read back, and a failed step puts back what it wrote.")
+        if a.what in BAND57_MAIN:
+            say("  The sensor reads a 5952x%d window from row %d; the file is %dx%d at 23.98p. What only the camera can tell:"
+                % (v["sensor"]["window"][1], v["sensor"]["row"], v["file"]["width"], v["file"]["height"]))
+            for x in v["not_shown"][1:]:
+                say("  - " + x)
+            say("  At the FIRST odd sign (lines, colours, black parts, a stop, an error, a restart): do not try again, battery out for 10 seconds.")
+        elif a.what in BAND57_SCREEN:
+            say("  %s shows the band on the rear screen and moves the focus frames into it. Run it LAST and ALONE, after %s has given a good clip."
+                % (v["steps"]["screen"], "band57-" + v["code"]))
+        else:
+            say("  It puts back only what the band wrote (each step says NOTHING TO DO where its side is already the 5.7K's), the screen step")
+            say("  last; then open_gate_putback_57 (or the battery) for the 5.7K itself. R20/Q20/T20 only after this.")
+    elif a.what in CHROMA57:
+        say("The 5.7K chroma step changes 28 bytes of av-cam.bin: in the descriptor and the profile")
+        say("  row of the menu setting XAVC HS 4K 23.98p 30M 4:2:0 10 bit, the four sampling bytes (as the 4:2:2 entries have them) and the bit")
+        say("  rate (target, HRD and CPB, the values of Sony's own 70 Mbps 4:2:2 entry). The setting keeps its name, class and key.")
+        say("  Its library first checks that the 5.7K encoder step K19 is applied (all its 296 + 14 sites), and the whole profile row and its")
+        say("  descriptor against the 6.01 file; if anything is not as expected it writes nothing. Nothing else changes.")
+        if a.what == "chroma57-422-70":
+            say("  It goes ON TOP OF THE 5.7K STATE: run apply --57 first, in this power-on. NEW: if the camera does not feed the encoder 4:2:2")
+            say("  pictures for this setting, expect wrong colours, a refused recording or a restart: a battery pull clears it. The PROF, XML")
+            say("  and the remaining-time display keep saying 30M 4:2:0. 70 Mbps is about 9 MB a second: any U3 card.")
+    elif a.what in BITRATE57:
+        what420 = "4:2:0" if a.q420 else "4:2:2"
+        say("The 5.7K bitrate step changes 24 bytes of ONE profile row of av-cam.bin: the bit rate of")
+        say("  the menu setting XAVC HS 4K 23.98p 50M %s 10 bit (target, HRD and CPB), to the values of Sony's own 150 Mbps entry." % what420)
+        say("  Its library first checks that the 5.7K encoder step K19 is applied (all its 296 + 14 sites), and the whole profile row and its")
+        say("  descriptor against the 6.01 file; if anything is not as expected it writes nothing. Nothing else changes.")
+        if a.what == "bitrate57-150":
+            say("  It goes ON TOP OF THE 5.7K STATE: run apply --57 first, in this power-on. The camera's PROF, XML and the remaining-time display")
+            say("  keep saying 50 Mbps (as with K19's 300 Mbps): 150 Mbps is about 19 MB a second, so use a V90 card or CFexpress Type A.")
     elif a.what in ("playback", "playback-putback"):
         say("The playback step is NEW and has NOT RUN ON ANY CAMERA. It changes four instructions of av-cam.bin (the kernel's AV code) and one")
         say("  word of its decode table. Its library checks the whole code page against the firmware file, reads the processors' cache type,")
@@ -523,6 +990,11 @@ def main():
             say("  emulation. Its sensor window is the 4K open gate's, which records on FX30s; what is new is a first-stage picture of 5760x3840, the")
             say("  output buffers for it and an encoder on both cores at about 300 Mbps. If the camera cannot do it, expect a restart or a broken")
             say("  file when MOVIE starts or when recording starts, not lasting harm: a battery pull clears it. Start from a cold boot, not from an")
+            if any(k in steps for k in ON_K19_STEPS):
+                say("  In the same session, after S16: %s. " % ", ".join(
+                    {"R19": "R19 (50M 4:2:2 at about 150 Mbps)", "Q19": "Q19 (50M 4:2:0 at about 150 Mbps)", "T19": "T19 (30M 4:2:0 -> 4:2:2 at about 70 Mbps)"}[k]
+                    for k in steps if k in ON_K19_STEPS))
+                say("  Each library checks every site of K19 before it writes; if K19 is not applied it writes nothing and the session stops.")
             say("  applied 4K open gate.")
         else:
             say("The 4K open gate of this kit records on FX30s (NTSC and PAL, XAVC S 4K at 24p / 25p). Known limits are listed in README.md.")
@@ -535,6 +1007,19 @@ def main():
         pass
     elif a.what in ("playback", "playback-putback"):
         say("Before you go on: a charged battery, %s, and the camera NOT in playback (no clip open)." % STILL)
+    elif a.what in BAND57_CMDS:
+        say("Before you go on: a charged battery, %s, the 5.7K state applied in this power-on, NTSC, and the camera not recording." % STILL)
+    elif a.what in BITRATE57:
+        say("Before you go on: a charged battery, %s, the 5.7K state applied in this power-on%s, and the camera not recording."
+            % (STILL, "" if a.what in ON_K19 else " (or already put back)"))
+    elif a.what == "apply" and a.with_u19:
+        say("Before you go on: File Format already set to XAVC HS 4K at 23.98p (U19 changes its 30M 4:2:0 setting) or XAVC S 4K at 24p, %s," % STILL)
+        say("a charged battery, and a camera that was cold booted (battery out for 10 seconds) and has not been in Movie or S&Q since.")
+        say("Plug the cable in ONCE.")
+    elif a.what == "apply" and tutto:
+        say("Before you go on: File Format already set to XAVC HS 4K at 23.98p (the settings the steps on top change), %s, a charged" % STILL)
+        say("battery, and a camera that was cold booted (battery out for 10 seconds) and has not been in Movie or S&Q since; not after a 4K")
+        say("open gate in this power-on. Plug the cable in ONCE.")
     elif a.what == "apply":
         say("Before you go on: File Format already set to XAVC S 4K at 24p (25p on a PAL camera), %s, a charged battery," % STILL)
         say("and a camera that was cold booted and has not been in Movie or S&Q since. (If it starts in Movie: choose a still mode,")
@@ -548,6 +1033,9 @@ def main():
         raise SystemExit("Not confirmed. Nothing was sent.")
     if one:
         one_session_apply(a.what, plan, FIRMWARE, applying, identity)
+    elif a.what in BITRATE57:
+        replug_check57(a.what)                       # session 1: check57 alone, then the replug; the step below is session 2
+    unknown_bitrate = []
     for n, k in enumerate(steps if not one else (), 1):
         if not wait_for_drive(n == 1):
             raise SystemExit("The camera did not show up as a USB drive. Stopped before step %d (%s)." % (n, k))
@@ -575,14 +1063,25 @@ def main():
             rc = subprocess.run(cmd).returncode
             which, f = step_outcome()
             k = other
+        if (k in BITRATE57_PUTBACK or k in OG70_PUTBACK) and a.what == "putback" and not rc and which == k and f and f.get("outcome") == "NOTHING WRITTEN":
+            # the camera is not in a state this put back knows (a 4K open gate, M19, a half-done K19): it wrote nothing; K20 and the rest go on
+            say()
+            say("%s wrote nothing: the camera is not in a state it knows. Going on with the next step." % k)
+            unknown_bitrate.append(k)
+            continue
         if rc or which != k or not f or not f.get("ok"):
             say()
             say("STOPPED at step %d (%s): %s" % (n, k, "the session did not finish" if rc or which != k or not f else "outcome " + f["outcome"]))
+            if f and fx30_cinema.mark_why(k, f):         # S16 / S17 with the screen marker on
+                say(fx30_cinema.mark_why(k, f))
             say("Steps before it are %s. To be sure of the camera's state: cold boot it (battery out for 10 seconds)." % ("applied" if applying else "put back"))
             say("Please send the newest folders in camera_private.")
             raise SystemExit(1)
     say()
     say("All %d steps passed (%s)." % (len(steps), a.what))
+    if unknown_bitrate:
+        say("(%s wrote nothing. If bitrate57-150 or chroma57-422-70 was applied in this power-on, a 4K row may still hold its bytes: cold boot the camera" % " and ".join(unknown_bitrate))
+        say(" (battery out for 10 seconds) to be sure.)")
     if a.what == "flash-check":
         which, f = step_outcome()                    # in one session the newest result is the last step's: F18's
         say("The external-flash step's sites: %s." % (f or {}).get("outcome", "not read"))
@@ -625,6 +1124,65 @@ def main():
         say("To return to stock: cardspeed_putback, or battery out for 10 seconds.")
     elif a.what == "cardspeed-putback":
         say("The card-speed step is put back: the camera checks the card's speed again at the next card mount or movie-setting change.")
+    elif a.what == "nrt-xml":
+        say("THE NRT XML STEP IS APPLIED.")
+        say("  1. Unplug USB. Movie, the open-gate setting as usual. Record one short clip (5 to 10 seconds).")
+        say("  2. On a computer: open PRIVATE/M4ROOT/CLIP/CxxxxM01.XML next to the clip. The line <VideoLayout ...> should say the file's")
+        say("     size (e.g. pixel=\"5760\" numOfVerticalLine=\"3840\") and no aspectRatio; <Device ...> and the rest as before.")
+        say("  3. Open the MP4 in Gyroflow: it should find the gyro data as before, and the size should match the video.")
+        say("  4. One FHD clip (XAVC S HD) for comparison: its XML should still say 1920 / 1080 / 16:9.")
+        say("To return to stock: nrt_xml_putback (BEFORE the open-gate put back), or battery out for 10 seconds.")
+    elif a.what == "nrt-xml-putback":
+        say("The NRT XML step is put back: new clips say 3840x2160 16:9 in their XML again. Now the open-gate put back, if wanted.")
+    elif a.what == "bitrate57-150":
+        what420 = "4:2:0" if a.q420 else "4:2:2"
+        say("THE 5.7K BITRATE STEP IS APPLIED.")
+        say("  1. Unplug USB. Set Movie, File Format XAVC HS 4K, 24p (23.98p), record setting 50M %s 10 bit." % what420)
+        say("  2. Record 1 to 3 minutes of a detailed, moving scene (foliage, high ISO). Then one clip in 100M (300 Mbps) for comparison.")
+        say("  3. On a computer: the video stream's bit rate at a steady state should be about 150 Mbps (it was 50); level 6.0 (180), high tier;")
+        say("     5760x3840; frame count = length x 23.976; no repeated frames.")
+        say("  If the camera stops, restarts or records a broken file: set a still mode, replug USB and run dump_info_57, then send camera_private.")
+        say("To return to 50 Mbps: bitrate57-150-putback%s, or battery out for 10 seconds (that also removes the 5.7K state)." % (" --420" if a.q420 else ""))
+        say("putback --57 puts this step back too (R20, Q20 and T20 run before K20). A plain putback does not: after it, run bitrate57-150-putback")
+        say("  (it still puts the step back after K20) or cold boot.")
+    elif a.what == "bitrate57-150-putback":
+        say("The 5.7K bitrate step is put back: XAVC HS 4K 23.98p 50M %s records at 50 Mbps again." % ("4:2:0" if a.q420 else "4:2:2"))
+    elif a.what == "chroma57-422-70":
+        say("THE 5.7K CHROMA STEP IS APPLIED.")
+        say("  1. Unplug USB. Set Movie, File Format XAVC HS 4K, 24p (23.98p), record setting 30M 4:2:0 10 bit.")
+        say("  2. Record 30 seconds of a scene with saturated colours top AND bottom (a colour chart, signs, fabric), then 1 to 3 minutes of a")
+        say("     detailed, moving scene. Then one clip in 50M 4:2:2 for comparison.")
+        say("  3. On a computer: the stream should be HEVC Main 4:2:2 10 (RExt), chroma_format_idc 2, 5760x3840, level 6.0 high tier, about")
+        say("     70 Mbps at a steady state (it was 33); colours right on the whole picture; frame count = length x 23.976.")
+        say("  If the camera refuses the recording, stops, restarts, or the colours are wrong: set a still mode, replug USB and run")
+        say("  dump_info_57, then send camera_private.")
+        say("To return to 30M 4:2:0: chroma57-422-70-putback, or battery out for 10 seconds (that also removes the 5.7K state).")
+        say("putback --57 puts this step back too (T20 runs before K20). A plain putback does not: after it, run chroma57-422-70-putback")
+        say("  (it still puts the step back after K20) or cold boot.")
+    elif a.what == "chroma57-422-70-putback":
+        say("The 5.7K chroma step is put back: XAVC HS 4K 23.98p 30M 4:2:0 records 4:2:0 at 33 Mbps again.")
+    elif a.what in BAND57_MAIN:
+        v = band57_of(a.what)
+        say("THE CINEMA BAND %s ON THE 5.7K IS APPLIED." % v["label"])
+        say("  1. Unplug USB. Set Movie, File Format XAVC HS 4K (or XAVC S 4K), 24p (23.98p), a record setting of the 5.7K kit.")
+        say("  2. Record ONE short clip of a test chart or a well-lit scene from edge to edge; on the PC: %dx%d, no black rows, colours, cadence."
+            % (v["file"]["width"], v["file"]["height"]))
+        say("  3. Then a 1-3 minute clip; try autofocus up to the top and bottom edges. The rear screen still shows the 5.7K's 3:2 view (the")
+        say("     band squeezed into it): band57-%s-screen, later and alone, shows the band." % v["code"])
+        say("  Do not change File Format or frame rate, no S&Q or Proxy, DO NOT PLAY CLIPS BACK ON THE CAMERA. At the FIRST odd sign: battery out")
+        say("  for 10 seconds, then send camera_private. Before any other step: set a still mode, replug USB and run dump_info_57.")
+        say("To return to the 5.7K: band57-%s-putback; to stock: then open_gate_putback_57, or battery out for 10 seconds." % v["code"])
+    elif a.what in BAND57_SCREEN:
+        say("The 5.7K band's screen step is applied: Movie shows the band on the rear screen with the focus frames in it (De-Squeeze Display Off).")
+    elif a.what in BAND57_CMDS:
+        say("The 5.7K band is put back (%s): the 5.7K state as the kit left it." % a.what)
+    if "K5" in steps and any(k in steps for k in ON_K19_STEPS):
+        say("ON TOP OF THE 5.7K, in this session: %s." % "; ".join(
+            {"R19": "R19, the menu setting XAVC HS 4K 23.98p 50M 4:2:2 10 bit records at about 150 Mbps",
+             "Q19": "Q19, the menu setting XAVC HS 4K 23.98p 50M 4:2:0 10 bit records at about 150 Mbps",
+             "T19": "T19, the menu setting XAVC HS 4K 23.98p 30M 4:2:0 10 bit records 4:2:2 10 bit at about 70 Mbps"}[k] for k in steps if k in ON_K19_STEPS))
+        say("  The PROF, XML and remaining-time display keep the menu's name. 150 Mbps: a V90 card or CFexpress Type A.")
+        say("  These are XAVC HS 4K 23.98p settings: use them in that format. At the first restart: battery out, send camera_private.")
     if "K5" in steps:
         say("THE 5.7K STATE IS APPLIED (not yet run on any FX30; please report exactly what happens).")
         say("  Expected: XAVC S 4K at 24p (25p on a PAL camera) records a 5760x3840 file; on the 100M record settings at about 300 Mbps, with")
@@ -663,12 +1221,55 @@ def main():
         say("Then send the newest folders in camera_private. To put it back: playback-putback, or battery out for 10 seconds.")
     elif a.what == "playback-putback":
         say("The playback decoder is stock again (4096x2160).")
+    if closing and a.with_u19 and not movie:          # the 3.8K in one session with U19, without the closing read
+        say()
+        say("!! THE CHECK WAS SKIPPED (no --movie-check): no read in Movie has confirmed that the sensor reads 3968 rows.")
+        say(">>> 1. With the cable still in, set Movie (XAVC HS 4K 23.98p, 30M 4:2:0 10 bit for U19). If the camera does not change mode with")
+        say("       the cable in: unplug first, then set Movie.")
+        say(">>> 2. Unplug the USB cable (if not done yet).  3. Do NOT plug it in again.")
+        if "S16" in steps:
+            say(">>> 4. Look at the rear screen before recording. ACTIVE: the whole 3:2 picture with THIN black bands above and below (the")
+            say("       screen is 4:3). NOT ACTIVE: the stock 16:9 picture with taller bands. A 16:9 layout with a bar at the bottom: open and")
+            say("       close MENU once and look again.")
+        else:
+            say(">>> 4. Without S16 the screen stays 16:9 even when the open gate is active. Record 10 seconds and check the clip on a computer:")
+            say("       it must be 3840x2560.")
+        say(">>> 5. If it is not active, or you see lines, wrong colours or black parts: BATTERY OUT for 10 seconds (everything back to stock),")
+        say("       then run apply --con-u19 --movie-check and send camera_private.")
+        say()
+        say("Record in XAVC S 4K or XAVC HS 4K at 24p (23.98p). Do not use 30p, 60p, 120p, S&Q or Proxy. DO NOT PLAY CLIPS BACK ON THE CAMERA.")
+        say("U19: the menu setting 30M 4:2:0 10 bit of XAVC HS 4K 23.98p records 4:2:2 at about 70 Mbit/s (PROF and XML still say 30M 4:2:0).")
+        say("To return to stock: battery out for 10 seconds.")
+        return
     if closing:
-        if not movie:
+        if not movie and tutto:                      # the minimal run for the set (no --movie-check)
+            say()
+            say("!! THE CHECK WAS SKIPPED (no --movie-check): no read in Movie has confirmed the 5.7K state (sensor rows, picture records).")
+            say(">>> 1. With the cable still in, set Movie (XAVC HS 4K 23.98p), as this kit says when there is no closing read. If the camera")
+            say("       does not change mode with the cable in: unplug first, then set Movie.")
+            say(">>> 2. Unplug the USB cable (if not done yet).  3. Do NOT plug it in again.")
+            if "S16" in steps:
+                say(">>> 4. Look at the rear screen before recording. ACTIVE: the whole 3:2 picture with THIN black bands above and below (the")
+                say("       screen is 4:3). NOT ACTIVE: the stock 16:9 picture with taller bands. A 16:9 layout with a bar at the bottom: open and")
+                say("       close MENU once and look again.")
+            else:
+                say(">>> 4. Without S16 the screen stays 16:9 even when the 5.7K is active. Record 10 seconds and check the clip on a computer:")
+                say("       it must be 5760x3840.")
+            say(">>> 5. If it is not active, or you see lines, wrong colours or black parts: BATTERY OUT for 10 seconds (everything back to stock),")
+            say("       then do the run with the check (open_gate_apply_57_tutto.cmd) and send camera_private.")
+        elif not movie:
             say(">>> BEFORE you unplug: set %s. Then unplug USB." % MOVIE)
         else:
             movie_session("dump57" if "K5" in steps else "dump")
         say()
+        if tutto:                                    # the 5.7K and its steps on top: the record settings they change
+            say("Record in XAVC HS 4K 23.98p: 100M -> about 300 Mbps (K19)%s%s. The PROF and XML keep the menu's names." % (
+                "; 50M 4:2:%s -> about 150 Mbps (%s)" % ("0" if "Q19" in steps else "2", "Q19" if "Q19" in steps else "R19")
+                if any(k in steps for k in ("R19", "Q19")) else "", "; 30M 4:2:0 -> 4:2:2 at about 70 Mbps (T19)" if "T19" in steps else ""))
+            say("  A V90 card or CFexpress Type A. SteadyShot Off or Standard. Do not play 5.7K clips back on the camera.")
+            say("  Do not use other frame rates, S&Q or Proxy Recording. At the first restart or broken file: battery out, send camera_private.")
+            say("To return to stock: battery out for 10 seconds.")
+            return
         say("Record in XAVC S 4K at 24p (23.98p), or 25p on a PAL camera. XAVC HS 4K: testers report that its 4:2:2 10-bit settings restart the")
         say("  camera when recording starts (the patch is gone after the restart); 4:2:0 recorded for some. Use XAVC S unless you are testing HS.")
         say("  Power: switching the camera off for more than about ten seconds removes the image processor's part and keeps the encoder's part,")
